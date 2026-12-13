@@ -19,4 +19,4 @@ GROUPS=[
 ORDER=[s for _,_,g in GROUPS for s in g]
 # Final carousel positions of the graphic slides (photo slots fill the gaps,
 # see ../CAROUSEL.md).
-POS=dict(cover=1,map=4,river=5,group0=6,group1=10,closing=14,bottles=15)
+POS=dict(cover=1,map=4,group0=6,group1=10,closing=14,bottles=15)   # map takes 4 and 5

@@ -30,6 +30,8 @@ const SAFE = 60;
       const out = [];
       const check = (r, what) => {
         if (r.width === 0 || r.height === 0) return;
+        // fully outside the slide (the other half of the map panorama): not shown
+        if (r.right <= 0 || r.left >= 1080 || r.bottom <= 0 || r.top >= 1350) return;
         if (r.left < safe || r.top < safe || r.right > 1080 - safe || r.bottom > 1350 - safe)
           out.push(`${what} [${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}]`);
       };

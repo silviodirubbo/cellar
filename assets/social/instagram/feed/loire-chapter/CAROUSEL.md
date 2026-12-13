@@ -10,8 +10,8 @@ graphic slides already sort into the right order.
 | 1 | GRAPHIC | slide-01-cover.png: "Loire", "Chapter II" |
 | 2 | PHOTO SLOT | Opener. The chapter at a glance: bottles lined up, the table, or the room. |
 | 3 | PHOTO SLOT | Optional. A painting or a place photo that sets the mood of the river. Skip it and the carousel still reads; the graphic slides do not depend on it. |
-| 4 | GRAPHIC | slide-04-map.png: "The Loire valley.", the chapter map with the six tastings numbered 01 to 06 |
-| 5 | GRAPHIC | slide-05-river.png: "The river, west to east.", the six tastings in order along one line, with region and date |
+| 4 | GRAPHIC | slide-04-map-west.png: "The Loire valley.", western half of the map (tastings 01 to 04) |
+| 5 | GRAPHIC | slide-05-map-east.png: eastern half of the map (05 and 06) with the key to all six |
 | 6 | GRAPHIC | slide-06-western-loire.png: Western Loire, three tastings |
 | 7 | PHOTO SLOT | Muscadet, 8 Oct. The four bottles, a glass of the pale wine, or the oyster side of the evening. |
 | 8 | PHOTO SLOT | Savennières & Bonnezeaux, 23 Oct. The Savennières line-up, or the Bonnezeaux poured last. |
@@ -28,8 +28,10 @@ Notes for composing
 - The photo slots in each group follow the river and the dates: west
   to east is also the order the tastings were poured.
 - If slot 3 is skipped, the carousel has 14 slides and nothing else moves.
-- Slides 4 and 5 both show the six tastings in order: the map shows where
-  they are, the river line shows when. If one has to go, drop slide 5.
+- Slides 4 and 5 are one map split across two slides: keep them together
+  and in this order, so the map joins up as you swipe.
+- The river-line slide from the earlier version ("The river, west to
+  east.") is not in this carousel; it can be restored from src/build.py.
 - Photos are used as taken. No crop, filter or retouch was applied to them
   here, and none of them is in this folder.
 - The map on slide 4 is the Loire overview map the chapter decks already

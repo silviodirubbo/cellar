@@ -117,6 +117,8 @@ COVER=f"""<div class="slide slide--dark">
 </div>"""
 
 # ---------------------------------------------------------------- river
+# Not in the current carousel (the two map slides took its place); kept so
+# it can return, by adding river=<position> to POS in chapter.py.
 # Six evenly spaced points on a straight hairline. Spacing is even on
 # purpose: it shows order along the river, not distance. Labels of the
 # western half sit above the line, the eastern half below, stepped so that
@@ -213,51 +215,69 @@ CLOSE=f"""<div class="slide slide--dark">
 
 # ---------------------------------------------------------------- map
 # The Loire overview map the chapter decks share (assets/tastings/muscadet/
-# map_loire.jpg). The map itself is not altered; it is only cropped to drop
-# a stray UI card at its right edge (x >= 2068) and the half-cut ocean label
-# along the bottom. It spans the 76px margins (full bleed would put the
-# Sancerre marker inside the 60px edge band) and is multiplied onto the
-# off-white so its white ground takes the slide colour. Numbered markers sit on the six
-# tastings' appellations, in map pixels; check them against the rendered
-# slide whenever the map changes.
+# map_loire.jpg), run as one panorama across two consecutive slides, so it
+# reads as a single map when swiped. The map itself is not altered; it is
+# only cropped to drop a stray UI card at its right edge (x >= 2068) and the
+# half-cut ocean label along the bottom. It is multiplied onto the off-white
+# so its white ground takes the slide colour.
+# The panorama is 2160px wide (two slides). Its scale is set so the seam
+# between the slides falls at map x = MAP_SEAM, between Chinon (04) and
+# Vouvray (05), so no marker is cut in two; the map starts at the 76px
+# margin of the first slide and its white eastern edge ends short of the
+# second slide's margin.
+# Numbered markers sit on the six tastings' appellations, in map pixels;
+# check them against the rendered slides whenever the map changes.
 MAP_SRC=os.path.join(wines.REPO,'assets','tastings','muscadet','map_loire.jpg')
 MAP_CROP=(0,0,2060,905)
 MAP_PTS={'muscadet':(440,478),'savennieres-bonnezeaux':(688,338),'saumur-champigny':(928,452),
          'chinon-bourgueil':(1012,452),'vouvray-montlouis':(1236,312),'sancerre-pouilly-fume':(1962,478)}
-HEAD_TOP=270; MAP_TOP=HEAD_TOP+176   # head, map and legend centred as one block
+MAP_SEAM=1110
+MAP_L=76
+MAP_S=(1080-MAP_L)/(MAP_SEAM-MAP_CROP[0])
+MAP_W=round((MAP_CROP[2]-MAP_CROP[0])*MAP_S); MAP_H=round((MAP_CROP[3]-MAP_CROP[1])*MAP_S)
+MAP_TOP=408
+assert 1080+76 < MAP_L+MAP_W <= 2160-76, 'panorama must end inside the second slide margin'
 def map_png():
     from PIL import Image
     import io
     im=Image.open(MAP_SRC).convert('RGB').crop(MAP_CROP)
     buf=io.BytesIO(); im.save(buf,'JPEG',quality=92); return base64.b64encode(buf.getvalue()).decode()
-MAP_W=928; MAP_H=round(928*(MAP_CROP[3]-MAP_CROP[1])/(MAP_CROP[2]-MAP_CROP[0]))
 MAP_CSS=f"""
-.head{{position:absolute;left:var(--m);right:var(--m);top:{HEAD_TOP}px;}}
+.head{{position:absolute;left:var(--m);right:var(--m);top:196px;}}
 .head h2{{font-weight:300;font-style:italic;font-size:64px;line-height:1.1;margin-top:22px;}}
-.map{{position:absolute;left:var(--m);top:{MAP_TOP}px;width:{MAP_W}px;height:{MAP_H}px;}}
-.map img{{display:block;width:100%;height:100%;mix-blend-mode:multiply;}}
-.mk{{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--chapter);
-  color:var(--warm-white);font-family:var(--mono);font-size:12px;letter-spacing:0;display:flex;align-items:center;justify-content:center;
+.pano{{position:absolute;top:{MAP_TOP}px;width:{MAP_W}px;height:{MAP_H}px;}}
+.pano img{{display:block;width:100%;height:100%;mix-blend-mode:multiply;}}
+.mk{{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--chapter);
+  color:var(--warm-white);font-family:var(--mono);font-size:13px;letter-spacing:0;display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 0 1.5px var(--warm-white);}}
-.legend{{position:absolute;left:var(--m);right:var(--m);top:{MAP_TOP+MAP_H+56}px;
+.legend{{position:absolute;left:var(--m);right:var(--m);top:196px;
   display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(3,auto);column-gap:40px;
   border-top:1px solid var(--rule);}}
-.legend div{{display:flex;align-items:baseline;gap:18px;padding:16px 0 15px;border-bottom:1px solid var(--rule);}}
+.legend div{{display:flex;align-items:baseline;gap:18px;padding:9px 0 8px;border-bottom:1px solid var(--rule);}}
 .legend .eyebrow{{width:28px;flex:none;color:var(--ink-mid);}}
-.legend .t{{font-weight:400;font-size:30px;line-height:1.1;}}
+.legend .t{{font-weight:400;font-size:28px;line-height:1.1;}}
 """
-def map_slide():
-    sx=MAP_W/(MAP_CROP[2]-MAP_CROP[0])
-    mk=''.join(f'<div class="mk" style="left:{(MAP_PTS[t["slug"]][0]-MAP_CROP[0])*sx:.1f}px;top:{(MAP_PTS[t["slug"]][1]-MAP_CROP[1])*sx:.1f}px">{INDEX[t["slug"]]:02d}</div>' for t in T)
-    leg=''.join(f'<div><span class="eyebrow">{INDEX[t["slug"]]:02d}</span><span class="t">{esc(t["title"])}</span></div>' for t in T)
-    return f"""<div class="slide slide--light">
-{mark(False)}
-<div class="head">
+MAP_B64=None
+def map_slide(part):
+    """part 0: west half with the title; part 1: east half with the key."""
+    global MAP_B64
+    if MAP_B64 is None: MAP_B64=map_png()
+    mk=''.join(f'<div class="mk" style="left:{(MAP_PTS[t["slug"]][0]-MAP_CROP[0])*MAP_S:.1f}px;top:{(MAP_PTS[t["slug"]][1]-MAP_CROP[1])*MAP_S:.1f}px">{INDEX[t["slug"]]:02d}</div>' for t in T)
+    for t in T:   # no marker may straddle the seam
+        x=MAP_L+(MAP_PTS[t['slug']][0]-MAP_CROP[0])*MAP_S
+        assert abs(x-1080)>60, f'marker {t["slug"]} too close to the seam'
+    pano=f'<div class="pano" style="left:{MAP_L-1080*part}px"><img data-bleed src="data:image/jpeg;base64,{MAP_B64}" alt="Loire valley wine map">{mk}</div>'
+    if part==0:
+        top=f"""<div class="head">
   <div class="eyebrow">{esc(NAME)} · Chapter {esc(NUMERAL)}</div>
   <h2>{esc(CHAPTER['map_title'])}</h2>
-</div>
-<div class="map"><img src="data:image/jpeg;base64,{map_png()}" alt="Loire valley wine map">{mk}</div>
-<div class="legend">{leg}</div>
+</div>"""
+    else:
+        top='<div class="legend">'+''.join(f'<div><span class="eyebrow">{INDEX[t["slug"]]:02d}</span><span class="t">{esc(t["title"])}</span></div>' for t in T)+'</div>'
+    return f"""<div class="slide slide--light">
+{mark(False)}
+{top}
+{pano}
 </div>"""
 
 # ---------------------------------------------------------------- bottles
@@ -305,11 +325,12 @@ def bottles():
 # ---------------------------------------------------------------- slides
 def fn(pos,key): return f'slide-{pos:02d}-{key}'
 SLIDES=[(fn(POS['cover'],'cover'),f'{NAME}, cover',COVER_CSS,COVER),
-        (fn(POS['river'],'river'),f'{NAME}, the river',RIVER_CSS,river()),
+        *([(fn(POS['river'],'river'),f'{NAME}, the river',RIVER_CSS,river())] if 'river' in POS else []),
         (fn(POS['group0'],GROUPS[0][0]),f'{NAME}, {GROUPS[0][1]}',LIST_CSS,group_list(GROUPS[0][1],GROUPS[0][2])),
         (fn(POS['group1'],GROUPS[1][0]),f'{NAME}, {GROUPS[1][1]}',LIST_CSS,group_list(GROUPS[1][1],GROUPS[1][2])),
         (fn(POS['closing'],'closing'),f'{NAME}, closing',CLOSE_CSS,CLOSE),
-        (fn(POS['map'],'map'),f'{NAME}, map',MAP_CSS,map_slide()),
+        (fn(POS['map'],'map-west'),f'{NAME}, map, west',MAP_CSS,map_slide(0)),
+        (fn(POS['map']+1,'map-east'),f'{NAME}, map, east',MAP_CSS,map_slide(1)),
         (fn(POS['bottles'],'all-bottles'),f'{NAME}, all bottles',BOTTLE_CSS,bottles())]
 
 if __name__=='__main__':
