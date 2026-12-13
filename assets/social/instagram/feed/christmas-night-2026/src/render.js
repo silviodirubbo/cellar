@@ -8,7 +8,7 @@ const path = require('path');
 const SRC = __dirname;
 const OUT = path.join(__dirname, '..');
 const SLIDES = ['slide-2-night', 'slide-3-all-bottles', 'slide-4-order', 'slide-5-pairings',
-  'slide-6-origins', 'slide-7-merry-christmas', 'slide-8-closing'];
+  'slide-6-maps', 'slide-7-zoom', 'slide-8-merry-christmas', 'slide-9-closing'];
 const REQUIRED = ['Cormorant Garamond', 'DM Mono'];
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox'] });

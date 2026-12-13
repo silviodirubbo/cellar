@@ -33,8 +33,8 @@ FONTS='\n'.join([
 SHOW_PRESENTERS=True        # slide 4: set False to drop the presenter column
 GUESTS='Twelve'             # deck, host sheet and tastings.yml all say 12 guests
 DATE='11 December 2026'
-CLARET='#4E1A24'            # slide 7; clearly redder than the Fiano plum #3B1A2E
-GREEN='#2C4A3E'             # slide 8, as the Rhône closing slide
+CLARET='#4E1A24'            # slide 8; clearly redder than the Fiano plum #3B1A2E
+GREEN='#2C4A3E'             # slide 9, as the Rhône closing slide
 GOLD_DARK='#C2A15A'         # gold on dark grounds, warmer and lighter than #8B6914
 
 NIGHT_EYEBROW=f'Grape Studies · One-off · {DATE}'
@@ -69,6 +69,12 @@ CLOSE_TITLE='Nine bottles, one table.'
 CLOSE_URL='silviodirubbo.github.io/cellar'
 NEXT_DATE='2027-01-09'      # kept only while this date is in _data/tastings.yml
 NEXT_LINE='Back on 9 January 2027.'
+ZOOM_WINE=6                 # slide 7: the wine whose deck maps go country to vineyard
+# Per-map crop focus for the tiles (CSS object-position), default centre.
+MAP_FOCUS={'christmas-night-2026/map_castilla_y_leon.png':'40% 55%',
+           'fiano-horizontal/map_irpinia.jpg':'35% 45%',
+           'christmas-night-2026/map_sauternes_barsac.jpg':'60% 70%',
+           'bourgogne-chardonnay-brunello/map_bourgogne.jpg':'85% 8%'}
 
 # ── Data ──────────────────────────────────────────────────────────────
 WINES=yaml.safe_load(open(os.path.join(REPO,'_data','christmas_night_2026.yml'),encoding='utf-8'))['wines']
@@ -81,6 +87,20 @@ def short_app(a): return a.replace(' DOCG','').replace(' AOC','').replace(' DOC'
 def app_label(a): return short_app(a).replace('DO ','')
 def presenter(w): return w['presenters'].replace(' & ',' and ')
 def bottle(w): return os.path.join(HERE,'bottles',os.path.basename(w['image']).replace('bottle_',''))
+
+# Maps are the ones each wine already shows in the deck (its maps list in
+# _data/christmas_night_2026.yml), read from assets/tastings/. They are only
+# flattened onto white and downsized for embedding; tiles crop them with
+# object-fit, nothing is redrawn.
+from io import BytesIO
+from PIL import Image
+def map_src(file, maxw=1100):
+    im=Image.open(os.path.join(REPO,'assets','tastings',file))
+    if im.mode in ('RGBA','LA','P'):
+        im=im.convert('RGBA'); bg=Image.new('RGB',im.size,(255,255,255)); bg.paste(im,mask=im.split()[3]); im=bg
+    else: im=im.convert('RGB')
+    if im.width>maxw: im=im.resize((maxw,round(im.height*maxw/im.width)),Image.LANCZOS)
+    buf=BytesIO(); im.save(buf,'JPEG',quality=90); return 'data:image/jpeg;base64,'+base64.b64encode(buf.getvalue()).decode()
 
 BASE="""
 :root{--warm-white:#FDFCFA;--off-white:#F7F5F0;--ink:#1A1814;--ink-mid:#4A4640;
@@ -220,26 +240,52 @@ S5=f"""<div class="slide slide--light">
 <ul class="list" style="--pad:27px">{''.join(row5(i,w,p) for i,(w,p) in enumerate(zip(WINES,PAIRINGS),1))}</ul>
 </div>"""
 
-# ── SLIDE 6: where the wines came from, grouped from the data ─────────
-S6_CSS=HEAD_CSS+"""
-.origins{position:absolute;left:76px;right:76px;top:400px;list-style:none;border-top:1px solid var(--rule);}
-.origins li{display:grid;grid-template-columns:1fr 90px;align-items:center;padding:30px 0;border-bottom:1px solid var(--rule);}
-.origins .eyebrow{font-size:15px;color:var(--ink-mid);}
-.origins .eyebrow span{color:var(--ink-light);}
-.origins p{font-style:italic;font-weight:400;font-size:26px;line-height:1.2;color:var(--ink-mid);margin-top:8px;}
-.origins .c{font-weight:300;font-size:64px;line-height:1;text-align:right;color:var(--ink);}
+# ── SLIDE 6: every wine on its closest deck map ────────────────────────
+TILE_CSS="""
+.tile figure{margin:0;}
+.tile .m{position:relative;overflow:hidden;border:1px solid var(--rule);background:#fff;}
+.tile .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.tile figcaption{display:flex;gap:12px;align-items:baseline;margin-top:12px;}
+.tile .no{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--ink-light);flex:none;}
+.tile .t{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);line-height:1.35;}
 """
-groups={}
-for w in WINES: groups.setdefault((w['country'],w['region']),[]).append(w)
-order=sorted(groups, key=lambda k:(COUNTRIES.index(k[0]), [w for w in WINES].index(groups[k][0])))
-def apps(ws): return ', '.join(dict.fromkeys(app_label(w['appellation']) for w in ws))
+S6_CSS=HEAD_CSS+TILE_CSS+"""
+.grid{position:absolute;left:76px;right:76px;top:372px;display:grid;grid-template-columns:repeat(3,1fr);
+  column-gap:26px;row-gap:30px;}
+.grid .m{height:240px;}
+.grid figcaption{min-height:36px;}
+"""
+def tile(no, m):
+    pos=MAP_FOCUS.get(m['file'],'50% 50%')
+    return (f'<figure class="tile"><div class="m"><img src="{map_src(m["file"])}" alt="Map: {esc(m["tag"])}" '
+            f'style="object-position:{pos}"></div><figcaption><span class="no">{no}</span>'
+            f'<span class="t">{esc(m["tag"])}</span></figcaption></figure>')
+regions=list(dict.fromkeys((w['country'],w['region']) for w in WINES))
 S6=f"""<div class="slide slide--light">
 {mark(False)}
-{head('Christmas Night · Where the wines came from', f'{NUMBERS[len(COUNTRIES)]} countries, {NUMBERS[len(groups)].lower()} regions.')}
-<ul class="origins">{''.join(f'<li><div><div class="eyebrow">{esc(r)} <span>· {esc(c)}</span></div><p>{esc(apps(groups[(c,r)]))}</p></div><div class="c">{len(groups[(c,r)])}</div></li>' for c,r in order)}</ul>
+{head(f'Christmas Night · {NUMBERS[len(COUNTRIES)]} countries, {NUMBERS[len(regions)].lower()} regions', 'Every wine, on the <em>map</em>.')}
+<div class="grid">{''.join(f'<div>{tile(f"{i:02d}", w["maps"][-1])}</div>' for i,w in enumerate(WINES,1))}</div>
 </div>"""
 
-# ── SLIDES 7 and 8: dark closing slides (layout of rhone-chapter slide 5) ─
+# ── SLIDE 7: one wine's deck maps, broad to close ─────────────────────
+ZW=WINES[ZOOM_WINE-1]
+S7Z_CSS=HEAD_CSS+TILE_CSS+"""
+.zoom{position:absolute;left:76px;right:76px;top:372px;display:grid;grid-template-columns:1fr 1fr;
+  column-gap:28px;row-gap:34px;}
+.zoom .m{height:330px;}
+.note{position:absolute;left:76px;right:76px;bottom:76px;border-top:1px solid var(--rule);padding-top:24px;}
+.note .eyebrow{font-size:13px;color:var(--ink-light);}
+.note p{font-style:italic;font-weight:400;font-size:30px;line-height:1.25;color:var(--ink-mid);margin-top:10px;}
+"""
+S7Z=f"""<div class="slide slide--light">
+{mark(False)}
+{head(f'Christmas Night · Wine {ZOOM_WINE:02d} in the deck', 'From country to <em>clos</em>.')}
+<div class="zoom">{''.join(f'<div>{tile(f"{k}/{len(ZW["maps"])}", m)}</div>' for k,m in enumerate(ZW['maps'],1))}</div>
+<div class="note"><div class="eyebrow">{esc(ZW['name'])} · {esc(ZW['vintage'])}</div>
+<p>In the deck, every wine starts on its country map and zooms in from there.</p></div>
+</div>"""
+
+# ── SLIDES 8 and 9: dark closing slides (layout of rhone-chapter slide 5) ─
 DARK_CSS=f"""
 .body{{position:absolute;left:76px;right:76px;top:50%;transform:translateY(-46%);}}
 .body h2{{font-weight:300;font-style:italic;font-size:76px;line-height:1.12;letter-spacing:-.005em;
@@ -277,9 +323,10 @@ SLIDES=[('slide-2-night','Christmas Night, how the night works',S2_CSS,S2),
         ('slide-3-all-bottles','Christmas Night, all bottles',S3_CSS,S3),
         ('slide-4-order','Christmas Night, order of service',LIST_CSS,S4),
         ('slide-5-pairings','Christmas Night, pairings',LIST_CSS,S5),
-        ('slide-6-origins','Christmas Night, origins',S6_CSS,S6),
-        ('slide-7-merry-christmas','Christmas Night, merry christmas',DARK_CSS,S7),
-        ('slide-8-closing','Christmas Night, closing',DARK_CSS,S8)]
+        ('slide-6-maps','Christmas Night, every wine on the map',S6_CSS,S6),
+        ('slide-7-zoom','Christmas Night, from country to clos',S7Z_CSS,S7Z),
+        ('slide-8-merry-christmas','Christmas Night, merry christmas',DARK_CSS,S7),
+        ('slide-9-closing','Christmas Night, closing',DARK_CSS,S8)]
 if __name__=='__main__':
     for name,title,css,body in SLIDES:
         doc=page(title,css,body)
