@@ -1298,15 +1298,16 @@
   slides: false
   wines: []
 
-- slug: tbd-2027-02-13
-  title: "Theme to be announced"
+- slug: gamay-across-regions
+  title: "Gamay Across Regions"
   date: 2027-02-13
   date_tbd: false
   location: "Krieg 13"
   region: "TBD"
   description: >
-    Theme and wines are still to be decided.
-  tags: []
+    Gamay across regions. Wines are still to be decided.
+  tags:
+    - Gamay
   chapter: grape-studies
   chapter_order: 7
   status: upcoming
@@ -1314,15 +1315,17 @@
   slides: false
   wines: []
 
-- slug: sanremo-2027
-  title: "Sanremo"
+- slug: sanremo-77
+  title: "Sanremo 77"
   date: 2027-02-20
   date_tbd: false
   location: "Krieg 13"
   region: "TBD"
   description: >
-    The night of the Sanremo festival final. Wines are still to be decided.
-  tags: []
+    The night of the Sanremo festival final. Five Italian wines, tasted
+    blind. Wines are still to be decided.
+  tags:
+    - Italy
   chapter: grape-studies
   chapter_order: 8
   status: upcoming

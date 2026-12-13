@@ -140,6 +140,8 @@
   category: Grape
 - name: Pinot Noir
   category: Grape
+- name: Gamay
+  category: Grape
 
 - name: France
   category: Country
