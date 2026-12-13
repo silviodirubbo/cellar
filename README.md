@@ -87,6 +87,8 @@ A date can be held before its theme is decided, as the one-off slot of September
 - the real `date`, `date_tbd: false`, `location`, `capacity`, `status: upcoming`, `slides: false`, `tags: []` and `wines: []`;
 - no `chapter` and no `chapter_order`, so the slot stays off the chapter pages and chapter filters until it has a theme.
 
+A slot already assigned to a chapter, with its theme still open, carries `chapter` and `chapter_order` so it shows on that chapter's page.
+
 It shows on the schedule as a dated upcoming evening with the usual sign-up. Its deck in `_tastings/<slug>.html` is a cover only, plus the shared wine-slide loop, so it grows as wines are added. To turn the slot into a tasting, rename the slug (see below), set the title, description, tags, chapter and wines, add the assets, and set `slides: true` once the deck is ready.
 
 ## Renaming a slug

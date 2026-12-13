@@ -65,28 +65,3 @@ pinot-noir-across-regions:
   taken: 5
   capacity: 6
   updated_at: "2026-10-19T10:56:08Z"
-
-tbd-2027-01-15:
-  taken: 1
-  capacity: 6
-  updated_at: "2026-11-17T20:47:33Z"
-
-tbd-2027-02-26:
-  taken: 1
-  capacity: 6
-  updated_at: "2026-11-17T20:47:35Z"
-
-tbd-2027-02-12:
-  taken: 1
-  capacity: 6
-  updated_at: "2026-11-17T20:47:38Z"
-
-tbd-2027-01-29:
-  taken: 1
-  capacity: 6
-  updated_at: "2026-11-17T20:47:40Z"
-
-tbd-2027-01-08:
-  taken: 1
-  capacity: 6
-  updated_at: "2026-11-17T20:51:37Z"

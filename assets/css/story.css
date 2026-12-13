@@ -24,6 +24,14 @@
 .story--green    { background: var(--green); }
 /* Loire chapter colour, grey-blue. */
 .story--loire    { background: #5B6670; }
+/* Jura chapter colour, rust. Full warm white is 5.63:1 on it. Its own
+   lighter bottle red, like --clay: the standard dark-ground red
+   (#B3402E) is 1.01:1 on the rust and does not read. */
+.story--jura {
+  background: #A14E2B;
+  --bottle-red:   #E3A08F;
+  --bottle-white: #C9D2BE;
+}
 .story--offwhite {
   background: var(--off-white);
   /* bottle glyph tints for this light background, see "Bottle glyph" below */
@@ -91,6 +99,7 @@
 .story--dark .story-dots__dot,
 .story--green .story-dots__dot,
 .story--loire .story-dots__dot,
+.story--jura .story-dots__dot,
 .story--red .story-dots__dot,
 .story--navy .story-dots__dot,
 .story--magenta .story-dots__dot,
@@ -99,6 +108,7 @@
 .story-dots__dot--active { background: var(--green); border-color: var(--green); }
 .story--green .story-dots__dot--active,
 .story--loire .story-dots__dot--active,
+.story--jura .story-dots__dot--active,
 .story--red .story-dots__dot--active,
 .story--navy .story-dots__dot--active,
 .story--magenta .story-dots__dot--active,
@@ -119,6 +129,7 @@
 .story--dark .story-eyebrow,
 .story--green .story-eyebrow,
 .story--loire .story-eyebrow,
+.story--jura .story-eyebrow,
 .story--magenta .story-eyebrow,
 .story--blue .story-eyebrow,
 .story--clay .story-eyebrow { color: rgba(253,252,250,0.5); }
@@ -137,6 +148,7 @@
 .story--dark .story-title,
 .story--green .story-title,
 .story--loire .story-title,
+.story--jura .story-title,
 .story--magenta .story-title,
 .story--blue .story-title,
 .story--clay .story-title { color: var(--warm-white); }
@@ -146,6 +158,7 @@
 .story--dark .story-rule,
 .story--green .story-rule,
 .story--loire .story-rule,
+.story--jura .story-rule,
 .story--magenta .story-rule,
 .story--blue .story-rule,
 .story--clay .story-rule { border-top-color: rgba(253,252,250,0.16); }
@@ -163,6 +176,7 @@
 .story--dark .story-italic,
 .story--green .story-italic,
 .story--loire .story-italic,
+.story--jura .story-italic,
 .story--magenta .story-italic,
 .story--blue .story-italic,
 .story--clay .story-italic { color: rgba(247,245,240,0.72); }
@@ -201,6 +215,7 @@
 .story--dark .story-wine__name,
 .story--green .story-wine__name,
 .story--loire .story-wine__name,
+.story--jura .story-wine__name,
 .story--magenta .story-wine__name,
 .story--blue .story-wine__name,
 .story--clay .story-wine__name { color: var(--warm-white); }
@@ -216,6 +231,7 @@
 .story--dark .story-wine__meta,
 .story--green .story-wine__meta,
 .story--loire .story-wine__meta,
+.story--jura .story-wine__meta,
 .story--magenta .story-wine__meta,
 .story--blue .story-wine__meta,
 .story--clay .story-wine__meta { color: rgba(253,252,250,0.5); }
@@ -319,7 +335,8 @@
 }
 .story--dark .story-pair__label,
 .story--green .story-pair__label,
-.story--loire .story-pair__label { color: var(--warm-white); }
+.story--loire .story-pair__label,
+.story--jura .story-pair__label { color: var(--warm-white); }
 .story-pair__date {
   font-family: var(--font-mono);
   font-weight: 300;
@@ -330,20 +347,23 @@
 }
 .story--dark .story-pair__date,
 .story--green .story-pair__date,
-.story--loire .story-pair__date { color: rgba(253,252,250,0.55); }
+.story--loire .story-pair__date,
+.story--jura .story-pair__date { color: rgba(253,252,250,0.55); }
 .story-pair__divider { height: 1px; background: var(--rule); flex: 0 0 auto; }
 .story--dark .story-pair__divider,
 .story--green .story-pair__divider,
-.story--loire .story-pair__divider { background: rgba(253,252,250,0.16); }
+.story--loire .story-pair__divider,
+.story--jura .story-pair__divider { background: rgba(253,252,250,0.16); }
 
 /* ── Teaser: two-line hook, second line the italic gold payoff
    (_includes/story/teaser.html). The payoff is a <span>, not an <em>,
    so the sitewide em{color:var(--green)} rule can't recolour it, and it
    sets font-style + a weight the italic face actually ships (300/400
    are the only italic weights loaded; anything else is synthesised).
-   --gold is 1.15:1 on --loire and under 2:1 on --green, so dark
-   backgrounds get a lighter gold from the same family (3.4:1 on
-   --loire, 5.7:1 on --green, fine at this size). ── */
+   --gold is 1.15:1 on --loire, 1.13:1 on --jura and under 2:1 on
+   --green, so dark backgrounds get a lighter gold from the same family
+   (3.4:1 on --loire and on --jura, 5.7:1 on --green, fine at this
+   size). ── */
 .story-hook__em {
   display: block;
   font-style: italic;
@@ -353,6 +373,7 @@
 .story--dark .story-hook__em,
 .story--green .story-hook__em,
 .story--loire .story-hook__em,
+.story--jura .story-hook__em,
 .story--magenta .story-hook__em,
 .story--blue .story-hook__em,
 .story--clay .story-hook__em { color: #E2C27E; }
@@ -381,12 +402,14 @@
 .story--dark .story-facts dt,
 .story--green .story-facts dt,
 .story--loire .story-facts dt,
+.story--jura .story-facts dt,
 .story--magenta .story-facts dt,
 .story--blue .story-facts dt,
 .story--clay .story-facts dt { color: rgba(253,252,250,0.5); }
 .story--dark .story-facts dd,
 .story--green .story-facts dd,
 .story--loire .story-facts dd,
+.story--jura .story-facts dd,
 .story--magenta .story-facts dd,
 .story--blue .story-facts dd,
 .story--clay .story-facts dd { color: var(--warm-white); }
@@ -403,7 +426,8 @@
 }
 .story--dark .story-word,
 .story--green .story-word,
-.story--loire .story-word { color: var(--warm-white); }
+.story--loire .story-word,
+.story--jura .story-word { color: var(--warm-white); }
 
 /* ── Upcoming list: every upcoming tasting with its live place
    status (_includes/story/upcoming-list.html), on story--blue. The

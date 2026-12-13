@@ -1226,71 +1226,105 @@
       url: "https://www.chateaudefargues.com/"
       image: "christmas-night-2026/bottle_fargues.png"
 
-- slug: tbd-2027-01-08
-  title: "Theme to be announced"
-  date: 2027-01-08
+- slug: tbd-2027-01-09
+  title: "Jura chapter tasting (TBD)"
+  date: 2027-01-09
   date_tbd: false
   location: "Krieg 13"
-  region: "TBD"
+  region: "Jura"
   description: >
-    Theme and wines are still to be decided.
-  tags: []
+    Jura chapter. Theme and wines are still to be decided.
+  tags:
+    - Jura
+    - France
+  chapter: jura
+  chapter_order: 1
   status: upcoming
   capacity: 6
   slides: false
   wines: []
 
-- slug: tbd-2027-01-15
-  title: "Theme to be announced"
-  date: 2027-01-15
+- slug: tbd-2027-01-16
+  title: "Jura chapter tasting (TBD)"
+  date: 2027-01-16
   date_tbd: false
   location: "Krieg 13"
-  region: "TBD"
+  region: "Jura"
   description: >
-    Theme and wines are still to be decided.
-  tags: []
+    Jura chapter. Theme and wines are still to be decided.
+  tags:
+    - Jura
+    - France
+  chapter: jura
+  chapter_order: 2
   status: upcoming
   capacity: 6
   slides: false
   wines: []
 
-- slug: tbd-2027-01-29
-  title: "Theme to be announced"
-  date: 2027-01-29
+- slug: tbd-2027-01-23
+  title: "Jura chapter tasting (TBD)"
+  date: 2027-01-23
   date_tbd: false
   location: "Krieg 13"
-  region: "TBD"
+  region: "Jura"
   description: >
-    Theme and wines are still to be decided.
-  tags: []
+    Jura chapter. Theme and wines are still to be decided.
+  tags:
+    - Jura
+    - France
+  chapter: jura
+  chapter_order: 3
   status: upcoming
   capacity: 6
   slides: false
   wines: []
 
-- slug: tbd-2027-02-12
-  title: "Theme to be announced"
-  date: 2027-02-12
+- slug: tbd-2027-02-06
+  title: "Jura chapter tasting (TBD)"
+  date: 2027-02-06
   date_tbd: false
   location: "Krieg 13"
-  region: "TBD"
+  region: "Jura"
   description: >
-    Theme and wines are still to be decided.
-  tags: []
+    Jura chapter. Theme and wines are still to be decided.
+  tags:
+    - Jura
+    - France
+  chapter: jura
+  chapter_order: 4
   status: upcoming
   capacity: 6
   slides: false
   wines: []
 
-- slug: tbd-2027-02-26
+- slug: tbd-2027-02-13
   title: "Theme to be announced"
-  date: 2027-02-26
+  date: 2027-02-13
   date_tbd: false
   location: "Krieg 13"
   region: "TBD"
   description: >
     Theme and wines are still to be decided.
   tags: []
+  chapter: grape-studies
+  chapter_order: 7
+  status: upcoming
+  capacity: 6
+  slides: false
+  wines: []
+
+- slug: sanremo-2027
+  title: "Sanremo"
+  date: 2027-02-20
+  date_tbd: false
+  location: "Krieg 13"
+  region: "TBD"
+  description: >
+    The night of the Sanremo festival final. Wines are still to be decided.
+  tags: []
+  chapter: grape-studies
+  chapter_order: 8
   status: upcoming
   capacity: 6
   slides: false

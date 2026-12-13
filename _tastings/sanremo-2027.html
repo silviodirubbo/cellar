@@ -1,6 +1,6 @@
 ---
 layout: presentation
-title: "Theme to be announced"
+title: "Sanremo"
 # Placeholder deck for a dated slot whose theme is not decided yet (see
 # README, "Theme-less slots"). Date and venue come from tastings.yml.
 # When the theme is set: rename the slug, update the cover title, add the
@@ -47,15 +47,15 @@ wine_notes: []
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 1 · COVER
-     Friday 12 February 2027, theme not decided yet. No cover painting yet, so the
+     Saturday 20 February 2027, the night of the Sanremo festival final,
+     wines not decided yet. No cover painting yet, so the
      cover is the plain ink background of the other decks.
      ───────────────────────────────────────────────────────── -->
 {% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <div class="slide slide-cover active">
   <div class="cover-content">
     <div class="eyebrow">Wine Tasting · {{ this_tasting.date | date: "%-d %B %Y" }}</div>
-    <h1 class="cover-title">Theme</h1>
-    <div class="cover-subtitle">to be announced</div>
+    <h1 class="cover-title">Sanremo</h1>
     <div class="cover-rule"></div>
     <div class="cover-meta">{{ this_tasting.location }}</div>
   </div>
