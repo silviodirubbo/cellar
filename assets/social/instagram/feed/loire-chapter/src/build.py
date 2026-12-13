@@ -117,8 +117,7 @@ COVER=f"""<div class="slide slide--dark">
 </div>"""
 
 # ---------------------------------------------------------------- river
-# Not in the current carousel (the two map slides took its place); kept so
-# it can return, by adding river=<position> to POS in chapter.py.
+# Included when POS in chapter.py gives it a position.
 # Six evenly spaced points on a straight hairline. Spacing is even on
 # purpose: it shows order along the river, not distance. Labels of the
 # western half sit above the line, the eastern half below, stepped so that
