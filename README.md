@@ -40,7 +40,7 @@ tastings/               - public tastings index
 
 The schedule, the Wines page, the chapter pages, the cover date of each deck and the link previews all read `_data/tastings.yml`. The deck's wine slides are the one thing written by hand.
 
-1. **Chapter.** Pick the curriculum chapter in `_chapters/` (`grape-studies`, `loire`, `rhone`; a new chapter is a new file there with `slug`, `title`, `order` and `color`). Note the next free `chapter_order` in that chapter: it is the position in the curriculum, not the date.
+1. **Chapter.** Pick the curriculum chapter in `_chapters/` (`grape-studies`, `rhone`, `loire`, `jura`, `alsace`; a new chapter is a new file there with `slug`, `title`, `order` and `color`). Note the next free `chapter_order` in that chapter: it is the position in the curriculum, not the date.
 2. **Data.** Add an entry to `_data/tastings.yml` (the schema is at the top of the file):
    - `slug`: lowercase words joined by hyphens. It becomes the URL, the deck filename and the assets folder name, so choose it once.
    - `title`, `date` (YYYY-MM-DD, or `date: null` with `date_tbd: true`), `location`, `region`, `description`.

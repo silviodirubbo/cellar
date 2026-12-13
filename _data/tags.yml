@@ -32,6 +32,8 @@
   category: Region
 - name: Jura
   category: Region
+- name: Alsace
+  category: Region
 - name: Valais
   category: Region
 

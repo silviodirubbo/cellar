@@ -1,12 +1,14 @@
 {% comment %}
   Slide 4: chapter cover, new slide type. Eyebrow, chapter title, italic
   intro, full list of the chapter's tastings (any status), closing line.
-  Page front matter: chapter_slug, story_bg (green|offwhite|loire|jura), title,
+  Page front matter: chapter_slug, story_bg (green|offwhite|loire|jura|alsace), title,
   intro, closing.
   story_bg: loire is the Loire chapter's colour (#5B6670), used in place
   of green for that chapter's green/light alternation.
   story_bg: jura is the Jura chapter's colour (#A14E2B), used the same
   way for the Jura chapter.
+  story_bg: alsace is the Alsace chapter's colour (#7A4660), used the
+  same way for the Alsace chapter.
 {% endcomment %}
 {% assign items = site.data.tastings | where: "chapter", page.chapter_slug | sort: "chapter_order" %}
 {% assign chapter = site.chapters | where: "slug", page.chapter_slug | first %}

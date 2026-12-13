@@ -2,7 +2,7 @@
   Slide 5+: one per past tasting. Eyebrow (tasting number, chapter,
   date), serif title, italic intro, wine list, closing line.
   Page front matter: tasting_slug, number ("01".."07", omit for a
-  chapterless one-off), story_bg (green|offwhite|loire|jura), intro, wine_types
+  chapterless one-off), story_bg (green|offwhite|loire|jura|alsace), intro, wine_types
   (array, same order/length as the tasting's wines, each red|white),
   dots_chapter (optional override, see story/dots.html; set this to
   a non-existent slug like "none" on a one-off so no dot lights up),
@@ -13,6 +13,8 @@
   of green for that chapter's green/light alternation.
   story_bg: jura is the Jura chapter's colour (#A14E2B), used the same
   way for the Jura chapter.
+  story_bg: alsace is the Alsace chapter's colour (#7A4660), used the
+  same way for the Alsace chapter.
   If the tasting has no chapter (site.chapters where: "slug" finds
   none), the eyebrow drops the number and chapter label for a plain
   "ONE-OFF" tag instead, rather than rendering an empty chapter label.

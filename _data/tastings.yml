@@ -1332,3 +1332,75 @@
   capacity: 6
   slides: false
   wines: []
+
+- slug: tbd-2027-02-27
+  title: "Alsace chapter tasting (TBD)"
+  date: 2027-02-27
+  date_tbd: false
+  location: "Krieg 13"
+  region: "Alsace"
+  description: >
+    Alsace chapter. Theme and wines are still to be decided.
+  tags:
+    - Alsace
+    - France
+  chapter: alsace
+  chapter_order: 1
+  status: upcoming
+  capacity: 6
+  slides: false
+  wines: []
+
+- slug: tbd-2027-03-06
+  title: "Alsace chapter tasting (TBD)"
+  date: 2027-03-06
+  date_tbd: false
+  location: "Krieg 13"
+  region: "Alsace"
+  description: >
+    Alsace chapter. Theme and wines are still to be decided.
+  tags:
+    - Alsace
+    - France
+  chapter: alsace
+  chapter_order: 2
+  status: upcoming
+  capacity: 6
+  slides: false
+  wines: []
+
+- slug: tbd-2027-03-13
+  title: "Alsace chapter tasting (TBD)"
+  date: 2027-03-13
+  date_tbd: false
+  location: "Krieg 13"
+  region: "Alsace"
+  description: >
+    Alsace chapter. Theme and wines are still to be decided.
+  tags:
+    - Alsace
+    - France
+  chapter: alsace
+  chapter_order: 3
+  status: upcoming
+  capacity: 6
+  slides: false
+  wines: []
+
+- slug: tbd-2027-03-27
+  title: "Alsace chapter tasting (TBD)"
+  date: 2027-03-27
+  date_tbd: false
+  location: "Krieg 13"
+  region: "Alsace"
+  description: >
+    Alsace chapter. Theme and wines are still to be decided.
+  tags:
+    - Alsace
+    - France
+  chapter: alsace
+  chapter_order: 4
+  status: upcoming
+  capacity: 6
+  slides: false
+  wines: []
