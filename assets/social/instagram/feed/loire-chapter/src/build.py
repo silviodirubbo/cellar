@@ -211,50 +211,95 @@ CLOSE=f"""<div class="slide slide--dark">
 </div>
 </div>"""
 
+# ---------------------------------------------------------------- map
+# The Loire overview map the chapter decks share (assets/tastings/muscadet/
+# map_loire.jpg). The map itself is not altered; it is only cropped to drop
+# a stray UI card at its right edge (x >= 2068) and the half-cut ocean label
+# along the bottom. It spans the 76px margins (full bleed would put the
+# Sancerre marker inside the 60px edge band) and is multiplied onto the
+# off-white so its white ground takes the slide colour. Numbered markers sit on the six
+# tastings' appellations, in map pixels; check them against the rendered
+# slide whenever the map changes.
+MAP_SRC=os.path.join(wines.REPO,'assets','tastings','muscadet','map_loire.jpg')
+MAP_CROP=(0,0,2060,905)
+MAP_PTS={'muscadet':(440,478),'savennieres-bonnezeaux':(688,338),'saumur-champigny':(928,452),
+         'chinon-bourgueil':(1012,452),'vouvray-montlouis':(1236,312),'sancerre-pouilly-fume':(1962,478)}
+HEAD_TOP=270; MAP_TOP=HEAD_TOP+176   # head, map and legend centred as one block
+def map_png():
+    from PIL import Image
+    import io
+    im=Image.open(MAP_SRC).convert('RGB').crop(MAP_CROP)
+    buf=io.BytesIO(); im.save(buf,'JPEG',quality=92); return base64.b64encode(buf.getvalue()).decode()
+MAP_W=928; MAP_H=round(928*(MAP_CROP[3]-MAP_CROP[1])/(MAP_CROP[2]-MAP_CROP[0]))
+MAP_CSS=f"""
+.head{{position:absolute;left:var(--m);right:var(--m);top:{HEAD_TOP}px;}}
+.head h2{{font-weight:300;font-style:italic;font-size:64px;line-height:1.1;margin-top:22px;}}
+.map{{position:absolute;left:var(--m);top:{MAP_TOP}px;width:{MAP_W}px;height:{MAP_H}px;}}
+.map img{{display:block;width:100%;height:100%;mix-blend-mode:multiply;}}
+.mk{{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--chapter);
+  color:var(--warm-white);font-family:var(--mono);font-size:12px;letter-spacing:0;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 1.5px var(--warm-white);}}
+.legend{{position:absolute;left:var(--m);right:var(--m);top:{MAP_TOP+MAP_H+56}px;
+  display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(3,auto);column-gap:40px;
+  border-top:1px solid var(--rule);}}
+.legend div{{display:flex;align-items:baseline;gap:18px;padding:16px 0 15px;border-bottom:1px solid var(--rule);}}
+.legend .eyebrow{{width:28px;flex:none;color:var(--ink-mid);}}
+.legend .t{{font-weight:400;font-size:30px;line-height:1.1;}}
+"""
+def map_slide():
+    sx=MAP_W/(MAP_CROP[2]-MAP_CROP[0])
+    mk=''.join(f'<div class="mk" style="left:{(MAP_PTS[t["slug"]][0]-MAP_CROP[0])*sx:.1f}px;top:{(MAP_PTS[t["slug"]][1]-MAP_CROP[1])*sx:.1f}px">{INDEX[t["slug"]]:02d}</div>' for t in T)
+    leg=''.join(f'<div><span class="eyebrow">{INDEX[t["slug"]]:02d}</span><span class="t">{esc(t["title"])}</span></div>' for t in T)
+    return f"""<div class="slide slide--light">
+{mark(False)}
+<div class="head">
+  <div class="eyebrow">{esc(NAME)} · Chapter {esc(NUMERAL)}</div>
+  <h2>{esc(CHAPTER['map_title'])}</h2>
+</div>
+<div class="map"><img src="data:image/jpeg;base64,{map_png()}" alt="Loire valley wine map">{mk}</div>
+<div class="legend">{leg}</div>
+</div>"""
+
 # ---------------------------------------------------------------- bottles
-# One slide per group, one row per tasting (a row is never wider than the
-# largest tasting, five wines, so every row is centred and none is ragged).
-# Type floor: producer 20px DM Mono, name 26px Cormorant. Cells never shrink
-# type; long names wrap instead.
-COLS=max(len(t['wines']) for t in T)
-CELL=172; CGAP=17; BH=160
+# Every bottle of the chapter on one slide, in river order, as on the Rhône
+# post. 24 wines in 6 columns make four full rows; if the count ever leaves
+# a short last row, it is centred. Type is larger than on the Rhône grid
+# (producer 16px mono, name 22px serif, against 12px and 20px there); long
+# names wrap instead of shrinking.
+COLS=6; BH=122
 BOTTLE_CSS=f"""
 .top .eyebrow{{color:var(--ink-mid);}}
-.grp{{position:absolute;left:var(--m);right:var(--m);top:134px;display:flex;align-items:center;gap:22px;}}
-.grp::after{{content:'';flex:1;height:1px;background:var(--rule);}}
-.rows{{position:absolute;left:var(--m);right:var(--m);top:186px;bottom:64px;
-  display:flex;flex-direction:column;justify-content:space-between;}}
-.trow{{display:flex;flex-direction:column;align-items:center;}}
-.trow > .eyebrow{{margin-bottom:10px;}}
-.cells{{display:grid;grid-auto-columns:{CELL}px;column-gap:{CGAP}px;justify-content:center;
-  grid-template-rows:{BH}px auto auto auto;}}
+.grid{{position:absolute;left:var(--m);right:var(--m);top:146px;bottom:62px;
+  display:grid;grid-template-columns:repeat({COLS},1fr);column-gap:10px;}}
 .b{{width:100%;height:{BH}px;display:flex;align-items:flex-end;justify-content:center;
   border-bottom:1px solid var(--rule);}}
 .b img{{display:block;height:100%;width:auto;max-width:92%;object-fit:contain;
   filter:drop-shadow(0 4px 8px rgba(26,24,20,.10));}}
-.p{{font-family:var(--mono);font-size:20px;letter-spacing:0;line-height:1.2;text-transform:uppercase;
-  color:var(--ink-mid);margin-top:12px;text-align:center;}}
-.n{{font-weight:400;font-size:26px;line-height:1.05;margin-top:5px;text-align:center;color:var(--ink);}}
-.v{{font-family:var(--mono);font-size:18px;letter-spacing:.06em;color:var(--ink-mid);margin-top:5px;text-align:center;}}
+.p{{font-family:var(--mono);font-size:16px;letter-spacing:.02em;line-height:1.2;text-transform:uppercase;
+  color:var(--ink-mid);margin-top:10px;text-align:center;}}
+.n{{font-weight:400;font-size:22px;line-height:1.05;margin-top:4px;text-align:center;color:var(--ink);}}
+.v{{font-family:var(--mono);font-size:15px;letter-spacing:.06em;color:var(--ink-mid);margin-top:4px;text-align:center;}}
 """
-def bottles(label, slugs):
-    nw=sum(len(BY[s]['wines']) for s in slugs)
-    rows=[]
-    for s in slugs:
-        t=BY[s]; items=[]
-        for c,w in enumerate(t['wines'],1):
-            img=b64(os.path.join(HERE,'bottles',bottle_name(w['path'])))
-            items.append(f'<div class="b" style="grid-column:{c};grid-row:1"><img src="data:image/png;base64,{img}" alt="{esc(w["producer"])} {esc(w["name"])}"></div>'
-                         f'<div class="p" style="grid-column:{c};grid-row:2">{esc(w["producer"])}</div>'
-                         f'<div class="n" style="grid-column:{c};grid-row:3">{esc(w["name"])}</div>'
-                         f'<div class="v" style="grid-column:{c};grid-row:4">{esc(w["vintage"])}</div>')
-        rows.append(f'<div class="trow"><div class="eyebrow">{esc(t["title"])} · {day(t["date"])}</div>'
-                    f'<div class="cells">{"".join(items)}</div></div>')
+def bottles():
+    n=len(ALL); rows=-(-n//COLS); rem=n%COLS
+    items=[]
+    for i,w in enumerate(ALL):
+        r,c=divmod(i,COLS); c+=1
+        if rem and r==rows-1: c+= (COLS-rem)//2
+        g=5*r   # four rows per bottle row, plus the spacer row before it
+        img=b64(os.path.join(HERE,'bottles',bottle_name(w['path'])))
+        items.append(f'<div class="b" style="grid-column:{c};grid-row:{g+1}"><img src="data:image/png;base64,{img}" alt="{esc(w["producer"])} {esc(w["name"])}"></div>'
+                     f'<div class="p" style="grid-column:{c};grid-row:{g+2}">{esc(w["producer"])}</div>'
+                     f'<div class="n" style="grid-column:{c};grid-row:{g+3}">{esc(w["name"])}</div>'
+                     f'<div class="v" style="grid-column:{c};grid-row:{g+4}">{esc(w["vintage"])}</div>')
+    # Each bottle row takes four grid rows (bottle, producer, name, vintage)
+    # so labels line up across a row; a flexible spacer row sits between
+    # bottle rows and takes up the remaining height.
+    tmpl=' '.join(('1fr ' if r else '')+f'{BH}px auto auto auto' for r in range(rows))
     return f"""<div class="slide slide--light">
 {mark(False)}
 <div class="top"><span class="eyebrow">{esc(NAME)} · {len(T)} tastings · {len(ALL)} wines</span></div>
-<div class="grp"><span class="eyebrow">{esc(label)} · {wines_word(nw)}</span></div>
-<div class="rows">{''.join(rows)}</div>
+<div class="grid" style="grid-template-rows:{tmpl}">{''.join(items)}</div>
 </div>"""
 
 # ---------------------------------------------------------------- slides
@@ -264,12 +309,12 @@ SLIDES=[(fn(POS['cover'],'cover'),f'{NAME}, cover',COVER_CSS,COVER),
         (fn(POS['group0'],GROUPS[0][0]),f'{NAME}, {GROUPS[0][1]}',LIST_CSS,group_list(GROUPS[0][1],GROUPS[0][2])),
         (fn(POS['group1'],GROUPS[1][0]),f'{NAME}, {GROUPS[1][1]}',LIST_CSS,group_list(GROUPS[1][1],GROUPS[1][2])),
         (fn(POS['closing'],'closing'),f'{NAME}, closing',CLOSE_CSS,CLOSE),
-        (fn(POS['bottles0'],'all-bottles-west'),f'{NAME}, all bottles, {GROUPS[0][1]}',BOTTLE_CSS,bottles(GROUPS[0][1],GROUPS[0][2])),
-        (fn(POS['bottles1'],'all-bottles-east'),f'{NAME}, all bottles, {GROUPS[1][1]}',BOTTLE_CSS,bottles(GROUPS[1][1],GROUPS[1][2]))]
+        (fn(POS['map'],'map'),f'{NAME}, map',MAP_CSS,map_slide()),
+        (fn(POS['bottles'],'all-bottles'),f'{NAME}, all bottles',BOTTLE_CSS,bottles())]
 
 if __name__=='__main__':
     names=[]
-    for name,title,css,body in SLIDES:
+    for name,title,css,body in sorted(SLIDES):   # carousel order
         open(os.path.join(HERE,name+'.html'),'w',encoding='utf-8').write(page(title,css,body,COLOUR))
         names.append(name); print('wrote',name)
     # render.js reads this list, so the two never disagree on file names

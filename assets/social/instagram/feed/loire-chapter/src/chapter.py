@@ -9,6 +9,7 @@ CHAPTER=dict(
     expect_colour='#5B6670',             # guard against a silent palette change
     closing='{n} tastings along the river, west to east.',
     river_title='The river, west to east.',
+    map_title='The Loire valley.',
     river_ends=('Atlantic','Centre'),
 )
 GROUPS=[
@@ -18,4 +19,4 @@ GROUPS=[
 ORDER=[s for _,_,g in GROUPS for s in g]
 # Final carousel positions of the graphic slides (photo slots fill the gaps,
 # see ../CAROUSEL.md).
-POS=dict(cover=1,river=4,group0=5,group1=9,closing=13,bottles0=14,bottles1=15)
+POS=dict(cover=1,map=4,river=5,group0=6,group1=10,closing=14,bottles=15)

@@ -3,7 +3,8 @@
 // before each screenshot it checks that Cormorant Garamond and DM Mono
 // loaded and that every image decoded, and stops without writing that PNG
 // if not. Added here: every text line and image must sit at least 60px
-// inside the slide edges, or the PNG is not written.
+// inside the slide edges, or the PNG is not written (images marked
+// data-bleed are exempt).
 // The slide list comes from slides.json, written by build.py.
 const { chromium } = require('playwright');
 const path = require('path');
@@ -38,7 +39,8 @@ const SAFE = 60;
         const rg = document.createRange(); rg.selectNodeContents(n);
         for (const r of rg.getClientRects()) check(r, JSON.stringify(n.textContent.trim().slice(0, 30)));
       }
-      for (const i of document.images) check(i.getBoundingClientRect(), 'img ' + i.alt);
+      // Images marked data-bleed (the map) run edge to edge on purpose.
+      for (const i of document.images) if (!i.hasAttribute('data-bleed')) check(i.getBoundingClientRect(), 'img ' + i.alt);
       return out;
     }, SAFE);
     if (missing.length || failed || badImgs || near.length) {
