@@ -8,15 +8,21 @@
 //
 //   node scripts/check-links.js _site
 //
-// The site lives under /cellar (baseurl), so root-relative paths are
-// resolved against that.
+// url and baseurl are read from _config.yml, so root-relative paths are
+// resolved against the baseurl (empty on cellargeneve.com) and absolute
+// links to the site itself are checked like internal ones.
 
 const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(process.argv[2] || '_site');
-const BASE = '/cellar';
-const SITE = 'https://silviodirubbo.github.io';
+const CONFIG = fs.readFileSync(path.join(__dirname, '..', '_config.yml'), 'utf8');
+const configValue = (key) => {
+  const m = CONFIG.match(new RegExp('^' + key + ':\\s*["\']?([^"\'\\n#]*?)["\']?\\s*(?:#.*)?$', 'm'));
+  return m ? m[1].trim() : '';
+};
+const BASE = configValue('baseurl').replace(/\/$/, '');
+const SITE = configValue('url').replace(/\/$/, '');
 // fragments handled by JavaScript (forms.js), not by an element id
 const SCRIPT_ANCHORS = /^(join-|propose$)/;
 
@@ -34,7 +40,7 @@ const anchors = [];
 function resolve(from, url) {
   url = url.trim();
   if (!url || /^(mailto:|tel:|data:|javascript:|#)/.test(url)) return null;
-  if (url.startsWith(SITE + BASE)) url = url.slice(SITE.length);
+  if (SITE && (url === SITE || url.startsWith(SITE + '/'))) url = url.slice(SITE.length) || '/';
   if (/^(https?:)?\/\//.test(url)) return null; // external
   const [p, hash] = url.split('#');
   const clean = decodeURIComponent(p.split('?')[0]);

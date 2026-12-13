@@ -2,8 +2,8 @@
 layout: null
 sitemap: false
 ---
-# Crawlers only read robots.txt at the domain root, so this copy under
-# /cellar/ is informational; submit the sitemap in Search Console instead.
+# Served at the domain root (cellargeneve.com/robots.txt), where crawlers
+# read it.
 User-agent: *
 Allow: /
 

@@ -37,7 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // An upcoming evening (button marked data-upcoming, with no date yet or
   // a date of today or later in the visitor's calendar) shares its card on
   // the Tastings page, /tastings/#<slug>. Anything else keeps the deck link
-  // when there is a deck, else the Tastings page.
+  // when there is a deck, else the Tastings page. The site root comes from
+  // _config.yml (url + baseurl) through data-site-url on <html>, set in
+  // _layouts/default.html.
+  const siteUrl = (document.documentElement.dataset.siteUrl || 'https://cellargeneve.com/').replace(/\/$/, '');
   const isoToday = () => {
     const t = new Date();
     return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
@@ -46,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', async () => {
       const slug   = btn.dataset.slug;
       const slides = btn.dataset.slides === 'true';
-      const base   = 'https://silviodirubbo.github.io/cellar';
+      const base   = siteUrl;
       const date   = btn.dataset.date;
       const upcoming = 'upcoming' in btn.dataset && (!date || date >= isoToday());
       const url    = upcoming ? `${base}/tastings/#${slug}`

@@ -208,7 +208,7 @@ CLOSE=f"""<div class="slide slide--dark">
   <div class="eyebrow">{esc(NAME)} · Chapter {esc(NUMERAL)} complete</div>
   <h2>{',<br>'.join(esc(p) for p in CHAPTER['closing'].format(n=NUMWORDS[len(T)]).split(', ',1))}</h2>
   <div class="rule"></div>
-  <a>silviodirubbo.github.io/cellar</a>
+  <a>cellargeneve.com</a>
 </div>
 </div>"""
 

@@ -13,7 +13,8 @@
  *      _data/tastings.yml and looks at the calendar's events from today to
  *      LOOKAHEAD_DAYS ahead.
  *   3. An event belongs to the tasting its description links to
- *      (silviodirubbo.github.io/cellar/tastings/<slug>/), whatever date the
+ *      (cellargeneve.com/tastings/<slug>/, or the old address
+ *      silviodirubbo.github.io/cellar/tastings/<slug>/), whatever date the
  *      event sits on, so a reschedule never moves guests between tastings.
  *      Every invite should carry its tasting's own link. Only an event
  *      without such a link falls back to the date (Geneva time): a bare
@@ -46,7 +47,15 @@ var DEFAULT_REPO = 'silviodirubbo/cellar';
 var TIME_ZONE = 'Europe/Zurich';
 var LOOKAHEAD_DAYS = 120;
 var RESEND_AFTER_MS = 24 * 60 * 60 * 1000;
-var TASTINGS_LINK = 'silviodirubbo.github.io/cellar/tastings';
+// Tastings page links an invite description may carry. The new domain
+// first; the old GitHub Pages address stays accepted so invites written
+// before the move to cellargeneve.com keep matching. A www. prefix is
+// covered too, since this is a substring match. Drop the old entry once
+// no upcoming invite carries it.
+var TASTINGS_LINKS = [
+  'cellargeneve.com/tastings',
+  'silviodirubbo.github.io/cellar/tastings'
+];
 var STOP_WORDS = ['and', 'the', 'from', 'across', 'with', 'des', 'les', 'del', 'della', 'et'];
 
 // ── Entry points ──────────────────────────────────────────────
@@ -198,7 +207,7 @@ function additionalGuests_(guest) {
 // The tasting link decides first, the date only as a fallback, so a
 // reschedule never moves guests from one tasting to another:
 //   1. An event whose description holds a link naming a tasting
-//      (TASTINGS_LINK + /<slug>/) belongs to that tasting, whatever date
+//      (an entry of TASTINGS_LINKS + /<slug>/) belongs to that tasting, whatever date
 //      the event sits on. A link naming a slug that is not an upcoming
 //      tasting is skipped and logged, never guessed from the date.
 //   2. Any other event (bare tastings link, or no link) goes to the one
@@ -268,22 +277,37 @@ function matchEvents_(events, tastings) {
 }
 
 /**
+ * The first Cellar tastings link in a lower-cased text, as
+ * { at, end } (end is just past the ".../tastings" part), or null.
+ * Any entry of TASTINGS_LINKS counts; the earliest one in the text wins.
+ */
+function findTastingsLink_(text) {
+  var best = null;
+  TASTINGS_LINKS.forEach(function (link) {
+    var at = text.indexOf(link);
+    if (at !== -1 && (!best || at < best.at)) best = { at: at, end: at + link.length };
+  });
+  return best;
+}
+
+/**
  * The slug named by the Cellar tastings link in a description
- * (".../cellar/tastings/<slug>/"), or null when there is no link or the
- * link names no tasting (a bare ".../cellar/tastings/").
+ * ("cellargeneve.com/tastings/<slug>/", or the old
+ * "silviodirubbo.github.io/cellar/tastings/<slug>/"), or null when there
+ * is no link or the link names no tasting (a bare ".../tastings/").
  */
 function linkedSlug_(description) {
   var text = String(description || '').toLowerCase();
-  var at = text.indexOf(TASTINGS_LINK);
-  if (at === -1) return null;
-  var m = text.slice(at + TASTINGS_LINK.length).match(/^\/([a-z0-9-]+)/);
+  var found = findTastingsLink_(text);
+  if (!found) return null;
+  var m = text.slice(found.end).match(/^\/([a-z0-9-]+)/);
   return m ? m[1] : null;
 }
 
 /** Date fallback for one event: { tasting, by } or null. */
 function matchByDate_(ev, candidates) {
   var description = String(ev.description || '').toLowerCase();
-  if (description.indexOf(TASTINGS_LINK) !== -1) {
+  if (findTastingsLink_(description)) {
     if (candidates.length === 1) return { tasting: candidates[0], by: 'date (bare link)' };
     var byTitle = candidates.filter(function (t) { return titleMatches_(t.title, ev.title); })[0];
     return byTitle ? { tasting: byTitle, by: 'date and title (bare link)' } : null;

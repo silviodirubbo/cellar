@@ -170,7 +170,7 @@ S5=f"""<div class="slide slide--green">
   <div class="eyebrow">Rhône · Chapter {CHAPTER_NUMERAL} complete</div>
   <h2>{NUM} tastings across the valley, north to south.</h2>
   <div class="rule"></div>
-  <a>silviodirubbo.github.io/cellar</a>
+  <a>cellargeneve.com</a>
 </div>
 </div>"""
 

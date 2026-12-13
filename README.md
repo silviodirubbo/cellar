@@ -1,8 +1,8 @@
 # Silvio's Cellar
 
-A personal wine tasting site built with Jekyll, hosted on GitHub Pages.
+A personal wine tasting site built with Jekyll, hosted on GitHub Pages under the custom domain cellargeneve.com (the `CNAME` file; DNS at Infomaniak). The old address, silviodirubbo.github.io/cellar, redirects there.
 
-**→ [silviodirubbo.github.io/cellar](https://silviodirubbo.github.io/cellar)**
+**→ [cellargeneve.com](https://cellargeneve.com)**
 
 ---
 
@@ -61,8 +61,8 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - keep the cover title as `<h1 class="cover-title">`;
    - build the wine slides with `{% for wine in this_tasting.wines %}{% include deck/wine-slide.html wine=wine index=forloop.index total=forloop.length %}{% endfor %}` (see `_tastings/vouvray-montlouis.html`). Names, producers, vintages, appellations and blends then come from `tastings.yml`, in its order. Deck-only extras (style, lieu-dit, soil, extra rows, map, QR) go in the deck's front matter under `wine_notes`, matched by wine name. A map or QR file named there appears on its slide as soon as the file exists;
    - then set `slides: true` in the data.
-5. **Check locally.** `bundle exec jekyll serve`, then look at `/cellar/tastings/` and `/cellar/tastings/<slug>/`. The Check workflow runs the same build, the data checks and a link crawl on every push.
-6. **Calendar invite.** In the Cellar calendar (cellar.geneve@gmail.com), create the event on the tasting date and paste the tasting link into its description, for example `https://silviodirubbo.github.io/cellar/tastings/<slug>/`. The calendar sync matches events by date and this link (the title is only a fallback). Then invite guests as usual.
+5. **Check locally.** `bundle exec jekyll serve`, then look at `/tastings/` and `/tastings/<slug>/`. The Check workflow runs the same build, the data checks and a link crawl on every push.
+6. **Calendar invite.** In the Cellar calendar (cellar.geneve@gmail.com), create the event on the tasting date and paste the tasting link into its description, for example `https://cellargeneve.com/tastings/<slug>/`. The calendar sync matches events by date and this link (the title is only a fallback). Then invite guests as usual.
 7. **Availability, automatic from here.** On every invite change, and hourly, the calendar sync counts guests who have not declined (the organiser account excluded) and sends the count to the Update availability workflow, which writes `_data/availability.yml`. Pages redeploys, the card shows "N places available" or "Fully booked", and the sign-up form shows "N places available out of C". Do not edit `availability.yml` by hand; to remove a count, run Update availability from the Actions tab with `taken` set to `clear`. To hold a corrected count against the sync (for example after a reschedule, until the invites are fixed), set `taken` by hand and add `pinned: true` under that tasting: the sync and manual runs then leave the entry alone. Delete the `pinned: true` line to let the sync resume. To show a tasting as "Fully booked" whatever the real count (display only), add `force_fully_booked: true` to its entry in `_data/tastings.yml`: the overview card, the home page's Next up row, the sign-up dialog and the stories then read it as full, while `availability.yml` keeps the real count and the sync keeps updating it. Delete the line to undo; the daily status sync also deletes it once the tasting is past. Setup and troubleshooting: `tools/calendar-sync/README.md`.
 8. **After the evening.** The daily Sync tasting status workflow sets `status: past` and removes `capacity` and `cost_estimate`. Nothing to do.
 9. **Instagram Stories (optional).** Add a page to `assets/social/instagram/stories/src/` with `layout: story`, a `story_type`, a `permalink`, `sitemap: false` and `tasting_slug: <slug>` (see the existing files). Render the PNGs with:
@@ -96,7 +96,7 @@ It shows on the schedule as a dated upcoming evening with the usual sign-up. Its
 A slug appears in several places. Change all of them in one commit:
 
 1. `slug:` in `_data/tastings.yml`, and every wine `image:` path of that tasting.
-2. The deck file: `_tastings/<old>.html` becomes `_tastings/<new>.html`. The URL changes too, and GitHub Pages has no redirects, so links already shared to the old URL will break.
+2. The deck file: `_tastings/<old>.html` becomes `_tastings/<new>.html`. The URL changes too, and GitHub Pages has no per-page redirects, so links already shared to the old slug will break. (The old domain redirects as a whole: silviodirubbo.github.io/cellar/<path> goes to cellargeneve.com/<path>, so a path that no longer exists still breaks.)
 3. The folder `assets/tastings/<old>/` becomes `assets/tastings/<new>/`, and every `/assets/tastings/<old>/` path inside the deck.
 4. The availability key: do not edit `_data/availability.yml` by hand. Run Update availability from the Actions tab with the old slug and `taken` set to `clear`, then run `forceResend` in the Apps Script editor (or wait for the next invite change) to write the count under the new key.
 5. Story front matter in `assets/social/instagram/stories/src/`: `tasting_slug`, `tasting_slug_a`, `tasting_slug_b`. The feed post builders in `assets/social/instagram/feed/*/src/` match wines by slug too.
