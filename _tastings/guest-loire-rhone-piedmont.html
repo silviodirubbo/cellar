@@ -57,8 +57,8 @@ wines:
     region_maps:
       - { file: "guest-loire-rhone-piedmont/map_rhone_valley.png", tag: "Rhône Valley · Overview" }
       - { file: "guest-loire-rhone-piedmont/map_northern_rhone.png", tag: "Northern Rhône · Appellations" }
-      - { file: "guest-loire-rhone-piedmont/map_condrieu_zoom.jpg", tag: "Condrieu · Zoomed view" }
-    map: { file: "guest-loire-rhone-piedmont/map_condrieu.png", tag: "Condrieu · AOP Area" }
+      - { file: "guest-loire-rhone-piedmont/map_condrieu.png", tag: "Condrieu · AOP Area" }
+    map: { file: "guest-loire-rhone-piedmont/map_condrieu_zoom.jpg", tag: "Condrieu · Zoomed view" }
     image: "guest-loire-rhone-piedmont/bottle_condrieu.png"
     qr: "guest-loire-rhone-piedmont/qr_condrieu.png"
   - name: "Reflet"
@@ -70,8 +70,8 @@ wines:
     rows:
       - { label: "Soil", value: "Decomposed granite and quartz" }
     region_maps:
-      - { file: "guest-loire-rhone-piedmont/map_saint_joseph.png", tag: "Saint-Joseph · Northern Rhône" }
-    map: { file: "guest-loire-rhone-piedmont/map_saint_joseph.png", tag: "Northern Rhône · Saint-Joseph" }
+      - { file: "guest-loire-rhone-piedmont/map_saint_joseph_overview.png", tag: "Saint-Joseph · Northern Rhône" }
+    map: { file: "guest-loire-rhone-piedmont/map_saint_joseph.png", tag: "Saint-Joseph · AOP Communes" }
     image: "guest-loire-rhone-piedmont/bottle_reflet.png"
     qr: "guest-loire-rhone-piedmont/qr_reflet.png"
   - name: "Lessona"
@@ -85,7 +85,7 @@ wines:
     region_maps:
       - { file: "guest-loire-rhone-piedmont/map_italy.png", tag: "Italy · Wine Regions" }
       - { file: "guest-loire-rhone-piedmont/map_piedmont.jpg", tag: "Piedmont · Wine Regions" }
-      - { file: "guest-loire-rhone-piedmont/map_lessona.jpg", tag: "Lessona · DOC Area" }
+      - { file: "guest-loire-rhone-piedmont/map_alto_piemonte.jpg", tag: "Alto Piemonte · Appellations" }
     map: { file: "guest-loire-rhone-piedmont/map_lessona.jpg", tag: "Lessona · DOC Area" }
     image: "guest-loire-rhone-piedmont/bottle_lessona.png"
     qr: "guest-loire-rhone-piedmont/qr_lessona.png"
@@ -261,13 +261,13 @@ wines:
        01 / 04  Saumur Brut       map_saumur_mousseux.png
        map  Rhône Valley          map_rhone_valley.png
        map  Northern Rhône        map_northern_rhone.png
-       map  Condrieu              map_condrieu_zoom.jpg
-       02 / 04  Condrieu          map_condrieu.png
-       map  Saint-Joseph          map_saint_joseph.png
+       map  Condrieu              map_condrieu.png
+       02 / 04  Condrieu          map_condrieu_zoom.jpg
+       map  Saint-Joseph          map_saint_joseph_overview.png
        03 / 04  Reflet            map_saint_joseph.png
        map  Italy                 map_italy.png
        map  Piedmont              map_piedmont.jpg
-       map  Lessona               map_lessona.jpg
+       map  Alto Piemonte         map_alto_piemonte.jpg
        04 / 04  Lessona           map_lessona.jpg
      Maps are copies; the originals stay where they were, labels as in
      the deck each comes from:
@@ -282,10 +282,17 @@ wines:
        map_condrieu_zoom.jpg condrieu-horizontal/map_vin1_vin2_condrieu.jpg
                              (its wine slides' map, "Condrieu · Zoomed view")
        map_condrieu.png      northern-rhone-whites/map_condrieu.jpg.png
-       map_saint_joseph.png  syrah-rhone-cortona/map_saint_joseph.jpg.png
+       map_saint_joseph_overview.png
+                             syrah-rhone-cortona/map_saint_joseph.jpg.png
                              (its wine slide's map, "Saint-Joseph ·
                              Northern Rhône")
+       map_saint_joseph.png  supplied for this deck, saved unaltered: the
+                             Saint-Joseph AOP communes, Chavanay to
+                             Guilherand-Granges
        map_italy.png, map_piedmont.jpg   bourgogne-chardonnay-brunello/
+       map_alto_piemonte.jpg supplied for this deck: northern Piedmont,
+                             Biella, Vercelli and Novara, with Bramaterra,
+                             Lessona and Coste della Sesia
        map_lessona.jpg       supplied for this deck: the Lessona DOC zone
                              and soil map (Castello, San Gaudenzio, Gli Ori)
      Bottle and QR of wine 1 are copies from saumur-champigny/.
