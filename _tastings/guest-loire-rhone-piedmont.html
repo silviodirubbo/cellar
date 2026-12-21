@@ -11,14 +11,17 @@ title: "Loire, Rhône & Piedmont"
 # scripts/validate-data.js that the missing tastings.yml entry is meant.
 # published: false keeps the page out of the build until it is
 # activated; activation sets it to true in a separate commit.
-published: true
+published: false
 unlisted: true
 sitemap: false
 noindex: true
 # The wines, in pouring order. Every slide after the overview is built
 # from this list:
-#   region_map  a map-only slide shown before this wine (first wine of
-#               each region only)
+#   region_maps the map-only slides shown before this wine, in order
+#               (first wine of each region only). Each is a copy of a
+#               map as it opens other decks, with that deck's label;
+#               style: france uses the unlabelled full-slide markup of
+#               the Northern Rhône decks for their France map.
 #   map         the map beside the wine card
 #   image       bottle, shown only once the file exists
 #   qr          QR code, shown only once the file exists
@@ -35,7 +38,12 @@ wines:
     grapes: "Chenin Blanc 85%, Chardonnay 15%"
     rows:
       - { label: "Soil", value: "Clay and limestone" }
-    region_map: { file: "guest-loire-rhone-piedmont/map_anjou_saumur.jpg", tag: "Anjou & Saumur · Appellations" }
+    region_maps:
+      - { file: "guest-loire-rhone-piedmont/map_france.jpg", tag: "France · Wine Regions" }
+      - { file: "guest-loire-rhone-piedmont/map_france_wsg.jpg", tag: "France · Wine Regions" }
+      - { file: "guest-loire-rhone-piedmont/map_france_wide.png", style: france, alt: "France wine regions" }
+      - { file: "guest-loire-rhone-piedmont/map_loire.jpg", tag: "Loire Valley · Overview" }
+      - { file: "guest-loire-rhone-piedmont/map_anjou_saumur.jpg", tag: "Anjou & Saumur · Appellations" }
     map: { file: "guest-loire-rhone-piedmont/map_saumur_mousseux.png", tag: "Saumur Mousseux · AOP Area" }
     image: "guest-loire-rhone-piedmont/bottle_saumur-brut.png"
     qr: "guest-loire-rhone-piedmont/qr_saumur-brut.png"
@@ -47,7 +55,9 @@ wines:
     grapes: "Viognier 100%"
     rows:
       - { label: "Soil", value: "Sand and granite" }
-    region_map: { file: "guest-loire-rhone-piedmont/map_northern_rhone.png", tag: "Northern Rhône · Appellations" }
+    region_maps:
+      - { file: "guest-loire-rhone-piedmont/map_rhone_valley.png", tag: "Rhône Valley · Overview" }
+      - { file: "guest-loire-rhone-piedmont/map_northern_rhone.png", tag: "Northern Rhône · Appellations" }
     map: { file: "guest-loire-rhone-piedmont/map_condrieu.png", tag: "Condrieu · AOP Area" }
     image: "guest-loire-rhone-piedmont/bottle_condrieu.png"
     qr: "guest-loire-rhone-piedmont/qr_condrieu.png"
@@ -70,7 +80,8 @@ wines:
     grapes: "Nebbiolo 85%, Vespolina 15%"
     rows:
       - { label: "Soil", value: "Pliocene marine sands" }
-    region_map: { file: "guest-loire-rhone-piedmont/map_piedmont.jpg", tag: "Piemonte · Winegrowing Areas" }
+    region_maps:
+      - { file: "guest-loire-rhone-piedmont/map_piedmont.jpg", tag: "Piemonte · Winegrowing Areas" }
     map: { file: "guest-loire-rhone-piedmont/map_lessona.jpg", tag: "Lessona · DOC Area" }
     image: "guest-loire-rhone-piedmont/bottle_lessona.png"
     qr: "guest-loire-rhone-piedmont/qr_lessona.png"
@@ -175,6 +186,12 @@ wines:
   background: rgba(253,252,250,.9); padding: 5px 9px;
 }
 
+/* ── FRANCE MAP, WIDE ──────────────────────────────── */
+/* same as _tastings/northern-rhone-whites.html, for its France map */
+.slide-france { background: var(--warm-white); align-items: center; justify-content: center; cursor: pointer; }
+.france-map-wrap { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 40px; }
+.france-map-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
 /* ── WINE CARD ──────────────────────────────────────── */
 /* same card as _tastings/christmas-night-2026.html: Vintage, Grapes,
    then Lieu-dit and Soil rows; with no bottle the rows sit at the foot
@@ -237,15 +254,32 @@ wines:
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     SLIDES 3 TO 9 · THE FOUR WINES, built from the front matter
-       3  map  Anjou & Saumur        map_anjou_saumur.jpg
-       4  01 / 04  Saumur Brut       map_saumur_mousseux.png
-       5  map  Northern Rhône        map_northern_rhone.png
-       6  02 / 04  Condrieu          map_condrieu.png
-       7  03 / 04  Reflet            map_saint_joseph.png
-       8  map  Piemonte              map_piedmont.jpg
-       9  04 / 04  Lessona           map_lessona.jpg (to be supplied)
+     MAP AND WINE SLIDES, built from the front matter
+       map  France                map_france.jpg
+       map  France                map_france_wsg.jpg
+       map  France                map_france_wide.png
+       map  Loire Valley          map_loire.jpg
+       map  Anjou & Saumur        map_anjou_saumur.jpg
+       01 / 04  Saumur Brut       map_saumur_mousseux.png
+       map  Rhône Valley          map_rhone_valley.png
+       map  Northern Rhône        map_northern_rhone.png
+       02 / 04  Condrieu          map_condrieu.png
+       03 / 04  Reflet            map_saint_joseph.png
+       map  Piemonte              map_piedmont.jpg
+       04 / 04  Lessona           map_lessona.jpg (to be supplied)
      Maps are copies; the originals stay where they were:
+       map_france.jpg        muscadet/map_france.jpg (the same file opens
+                             pinot-noir-across-regions, both
+                             chateauneuf-du-pape decks,
+                             southern-rhone-overview, gsm-across-regions)
+       map_france_wsg.jpg    condrieu-horizontal/map_france.jpg (also
+                             cote-rotie-horizontal)
+       map_france_wide.png   northern-rhone-whites/map_france.jpg.png
+                             (also northern-rhone-syrahs); shown with
+                             that deck's markup, which has no label
+       map_loire.jpg         sancerre-pouilly-fume/map_loire.jpg (the same
+                             file in every Loire deck)
+       map_rhone_valley.png  chateauneuf-du-pape-the-reds/ (also -whites)
        map_anjou_saumur.jpg, map_saumur_mousseux.png   saumur-champigny/
        map_northern_rhone.png                          condrieu-horizontal/
        map_condrieu.png      northern-rhone-whites/map_condrieu.jpg.png
@@ -288,14 +322,22 @@ wines:
 {% for w in page.wines %}
 {% assign n = forloop.index %}
 {% capture counter %}{% if n < 10 %}0{% endif %}{{ n }} / {% if forloop.length < 10 %}0{% endif %}{{ forloop.length }}{% endcapture %}
-{% if w.region_map %}
-{% assign region_path = "/assets/tastings/" | append: w.region_map.file %}
+{% for rm in w.region_maps %}
+{% assign region_path = "/assets/tastings/" | append: rm.file %}
 {% assign region_file = site.static_files | where: "path", region_path | first %}
+{% if rm.style == "france" %}
+<div class="slide slide-france">
+  <div class="france-map-wrap">
+    {% if region_file %}<img src="{{ site.baseurl }}{{ region_path }}" alt="{{ rm.alt }}" loading="lazy">{% else %}<div class="map-missing">Map to be supplied</div>{% endif %}
+  </div>
+</div>
+{% else %}
 <div class="slide slide-map" style="position:relative;">
-  {% if region_file %}<img src="{{ site.baseurl }}{{ region_path }}" alt="{{ w.region_map.tag }}" loading="lazy">{% else %}<div class="map-missing">Map to be supplied</div>{% endif %}
-  <div class="map-label-center">{{ w.region_map.tag }}</div>
+  {% if region_file %}<img src="{{ site.baseurl }}{{ region_path }}" alt="{{ rm.tag }}" loading="lazy">{% else %}<div class="map-missing">Map to be supplied</div>{% endif %}
+  <div class="map-label-center">{{ rm.tag }}</div>
 </div>
 {% endif %}
+{% endfor %}
 {% assign map_path = "/assets/tastings/" | append: w.map.file %}
 {% assign map_file = site.static_files | where: "path", map_path | first %}
 {% assign bottle_path = "/assets/tastings/" | append: w.image %}
