@@ -1,0 +1,334 @@
+---
+layout: presentation
+title: "Loire, Rhône & Piedmont"
+# Standalone deck, reached by direct URL only. It has no entry in
+# _data/tastings.yml, and every listing on the site (Tastings, Wines,
+# Chapters, home page and its schedule strip, tag filters, counters,
+# places and calendar sync) is built from that file, so the deck appears
+# in none of them. sitemap: false keeps it out of sitemap.xml (the only
+# output that lists collection documents), noindex adds the robots meta
+# tag (_layouts/presentation.html), and unlisted: true tells
+# scripts/validate-data.js that the missing tastings.yml entry is meant.
+# published: false keeps the page out of the build until it is
+# activated; activation sets it to true in a separate commit.
+published: false
+unlisted: true
+sitemap: false
+noindex: true
+# The wines, in pouring order. Every slide after the overview is built
+# from this list:
+#   region_map  a map-only slide shown before this wine (first wine of
+#               each region only)
+#   map         the map beside the wine card
+#   image       bottle, shown only once the file exists
+#   qr          QR code, shown only once the file exists
+#   rows        Lieu-dit and Soil, only where a primary source states them
+# A map whose file does not exist yet shows "Map to be supplied" with its
+# tag; adding the file at the listed path is enough, no edit is needed.
+# Sources per wine are in the comment above the wine slides.
+wines:
+  - name: "Saumur Brut"
+    producer: "Domaine des Sanzay"
+    place: "Saumur"
+    vintage: "NV"
+    appellation: "Saumur AOC"
+    grapes: "Chenin Blanc 85%, Chardonnay 15%"
+    rows:
+      - { label: "Soil", value: "Clay and limestone" }
+    region_map: { file: "guest-loire-rhone-piedmont/map_anjou_saumur.jpg", tag: "Anjou & Saumur · Appellations" }
+    map: { file: "guest-loire-rhone-piedmont/map_saumur_mousseux.png", tag: "Saumur Mousseux · AOP Area" }
+    image: "guest-loire-rhone-piedmont/bottle_saumur-brut.png"
+    qr: "guest-loire-rhone-piedmont/qr_saumur-brut.png"
+  - name: "Condrieu"
+    producer: "E. Guigal"
+    place: "Condrieu"
+    vintage: 2020
+    appellation: "Condrieu AOC"
+    grapes: "Viognier 100%"
+    rows:
+      - { label: "Soil", value: "Sand and granite" }
+    region_map: { file: "guest-loire-rhone-piedmont/map_northern_rhone.png", tag: "Northern Rhône · Appellations" }
+    map: { file: "guest-loire-rhone-piedmont/map_condrieu.png", tag: "Condrieu · AOP Area" }
+    image: "guest-loire-rhone-piedmont/bottle_condrieu.png"
+    qr: "guest-loire-rhone-piedmont/qr_condrieu.png"
+  - name: "Reflet"
+    producer: "Domaine François Villard"
+    place: "Saint-Joseph"
+    vintage: 2020
+    appellation: "Saint-Joseph AOC"
+    grapes: "Syrah 100%"
+    rows:
+      - { label: "Soil", value: "Decomposed granite and quartz" }
+    map: { file: "guest-loire-rhone-piedmont/map_saint_joseph.png", tag: "Northern Rhône · Saint-Joseph" }
+    image: "guest-loire-rhone-piedmont/bottle_reflet.png"
+    qr: "guest-loire-rhone-piedmont/qr_reflet.png"
+  - name: "Lessona"
+    producer: "Tenute Sella"
+    place: "Lessona"
+    vintage: 2020
+    appellation: "Lessona DOC"
+    grapes: "Nebbiolo 85%, Vespolina 15%"
+    rows:
+      - { label: "Soil", value: "Pliocene marine sands" }
+    region_map: { file: "guest-loire-rhone-piedmont/map_piedmont.jpg", tag: "Piemonte · Winegrowing Areas" }
+    map: { file: "guest-loire-rhone-piedmont/map_lessona.jpg", tag: "Lessona · DOC Area" }
+    image: "guest-loire-rhone-piedmont/bottle_lessona.png"
+    qr: "guest-loire-rhone-piedmont/qr_lessona.png"
+---
+<style>
+
+/* ── COVER ──────────────────────────────────────────── */
+/* same classes and values as _tastings/sancerre-pouilly-fume.html */
+.slide-cover {
+  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/guest-loire-rhone-piedmont/cover.jpg') center/cover no-repeat;
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; cursor: pointer; position: relative;
+}
+.slide-cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(26,24,20,.62);
+  z-index: 0;
+}
+.cover-content { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
+.eyebrow {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 36px;
+}
+.cover-title { font-size: 104px; font-weight: 300; line-height: 1; color: var(--warm-white); }
+.cover-subtitle { font-size: 28px; font-weight: 300; font-style: italic; color: var(--warm-white); margin-top: 12px; }
+.cover-rule { width: 40px; height: 1px; background: var(--gold); margin: 28px auto; }
+.cover-meta {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 21px;
+  letter-spacing: .14em; text-transform: uppercase; color: rgba(253,252,250,.55);
+}
+.cover-meta-gold { font-size: 21px; font-weight: 500; }
+.cover-credit {
+  position: absolute; z-index: 1;
+  bottom: 20px; left: 24px;
+  text-align: left;
+}
+.cover-credit-title {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 9px;
+  font-style: italic; letter-spacing: .06em; color: rgba(253,252,250,.5);
+  margin-bottom: 2px;
+}
+.cover-credit-artist {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
+  letter-spacing: .1em; text-transform: uppercase; color: rgba(253,252,250,.38);
+}
+
+/* ── OVERVIEW ───────────────────────────────────────── */
+/* same classes and values as the grape intro of
+   _tastings/sancerre-pouilly-fume.html, one grid column per wine */
+.slide-intro {
+  background: var(--warm-white); color: var(--ink);
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 72px; cursor: pointer;
+}
+.intro-label {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 18px;
+}
+.intro-grapes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.intro-grape-primary {
+  font-size: 112px; font-weight: 300; color: var(--ink); letter-spacing: -.02em;
+}
+.intro-grape-secondary {
+  font-size: 40px; font-weight: 300; font-style: italic; color: var(--ink-mid);
+  margin-top: 14px; letter-spacing: -.01em;
+}
+.intro-vline { width: 1px; height: 38px; background: var(--rule); margin: 28px auto; }
+.intro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: 1000px; }
+.ig-label {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 20px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 8px;
+}
+.ig-val { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.5; }
+.ig-val em { color: var(--green); font-style: italic; }
+
+/* ── MAP-ONLY SLIDE ─────────────────────────────────── */
+/* same as _tastings/sancerre-pouilly-fume.html */
+.slide-map {
+  background: var(--warm-white);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.slide-map img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.map-label-center {
+  position: absolute;
+  bottom: 16px; left: 16px;
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  background: rgba(253,252,250,.9); padding: 5px 9px;
+}
+
+/* ── WINE CARD ──────────────────────────────────────── */
+/* same card as _tastings/christmas-night-2026.html: Vintage, Grapes,
+   then Lieu-dit and Soil rows; with no bottle the rows sit at the foot
+   of the panel under a single rule */
+.slide-wine .wine-panel { padding-bottom: 88px; }
+.slide-wine .wine-info { flex: 1 1 auto; align-items: flex-end; margin-top: 18px; }
+.slide-wine .wine-bottle + .wine-info { flex: 0 0 auto; }
+.slide-wine .panel-head + .wine-info { border-top: 0; padding-top: 0; }
+.wd-rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; row-gap: 7px; margin-top: 4px; }
+.wd-rows .w-ml { min-width: 0; padding-top: 3px; }
+.wd-rows .w-mv { line-height: 1.3; overflow-wrap: anywhere; }
+.wine-qr { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wine-qr img { width: 74px; height: 74px; object-fit: contain; display: block; }
+.map-missing {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 11px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light);
+}
+</style>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDE 1 · COVER
+     Image: assets/tastings/guest-loire-rhone-piedmont/cover.jpg
+     "The Red Vineyard" (La Vigne rouge), Vincent van Gogh, 1888.
+     Public domain (the painter died in 1890; PD-Art on Wikimedia
+     Commons). File: Vincent_Willem_van_Gogh_036.jpg, fetched as the
+     1280 px Commons rendition and re-encoded as JPEG.
+     No date and no venue: the deck is standalone.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-cover active">
+  <div class="cover-content">
+    <div class="eyebrow">Wine Tasting</div>
+    <h1 class="cover-title">Loire, Rhône</h1>
+    <div class="cover-subtitle">&amp; Piedmont</div>
+    <div class="cover-rule"></div>
+    <div class="cover-meta">Four wines · Three regions · Two countries</div>
+    <div class="cover-meta-gold">Sanzay · Guigal · Villard · Sella</div>
+  </div>
+  <div class="cover-credit">
+    <div class="cover-credit-title">The Red Vineyard</div>
+    <div class="cover-credit-artist">Vincent van Gogh, 1888</div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDE 2 · OVERVIEW
+     Same layout and classes as the grape intro of
+     _tastings/sancerre-pouilly-fume.html. One column per wine, read
+     from the wines list in the front matter.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-intro">
+  <div class="intro-label">Four Wines</div>
+  <div class="intro-grapes">
+    <div class="intro-grape-primary">Loire to Piedmont</div>
+    <div class="intro-grape-secondary">Saumur, the Northern Rhône and Piedmont</div>
+  </div>
+  <div class="intro-vline"></div>
+  <div class="intro-grid">
+{% for w in page.wines %}    <div><div class="ig-label">{{ w.place }}</div><div class="ig-val"><em>{{ w.name }}</em><br>{{ w.producer }}<br>{{ w.vintage }}<br>{{ w.grapes | replace: ", ", "<br>" }}</div></div>
+{% endfor %}  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDES 3 TO 9 · THE FOUR WINES, built from the front matter
+       3  map  Anjou & Saumur        map_anjou_saumur.jpg
+       4  01 / 04  Saumur Brut       map_saumur_mousseux.png
+       5  map  Northern Rhône        map_northern_rhone.png
+       6  02 / 04  Condrieu          map_condrieu.png
+       7  03 / 04  Reflet            map_saint_joseph.png
+       8  map  Piemonte              map_piedmont.jpg
+       9  04 / 04  Lessona           map_lessona.jpg (to be supplied)
+     Maps are copies; the originals stay where they were:
+       map_anjou_saumur.jpg, map_saumur_mousseux.png   saumur-champigny/
+       map_northern_rhone.png                          condrieu-horizontal/
+       map_condrieu.png      northern-rhone-whites/map_condrieu.jpg.png
+       map_saint_joseph.png  syrah-rhone-cortona/map_saint_joseph.jpg.png
+       map_piedmont.jpg      bourgogne-chardonnay-brunello/
+     Bottle and QR of wine 1 are copies from saumur-champigny/.
+     Files still to add in assets/tastings/guest-loire-rhone-piedmont/:
+       map_lessona.jpg, bottle_condrieu.png, bottle_reflet.png,
+       bottle_lessona.png. Each appears once its file exists.
+
+     Sources (primary only; fields with no primary source are left out):
+       1 Saumur Brut, Domaine des Sanzay
+         https://www.domaine-sanzay.com/fra/pages/saumur-brut
+         "cépages chenin 85 % et chardonnay 15 %"; "terroirs
+         argilo-calcaires". The Saumur & Champigny deck gives the soil
+         as tuffeau limestone; the producer page says clay and
+         limestone, which is followed here. No vintage on the page: NV.
+         No parcel named. QR: the page above.
+       2 Condrieu 2020, E. Guigal (the Collection cuvée, not La Doriane
+         or Luminescence)
+         https://www.guigal.com/en/wine/condrieu/
+         https://www.guigal.com/wp-content/uploads/FT_EN_Condrieu.pdf
+         100% Viognier; sand and granite. The sheet is not specific to
+         2020. No parcel named. QR: the wine page.
+       3 Saint-Joseph Reflet 2020, Domaine François Villard
+         https://www.domainevillard.com/fiche-reflet/
+         https://www.domainevillard.com/wp-content/uploads/2024/12/TS-Reflet-2022.pdf
+         100% Syrah; decomposed granite and quartz, the same on the 2022
+         and 2023 sheets. No 2020 sheet is published. The grapes come
+         from several communes, not one lieu-dit. QR: the wine page.
+       4 Lessona 2020, Tenute Sella (the estate's Lessona, not Omaggio
+         a Quintino Sella or San Sebastiano allo Zoppo)
+         https://tenutesella.it/product/lessona/
+         https://tenutesella.it/tenute/
+         Nebbiolo 85%, Vespolina 15%; Lessona soils "costituiti
+         essenzialmente da sabbie plioceniche di deposito marino". The
+         product page is not specific to 2020. No parcel named.
+         QR: the product page.
+     ───────────────────────────────────────────────────────── -->
+{% for w in page.wines %}
+{% assign n = forloop.index %}
+{% capture counter %}{% if n < 10 %}0{% endif %}{{ n }} / {% if forloop.length < 10 %}0{% endif %}{{ forloop.length }}{% endcapture %}
+{% if w.region_map %}
+{% assign region_path = "/assets/tastings/" | append: w.region_map.file %}
+{% assign region_file = site.static_files | where: "path", region_path | first %}
+<div class="slide slide-map" style="position:relative;">
+  {% if region_file %}<img src="{{ site.baseurl }}{{ region_path }}" alt="{{ w.region_map.tag }}" loading="lazy">{% else %}<div class="map-missing">Map to be supplied</div>{% endif %}
+  <div class="map-label-center">{{ w.region_map.tag }}</div>
+</div>
+{% endif %}
+{% assign map_path = "/assets/tastings/" | append: w.map.file %}
+{% assign map_file = site.static_files | where: "path", map_path | first %}
+{% assign bottle_path = "/assets/tastings/" | append: w.image %}
+{% assign bottle_file = site.static_files | where: "path", bottle_path | first %}
+{% assign qr_path = "/assets/tastings/" | append: w.qr %}
+{% assign qr_file = site.static_files | where: "path", qr_path | first %}
+<div class="slide slide-wine">
+  <div class="wine-map">
+    {% if map_file %}<img src="{{ site.baseurl }}{{ map_path }}" alt="{{ w.map.tag }}" loading="lazy">{% else %}<div class="map-missing">Map to be supplied</div>{% endif %}
+    <div class="map-tag">{{ w.map.tag }}</div>
+  </div>
+  <div class="wine-panel">
+    <div class="panel-head">
+      <div class="w-counter">{{ counter }}</div>
+      <div class="w-appellation">{{ w.appellation }}</div>
+      <div class="w-hrule"></div>
+    </div>
+    {% if bottle_file %}<div class="wine-bottle">
+      <img src="{{ site.baseurl }}{{ bottle_path }}" alt="{{ w.name }}, {{ w.producer }}" loading="lazy">
+    </div>{% endif %}
+    <div class="wine-info">
+      <div class="info-text">
+        <div class="w-name">{{ w.name }}</div>
+        <div class="w-producer">{{ w.producer }}</div>
+        <div class="wd-rows">
+          <span class="w-ml">Vintage</span><span class="w-mv">{{ w.vintage }}</span>
+          <span class="w-ml">Grapes</span><span class="w-mv">{{ w.grapes }}</span>
+          {% for r in w.rows %}<span class="w-ml">{{ r.label }}</span><span class="w-mv">{{ r.value }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% if qr_file %}<div class="wine-qr"><img src="{{ site.baseurl }}{{ qr_path }}" alt="QR code for {{ w.name }}, {{ w.producer }}" loading="lazy"></div>{% endif %}
+    </div>
+  </div>
+</div>
+{% endfor %}

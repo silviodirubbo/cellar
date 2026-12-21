@@ -16,7 +16,9 @@
 //   - wine images: the file exists under assets/tastings/
 //   - decks: _tastings/<slug>.html exists when slides: true, and every
 //     deck file matches a tasting slug; a deck without slides: true (staged
-//     for review before activation) is a warning
+//     for review before activation) is a warning. A deck whose front
+//     matter has unlisted: true is a standalone deck reached by direct URL
+//     only: it needs no tasting, and must not share a slug with one
 //   - availability: every key in _data/availability.yml is a tasting
 //   - capacity: a whole number above 0 when present; an upcoming tasting
 //     without one gets a warning (the site then assumes 6)
@@ -74,7 +76,15 @@ for (const t of tastings) {
   if (t.status === 'upcoming' && !t.date_tbd && d && d < today) warn(`${where}: dated ${d} but still upcoming (the daily sync will mark it past)`);
 }
 
-for (const d of decks) if (!slugs.has(d)) err(`_tastings/${d}.html: no tasting with slug "${d}" (deck filename and slug must match)`);
+const deckMeta = (d) => {
+  const fm = (fs.readFileSync(rel('_tastings', `${d}.html`), 'utf8').match(/^---\n([\s\S]*?)\n---/) || [])[1];
+  return fm ? yaml.load(fm) || {} : {};
+};
+for (const d of decks) {
+  const unlisted = deckMeta(d).unlisted === true;
+  if (unlisted && slugs.has(d)) err(`_tastings/${d}.html: unlisted: true but tastings.yml has a tasting with this slug (an unlisted deck stays out of the data)`);
+  if (!unlisted && !slugs.has(d)) err(`_tastings/${d}.html: no tasting with slug "${d}" (deck filename and slug must match)`);
+}
 for (const k of Object.keys(availability)) if (!slugs.has(k)) err(`availability.yml: key "${k}" has no tasting`);
 
 const storyDir = rel('assets/social/instagram/stories/src');
