@@ -19,8 +19,8 @@ noindex: true
 # from this list:
 #   region_maps the map-only slides shown before this wine, big to
 #               narrow (country once, then region, then sub-region), as
-#               in pinot-noir-across-regions; the last one is this
-#               wine's own narrowest map, shared with no other wine.
+#               in pinot-noir-across-regions. Condrieu has no map
+#               slide of its own: it follows the Northern Rhône map.
 #               Each is a copy of a map from another deck, with that
 #               deck's label.
 #   map         the map beside the wine card
@@ -57,7 +57,6 @@ wines:
     region_maps:
       - { file: "guest-loire-rhone-piedmont/map_rhone_valley.png", tag: "Rhône Valley · Overview" }
       - { file: "guest-loire-rhone-piedmont/map_northern_rhone.png", tag: "Northern Rhône · Appellations" }
-      - { file: "guest-loire-rhone-piedmont/map_condrieu.png", tag: "Condrieu · AOP Area" }
     map: { file: "guest-loire-rhone-piedmont/map_condrieu_zoom.jpg", tag: "Condrieu · Zoomed view" }
     image: "guest-loire-rhone-piedmont/bottle_condrieu.png"
     qr: "guest-loire-rhone-piedmont/qr_condrieu.png"
@@ -254,14 +253,13 @@ wines:
 <!-- ─────────────────────────────────────────────────────────
      MAP AND WINE SLIDES, built from the front matter, big to narrow
      as in pinot-noir-across-regions (country map once, region maps,
-     then each wine after its own narrowest map):
+     then each wine; Condrieu follows the Northern Rhône map):
        map  France                map_france.jpg
        map  Loire Valley          map_loire.jpg
        map  Anjou & Saumur        map_anjou_saumur.jpg
        01 / 04  Saumur Brut       map_saumur_mousseux.png
        map  Rhône Valley          map_rhone_valley.png
        map  Northern Rhône        map_northern_rhone.png
-       map  Condrieu              map_condrieu.png
        02 / 04  Condrieu          map_condrieu_zoom.jpg
        map  Saint-Joseph          map_saint_joseph_overview.png
        03 / 04  Reflet            map_saint_joseph.png
@@ -281,7 +279,6 @@ wines:
        map_northern_rhone.png                          condrieu-horizontal/
        map_condrieu_zoom.jpg condrieu-horizontal/map_vin1_vin2_condrieu.jpg
                              (its wine slides' map, "Condrieu · Zoomed view")
-       map_condrieu.png      northern-rhone-whites/map_condrieu.jpg.png
        map_saint_joseph_overview.png
                              syrah-rhone-cortona/map_saint_joseph.jpg.png
                              (its wine slide's map, "Saint-Joseph ·
