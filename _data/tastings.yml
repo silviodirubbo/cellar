@@ -1227,15 +1227,22 @@
       image: "christmas-night-2026/bottle_fargues.png"
 
 - slug: tbd-2027-01-09
-  title: "Jura chapter tasting (TBD)"
+  title: "Chardonnay & Savagnin"
   date: 2027-01-09
   date_tbd: false
   location: "Krieg 13"
   region: "Jura"
   description: >
-    Jura chapter. Theme and wines are still to be decided.
+    Four white wines from the Jura, from L'Étoile, Arbois and Côtes du Jura.
+    Chardonnay and Savagnin, each poured in two styles: ouillé, in barrels
+    kept topped up, and sous voile, aged under a veil of yeast.
   tags:
     - Jura
+    - L'Étoile
+    - Arbois
+    - Côtes du Jura
+    - Chardonnay
+    - Savagnin
     - France
   chapter: jura
   chapter_order: 1
@@ -1245,15 +1252,21 @@
   wines: []
 
 - slug: tbd-2027-01-16
-  title: "Jura chapter tasting (TBD)"
+  title: "Poulsard & Trousseau"
   date: 2027-01-16
   date_tbd: false
   location: "Krieg 13"
   region: "Jura"
   description: >
-    Jura chapter. Theme and wines are still to be decided.
+    Four red wines from Arbois and Côtes du Jura: one Pinot Noir, two
+    Poulsards, one of them made in amphora, and one Trousseau.
   tags:
     - Jura
+    - Arbois
+    - Côtes du Jura
+    - Pinot Noir
+    - Poulsard
+    - Trousseau
     - France
   chapter: jura
   chapter_order: 2
@@ -1263,15 +1276,24 @@
   wines: []
 
 - slug: tbd-2027-01-23
-  title: "Jura chapter tasting (TBD)"
+  title: "Savagnin & Vin Jaune"
   date: 2027-01-23
   date_tbd: false
   location: "Krieg 13"
   region: "Jura"
   description: >
-    Jura chapter. Theme and wines are still to be decided.
+    Savagnin and the oxidative styles of the Jura, in four wines: a Crémant
+    du Jura, a skin-macerated Savagnin from amphora (Arbois), a Chardonnay
+    and Savagnin blend aged sous voile (Côtes du Jura) and a vin jaune from
+    Château-Chalon.
   tags:
     - Jura
+    - Crémant du Jura
+    - Arbois
+    - Côtes du Jura
+    - Château-Chalon
+    - Chardonnay
+    - Savagnin
     - France
   chapter: jura
   chapter_order: 3
@@ -1281,15 +1303,22 @@
   wines: []
 
 - slug: tbd-2027-02-06
-  title: "Jura chapter tasting (TBD)"
+  title: "Crémant & Macvin"
   date: 2027-02-06
   date_tbd: false
   location: "Krieg 13"
   region: "Jura"
   description: >
-    Jura chapter. Theme and wines are still to be decided.
+    Four wines: a Crémant du Jura blanc de noirs, a Savagnin made by a
+    Burgundy producer (Vin de France), a Côtes du Jura Chardonnay and a
+    Macvin du Jura, a fortified wine.
   tags:
     - Jura
+    - Crémant du Jura
+    - Côtes du Jura
+    - Macvin du Jura
+    - Chardonnay
+    - Savagnin
     - France
   chapter: jura
   chapter_order: 4
@@ -1299,15 +1328,21 @@
   wines: []
 
 - slug: gamay-across-regions
-  title: "Gamay Across Regions"
+  title: "Beaujolais"
   date: 2027-02-13
   date_tbd: false
   location: "Krieg 13"
-  region: "TBD"
+  region: "Beaujolais"
   description: >
-    Gamay across regions. Wines are still to be decided.
+    Gamay from two of the Beaujolais crus, Morgon and Fleurie, and a white
+    Beaujolais made from Chardonnay.
   tags:
+    - Beaujolais
+    - Morgon
+    - Fleurie
     - Gamay
+    - Chardonnay
+    - France
   chapter: grape-studies
   chapter_order: 7
   status: upcoming
@@ -1320,7 +1355,7 @@
   date: 2027-02-20
   date_tbd: false
   location: "Krieg 13"
-  region: "TBD"
+  region: "Italy"
   description: >
     The night of the Sanremo festival final. Five Italian wines, tasted
     blind. Wines are still to be decided.

@@ -32,6 +32,8 @@
   category: Region
 - name: Jura
   category: Region
+- name: Beaujolais
+  category: Region
 - name: Alsace
   category: Region
 - name: Valais
@@ -105,6 +107,20 @@
   category: Appellation
 - name: Côtes du Jura
   category: Appellation
+- name: L'Étoile
+  category: Appellation
+- name: Arbois
+  category: Appellation
+- name: Château-Chalon
+  category: Appellation
+- name: Crémant du Jura
+  category: Appellation
+- name: Macvin du Jura
+  category: Appellation
+- name: Morgon
+  category: Appellation
+- name: Fleurie
+  category: Appellation
 - name: Givry
   category: Appellation
 
@@ -143,6 +159,12 @@
 - name: Pinot Noir
   category: Grape
 - name: Gamay
+  category: Grape
+- name: Savagnin
+  category: Grape
+- name: Poulsard
+  category: Grape
+- name: Trousseau
   category: Grape
 
 - name: France
