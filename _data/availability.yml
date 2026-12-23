@@ -90,3 +90,8 @@ gamay-across-regions:
   taken: 2
   capacity: 6
   updated_at: "2026-12-23T20:57:45Z"
+
+sanremo-77:
+  taken: 1
+  capacity: 6
+  updated_at: "2026-12-23T20:59:18Z"
