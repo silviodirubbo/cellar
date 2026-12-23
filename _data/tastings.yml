@@ -1227,7 +1227,7 @@
       image: "christmas-night-2026/bottle_fargues.png"
 
 - slug: tbd-2027-01-09
-  title: "Chardonnay & Savagnin"
+  title: "Ouillé & Sous Voile"
   date: 2027-01-09
   date_tbd: false
   location: "Krieg 13"
@@ -1249,10 +1249,49 @@
   status: upcoming
   capacity: 6
   slides: false
-  wines: []
+  wines:
+    - name: "Savagnin Au Rettin"
+      producer: "Domaine des Marnes Blanches"
+      vintage: 2022
+      appellation: "L'Étoile AOC, ouillé"
+      blend: "100% Savagnin"
+      url: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
+      colour: white
+      country: France
+      region: "Jura"
+      image: "tbd-2027-01-09/bottle_au-rettin.png"
+    - name: "Chardonnay Les Bernardines"
+      producer: "Domaine des Marnes Blanches"
+      vintage: 2022
+      appellation: "Arbois AOC"
+      blend: "100% Chardonnay"
+      url: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
+      colour: white
+      country: France
+      region: "Jura"
+    - name: "Chardonnay Empreinte"
+      producer: "Domaine des Marnes Blanches"
+      vintage: 2022
+      appellation: "Côtes du Jura AOC, sous voile"
+      blend: "100% Chardonnay"
+      url: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
+      colour: white
+      country: France
+      region: "Jura"
+      image: "tbd-2027-01-09/bottle_empreinte.png"
+    - name: "Savagnin"
+      producer: "Domaine Pignier"
+      vintage: 2019
+      appellation: "Côtes du Jura AOC, sous voile"
+      blend: "100% Savagnin"
+      url: "https://www.polanerselections.com/producers/pignier/"
+      colour: white
+      country: France
+      region: "Jura"
+      image: "tbd-2027-01-09/bottle_savagnin.png"
 
 - slug: tbd-2027-01-16
-  title: "Poulsard & Trousseau"
+  title: "Jura Reds"
   date: 2027-01-16
   date_tbd: false
   location: "Krieg 13"
@@ -1273,10 +1312,41 @@
   status: upcoming
   capacity: 6
   slides: false
-  wines: []
+  wines:
+    - name: "Pinot Noir En Barberon"
+      producer: "Bénédicte & Stéphane Tissot"
+      appellation: "Côtes du Jura AOC"
+      blend: "100% Pinot Noir"
+      colour: red
+      country: France
+      region: "Jura"
+    - name: "Petit Curoulet"
+      producer: "Domaine de Saint-Pierre"
+      appellation: "Arbois AOC"
+      blend: "100% Poulsard"
+      colour: red
+      country: France
+      region: "Jura"
+    - name: "Poulsard Amphore"
+      producer: "Bénédicte & Stéphane Tissot"
+      appellation: "Arbois AOC"
+      blend: "100% Poulsard"
+      colour: red
+      country: France
+      region: "Jura"
+    - name: "Trousseau Les Gauthières"
+      producer: "Domaine Pignier"
+      vintage: 2023
+      appellation: "Côtes du Jura AOC"
+      blend: "Trousseau"
+      url: "https://www.polanerselections.com/producers/pignier/"
+      colour: red
+      country: France
+      region: "Jura"
+      image: "tbd-2027-01-16/bottle_les-gauthieres.png"
 
 - slug: tbd-2027-01-23
-  title: "Savagnin & Vin Jaune"
+  title: "Jura III"
   date: 2027-01-23
   date_tbd: false
   location: "Krieg 13"
@@ -1300,10 +1370,43 @@
   status: upcoming
   capacity: 6
   slides: false
-  wines: []
+  wines:
+    - name: "Crémant Indigène"
+      producer: "Bénédicte & Stéphane Tissot"
+      vintage: "NV"
+      appellation: "Crémant du Jura AOC, brut nature"
+      blend: "Chardonnay, Pinot Noir, Poulsard, Trousseau"
+      colour: sparkling
+      country: France
+      region: "Jura"
+    - name: "Savagnin Amphore"
+      producer: "Bénédicte & Stéphane Tissot"
+      appellation: "Arbois AOC"
+      blend: "100% Savagnin"
+      colour: white
+      country: France
+      region: "Jura"
+    - name: "Tradition"
+      producer: "Domaine Macle"
+      vintage: 2018
+      appellation: "Côtes du Jura AOC, sous voile"
+      blend: "80% Chardonnay, 20% Savagnin"
+      url: "https://www.domaine-macle.fr/"
+      colour: white
+      country: France
+      region: "Jura"
+    - name: "Château-Chalon"
+      producer: "Domaine Macle"
+      vintage: 2017
+      appellation: "Château-Chalon AOC, vin jaune"
+      blend: "100% Savagnin"
+      url: "https://www.domaine-macle.fr/"
+      colour: white
+      country: France
+      region: "Jura"
 
 - slug: tbd-2027-02-06
-  title: "Crémant & Macvin"
+  title: "Jura IV"
   date: 2027-02-06
   date_tbd: false
   location: "Krieg 13"
@@ -1325,7 +1428,40 @@
   status: upcoming
   capacity: 6
   slides: false
-  wines: []
+  wines:
+    - name: "Crémant Blanc de Noirs"
+      producer: "Bénédicte & Stéphane Tissot"
+      vintage: "NV"
+      appellation: "Crémant du Jura AOC, blanc de noirs"
+      blend: "100% Pinot Noir"
+      colour: sparkling
+      country: France
+      region: "Jura"
+    - name: "Savagnin Le Chataignier"
+      producer: "Pierre Girardin"
+      vintage: 2023
+      appellation: "Vin de France, ouillé"
+      blend: "100% Savagnin"
+      colour: white
+      country: France
+      region: "Jura"
+      image: "tbd-2027-02-06/bottle_le-chataignier.png"
+    - name: "Chardonnay"
+      producer: "Domaine Labet"
+      vintage: 2022
+      appellation: "Côtes du Jura AOC"
+      blend: "100% Chardonnay"
+      colour: white
+      country: France
+      region: "Jura"
+    - name: "Macvin Blanc"
+      producer: "Domaine des Marnes Blanches"
+      vintage: "NV"
+      appellation: "Macvin du Jura AOC, vin de liqueur"
+      url: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
+      colour: white
+      country: France
+      region: "Jura"
 
 - slug: gamay-across-regions
   title: "Beaujolais"
@@ -1348,7 +1484,40 @@
   status: upcoming
   capacity: 6
   slides: false
-  wines: []
+  wines:
+    - name: "Beaujolais Blanc"
+      producer: "Jean Foillard"
+      vintage: 2023
+      appellation: "Beaujolais AOC"
+      blend: "100% Chardonnay"
+      colour: white
+      country: France
+      region: "Beaujolais"
+    - name: "Fleurie"
+      producer: "Jean Foillard"
+      vintage: 2023
+      appellation: "Fleurie AOC"
+      blend: "100% Gamay"
+      colour: red
+      country: France
+      region: "Beaujolais"
+      image: "gamay-across-regions/bottle_fleurie.png"
+    - name: "Côte du Py"
+      producer: "Jean Foillard"
+      vintage: 2024
+      appellation: "Morgon AOC"
+      blend: "100% Gamay"
+      colour: red
+      country: France
+      region: "Beaujolais"
+    - name: "Cuvée Camille"
+      producer: "Marcel Lapierre"
+      vintage: 2024
+      appellation: "Morgon AOC"
+      blend: "100% Gamay"
+      colour: red
+      country: France
+      region: "Beaujolais"
 
 - slug: sanremo-77
   title: "Sanremo 77"

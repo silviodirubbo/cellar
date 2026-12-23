@@ -1,11 +1,55 @@
 ---
 layout: presentation
-title: "Chardonnay & Savagnin"
-# Placeholder deck for a slot whose wines are not in tastings.yml yet.
-# Date and venue come from tastings.yml. When the wines are set: add them
-# to tastings.yml and their extras here under wine_notes; the wine slides
-# below then appear on their own.
-wine_notes: []
+title: "Ouillé & Sous Voile"
+# Deck-only facts for the wine slides, matched to tastings.yml by name.
+# Name, producer, vintage, appellation and blend come from the data through
+# _includes/deck/wine-slide.html. Sources are in the slide comments below.
+# map_fallback replaces the Loire overview for a wine without its own map.
+map_fallback: "pinot-noir-across-regions/map_jura.jpg"
+map_fallback_tag: "Jura"
+wine_notes:
+  - name: "Savagnin Au Rettin"
+    soil: "White marl (Trias)"
+    rows:
+      - label: "Élevage"
+        value: "34 months in barrels and demi-muids"
+    map: "jura/map_letoile_aop.png"
+    map_tag: "L'Étoile · AOP Area"
+    map_detail: "jura/map_letoile_communes.png"
+    map_detail_tag: "L'Étoile · Communes and vineyards"
+    qr: "christmas-night-2026/qr_marnes-blanches.png"
+  - name: "Chardonnay Les Bernardines"
+    soil: "Limestone"
+    rows:
+      - label: "Élevage"
+        value: "34 months in 600 L demi-muids"
+    map: "jura/map_arbois_aop.png"
+    map_tag: "Arbois · AOP Area"
+    map_detail: "jura/map_arbois_communes.png"
+    map_detail_tag: "Arbois · Communes and vineyards"
+    qr: "christmas-night-2026/qr_marnes-blanches.png"
+  - name: "Chardonnay Empreinte"
+    soil: "White marl under limestone"
+    rows:
+      - label: "Commune"
+        value: "Cesancey"
+      - label: "Élevage"
+        value: "In barrel, not topped up"
+    map: "jura/map_cotes-du-jura_aop.png"
+    map_tag: "Côtes du Jura · AOP Area"
+    map_detail: "jura/map_cesancey_commune.png"
+    map_detail_tag: "Cesancey · Commune"
+    qr: "christmas-night-2026/qr_marnes-blanches.png"
+  - name: "Savagnin"
+    soil: "Blue and black marl (Lias)"
+    rows:
+      - label: "Élevage"
+        value: "60 months in barrel, not topped up"
+    map: "jura/map_cotes-du-jura_aop.png"
+    map_tag: "Côtes du Jura · AOP Area"
+    map_detail: "jura/map_montaigu_commune.png"
+    map_detail_tag: "Montaigu · Village of the domaine"
+    qr: "jura/qr_pignier.png"
 ---
 <style>
 
@@ -32,6 +76,71 @@ wine_notes: []
    layout's, so it wins for this page without touching other decks) */
 .cover-meta-gold { font-size: 21px; font-weight: 500; }
 
+/* ── GRAPE/BLEND INTRO ──────────────────────────────── */
+.slide-intro {
+  background: var(--warm-white); color: var(--ink);
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 72px; cursor: pointer;
+}
+.intro-label {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 18px;
+}
+.intro-grapes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.intro-grape-primary {
+  font-size: 112px; font-weight: 300; color: var(--ink); letter-spacing: -.02em;
+}
+.intro-grape-secondary {
+  font-size: 40px; font-weight: 300; font-style: italic; color: var(--ink-mid);
+  margin-top: 14px; letter-spacing: -.01em;
+}
+
+.intro-vline { width: 1px; height: 38px; background: var(--rule); margin: 28px auto; }
+.intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 640px; }
+.ig-label {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 20px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 8px;
+}
+.ig-val { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.5; }
+.ig-val em { color: var(--green); font-style: italic; }
+
+/* grape columns, same classes as saumur-champigny.html, type sized up to
+   match this grape slide */
+.intro-cols { display: flex; align-items: flex-start; width: 100%; max-width: 1080px; }
+.intro-grape-col { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 28px; }
+.ig-name { font-size: 68px; font-weight: 300; color: var(--ink); line-height: 1; letter-spacing: -.02em; margin-bottom: 20px; }
+.ig-wines { font-size: 18px; font-weight: 300; color: var(--ink-mid); line-height: 1.6; }
+.ig-wines em { color: var(--green); font-style: italic; }
+.intro-divider { width: 1px; background: var(--rule); align-self: stretch; margin: 8px 0; }
+.intro-throughline { font-size: 22px; font-weight: 300; font-style: italic; color: var(--green); }
+
+/* ── MAP-ONLY SLIDE ─────────────────────────────────── */
+.slide-map {
+  background: var(--warm-white);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.slide-map img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.map-label-center {
+  position: absolute;
+  bottom: 16px; left: 16px;
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  background: rgba(253,252,250,.9); padding: 5px 9px;
+}
+
 /* ── WINE SLIDE ─────────────────────────────────────── */
 
 /* bottle block, same as saumur-champigny.html; the slides themselves come
@@ -46,23 +155,75 @@ wine_notes: []
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 1 · COVER
-     Saturday 9 January 2027, Chardonnay & Savagnin. No cover painting yet, so the
-     cover is the plain ink background of the other decks.
+     No cover painting yet, so the cover is the plain ink background.
      ───────────────────────────────────────────────────────── -->
 {% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <div class="slide slide-cover active">
   <div class="cover-content">
     <div class="eyebrow">Wine Tasting · {{ this_tasting.date | date: "%-d %B %Y" }}</div>
-    <h1 class="cover-title">Chardonnay</h1>
-    <div class="cover-subtitle">&amp; Savagnin</div>
+    <h1 class="cover-title">Ouillé</h1>
+    <div class="cover-subtitle">&amp; Sous Voile</div>
     <div class="cover-rule"></div>
-    <div class="cover-meta">{{ this_tasting.location }}</div>
+    <div class="cover-meta">Four wines · Three appellations · Two grapes</div>
+    <div class="cover-meta-gold">Marnes Blanches · Pignier</div>
   </div>
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     WINE SLIDES, generated from tastings.yml through
-     _includes/deck/wine-slide.html. None yet: the slot has no wines.
+     SLIDE 2 · THE GRAPES
+     Each grape with its wines of the evening, from tastings.yml.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-intro">
+  <div class="intro-label">The Grapes</div>
+  <div class="intro-cols">
+    <div class="intro-grape-col">
+      <div class="ig-name">Chardonnay</div>
+      <div class="ig-wines">Les Bernardines<br>Empreinte, <em>sous voile</em></div>
+    </div>
+    <div class="intro-divider"></div>
+    <div class="intro-grape-col">
+      <div class="ig-name">Savagnin</div>
+      <div class="ig-wines">Au Rettin, <em>ouillé</em><br>Pignier 2019, <em>sous voile</em></div>
+    </div>
+  </div>
+  <div class="intro-vline"></div>
+  <div class="intro-throughline">Ouillé: barrels kept topped up. Sous voile: aged under a veil of yeast.</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDE 3 · FRANCE MAP
+     Shared with _tastings/pinot-noir-across-regions.html.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-map" style="position:relative;">
+  <img src="{{ site.baseurl }}/assets/tastings/pinot-noir-across-regions/map_france.jpg" alt="France · Wine Regions" loading="lazy">
+  <div class="map-label-center">France · Wine Regions</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDE 4 · JURA MAP
+     Shared with _tastings/pinot-noir-across-regions.html.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-map" style="position:relative;">
+  <img src="{{ site.baseurl }}/assets/tastings/pinot-noir-across-regions/map_jura.jpg" alt="Jura" loading="lazy">
+  <div class="map-label-center">Jura</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDES 5 ON · THE FOUR WINES, generated from tastings.yml
+     Per wine: the appellation map, then the detailed map where there is one.
+     Maps, in assets/tastings/jura/: drawn for this site from Overture Maps data (OpenStreetMap, release
+     2026-12-16): commune boundaries, rivers and vineyard parcels; relief from
+     the AWS Terrain Tiles. Areas follow the commune lists of the appellations
+     (fr.wikipedia.org, citing INAO). An AOP area is shown as whole communes,
+     not as the parcels classified within them. Credit is in the image.
+     Bottles: fr.millesima.ch, where there is one. The Pignier photo shows the
+     2002 label; the wine poured is the 2019.
+     QR: only for producers whose page could be checked.
+     Facts: Marnes Blanches 2022s and Pignier Savagnin 2019: fr.millesima.ch product
+     pages. One retailer lists Au Rettin as not topped up; Millesima says
+     ouille, as does the description in tastings.yml. Les Bernardines is
+     listed as Arbois by Millesima; its parcel is not named, so the detail map
+     shows the appellation.
      ───────────────────────────────────────────────────────── -->
 {% for wine in this_tasting.wines %}
 {% include deck/wine-slide.html wine=wine index=forloop.index total=forloop.length %}

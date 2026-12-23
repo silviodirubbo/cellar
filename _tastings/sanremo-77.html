@@ -1,11 +1,8 @@
 ---
 layout: presentation
 title: "Sanremo 77"
-# Placeholder deck for a slot whose wines are not decided yet. Date and
-# venue come from tastings.yml. When the wines are set: add them to
-# tastings.yml and their extras here under wine_notes; the wine slides
-# below then appear on their own.
-wine_notes: []
+# Blind tasting: no wine, producer, grape, region or bottle may appear here
+# or in tastings.yml before the evening, so there is no wine loop.
 ---
 <style>
 
@@ -32,6 +29,61 @@ wine_notes: []
    layout's, so it wins for this page without touching other decks) */
 .cover-meta-gold { font-size: 21px; font-weight: 500; }
 
+/* ── GRAPE/BLEND INTRO ──────────────────────────────── */
+.slide-intro {
+  background: var(--warm-white); color: var(--ink);
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 72px; cursor: pointer;
+}
+.intro-label {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 18px;
+}
+.intro-grapes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.intro-grape-primary {
+  font-size: 112px; font-weight: 300; color: var(--ink); letter-spacing: -.02em;
+}
+.intro-grape-secondary {
+  font-size: 40px; font-weight: 300; font-style: italic; color: var(--ink-mid);
+  margin-top: 14px; letter-spacing: -.01em;
+}
+
+.intro-vline { width: 1px; height: 38px; background: var(--rule); margin: 28px auto; }
+.intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 640px; }
+.ig-label {
+  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 20px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 8px;
+}
+.ig-val { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.5; }
+.ig-val em { color: var(--green); font-style: italic; }
+
+/* ── MAP-ONLY SLIDE ─────────────────────────────────── */
+.slide-map {
+  background: var(--warm-white);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.slide-map img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.map-label-center {
+  position: absolute;
+  bottom: 16px; left: 16px;
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  background: rgba(253,252,250,.9); padding: 5px 9px;
+}
+
 /* ── WINE SLIDE ─────────────────────────────────────── */
 
 /* bottle block, same as saumur-champigny.html; the slides themselves come
@@ -46,10 +98,7 @@ wine_notes: []
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 1 · COVER
-     Saturday 20 February 2027, Sanremo 77, the night of the Sanremo
-     festival final: five Italian wines, tasted blind, not decided yet.
-     No cover painting yet, so the cover is the plain ink background of
-     the other decks.
+     No cover painting yet, so the cover is the plain ink background.
      ───────────────────────────────────────────────────────── -->
 {% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <div class="slide slide-cover active">
@@ -57,14 +106,39 @@ wine_notes: []
     <div class="eyebrow">Wine Tasting · {{ this_tasting.date | date: "%-d %B %Y" }}</div>
     <h1 class="cover-title">Sanremo 77</h1>
     <div class="cover-rule"></div>
-    <div class="cover-meta">{{ this_tasting.location }}</div>
+    <div class="cover-meta">Five wines · Tasted blind</div>
   </div>
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     WINE SLIDES, generated from tastings.yml through
-     _includes/deck/wine-slide.html. None yet: the slot has no wines.
+     SLIDE 2 · ITALY MAP
+     Drawn for this site from Overture Maps data (OpenStreetMap, release
+     2026-12-16): the twenty regions, none highlighted. Credit is in the image.
      ───────────────────────────────────────────────────────── -->
-{% for wine in this_tasting.wines %}
-{% include deck/wine-slide.html wine=wine index=forloop.index total=forloop.length %}
-{% endfor %}
+<div class="slide slide-map" style="position:relative;">
+  <img src="{{ site.baseurl }}/assets/tastings/sanremo-77/map_italy.png" alt="Italy · Regions" loading="lazy">
+  <div class="map-label-center">Italy · Regions</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDE 3 · THE BLIND FORMAT
+     Same layout and classes as the grape slide of vouvray-montlouis.html,
+     five columns set inline on the grid.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-intro">
+  <div class="intro-label">Tasted Blind</div>
+  <div class="intro-grapes">
+    <div class="intro-grape-primary">Five wines</div>
+    <div class="intro-grape-secondary">Known by number until the end of the tasting</div>
+  </div>
+  <div class="intro-vline"></div>
+  <div class="intro-grid" style="grid-template-columns: repeat(5, 1fr); max-width: 880px;">
+    <div><div class="intro-grape-primary" style="font-size: 72px;">1</div><div class="ig-label" style="margin: 10px 0 0;">Wine</div></div>
+    <div><div class="intro-grape-primary" style="font-size: 72px;">2</div><div class="ig-label" style="margin: 10px 0 0;">Wine</div></div>
+    <div><div class="intro-grape-primary" style="font-size: 72px;">3</div><div class="ig-label" style="margin: 10px 0 0;">Wine</div></div>
+    <div><div class="intro-grape-primary" style="font-size: 72px;">4</div><div class="ig-label" style="margin: 10px 0 0;">Wine</div></div>
+    <div><div class="intro-grape-primary" style="font-size: 72px;">5</div><div class="ig-label" style="margin: 10px 0 0;">Wine</div></div>
+  </div>
+  <div class="intro-vline"></div>
+  <div class="ig-val" style="font-size: 20px;">All five are Italian. The bottles stay covered while we taste.<br>Names are revealed after the fifth wine.</div>
+</div>

@@ -14,7 +14,7 @@
     soil      Soil row
     rows      extra rows, a list of { label, value }
     map       path under assets/tastings/, used only once the file
-              exists; until then the shared Loire map is shown
+              exists; until then the fallback map is shown (below)
     map_tag   label for that map
     map_detail      path under assets/tastings/ of a detailed map (commune,
                     vineyard or lieu-dit). Once the file exists, a second
@@ -23,6 +23,12 @@
                     its single topline slide.
     map_detail_tag  label for the detailed map
     qr        path under assets/tastings/, shown only if it exists
+  The fallback map is <slug>/map_loire.jpg, "Loire Valley · Overview".
+  A deck outside the Loire names its own in its front matter:
+    map_fallback      path under assets/tastings/
+    map_fallback_tag  label for it; defaults to the appellation
+  A wine with no vintage, blend or image in the data gets no Vintage row,
+  no Blend row or an empty bottle space.
   Each field row also carries a class naming its field (w-meta--vintage,
   --blend, --style, --lieu-dit, --soil, and for rows the slugified label,
   e.g. w-meta--elevage), so a deck can lay the fields out in its own
@@ -45,7 +51,7 @@
 {% if map_file %}
   {% assign map_src = map_path %}{% assign map_label = note.map_tag | default: appel %}
 {% else %}
-  {% assign map_src = "/assets/tastings/" | append: page.slug | append: "/map_loire.jpg" %}{% assign map_label = "Loire Valley · Overview" %}
+  {% assign map_src = "/assets/tastings/" | append: page.slug | append: "/map_loire.jpg" %}{% assign map_label = "Loire Valley · Overview" %}{% if page.map_fallback %}{% assign map_src = "/assets/tastings/" | append: page.map_fallback %}{% assign map_label = page.map_fallback_tag | default: appel %}{% endif %}
 {% endif %}
 
 {% assign detail_file = nil %}
@@ -68,14 +74,14 @@
       <div class="w-hrule"></div>
     </div>
     <div class="wine-bottle">
-      <img src="{{ site.baseurl }}/assets/tastings/{{ w.image }}" alt="{{ w.name }}, {{ w.producer }}" loading="lazy">
+      {% if w.image %}<img src="{{ site.baseurl }}/assets/tastings/{{ w.image }}" alt="{{ w.name }}, {{ w.producer }}" loading="lazy">{% endif %}
     </div>
     <div class="wine-info">
       <div class="info-text">
         <div class="w-name">{{ w.name }}</div>
         <div class="w-producer">{{ w.producer }}</div>
-        <div class="w-meta w-meta--vintage"><span class="w-ml">Vintage</span><span class="w-mv">{{ w.vintage }}</span></div>
-        <div class="w-meta w-meta--blend"><span class="w-ml">Blend</span><span class="w-mv">{{ w.blend }}</span></div>
+        {% if w.vintage %}<div class="w-meta w-meta--vintage"><span class="w-ml">Vintage</span><span class="w-mv">{{ w.vintage }}</span></div>{% endif %}
+        {% if w.blend %}<div class="w-meta w-meta--blend"><span class="w-ml">Blend</span><span class="w-mv">{{ w.blend }}</span></div>{% endif %}
         {% if style %}<div class="w-meta w-meta--style"><span class="w-ml">Style</span><span class="w-mv">{{ style }}</span></div>{% endif %}
         {% if note.lieu_dit %}<div class="w-meta w-meta--lieu-dit"><span class="w-ml">Lieu-Dit</span><span class="w-mv">{{ note.lieu_dit }}</span></div>{% endif %}
         {% if note.soil %}<div class="w-meta w-meta--soil"><span class="w-ml">Soil</span><span class="w-mv">{{ note.soil }}</span></div>{% endif %}
