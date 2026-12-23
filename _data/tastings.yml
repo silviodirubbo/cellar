@@ -1249,7 +1249,7 @@
   status: upcoming
   capacity: 6
   cost_estimate: "37 CHF"
-  slides: false
+  slides: true
   wines:
     - name: "Savagnin Au Rettin"
       producer: "Domaine des Marnes Blanches"
@@ -1313,7 +1313,7 @@
   status: upcoming
   capacity: 6
   cost_estimate: "43 CHF"
-  slides: false
+  slides: true
   wines:
     - name: "Pinot Noir En Barberon"
       producer: "Bénédicte & Stéphane Tissot"
@@ -1372,7 +1372,7 @@
   status: upcoming
   capacity: 6
   cost_estimate: "54 CHF"
-  slides: false
+  slides: true
   wines:
     - name: "Crémant Indigène"
       producer: "Bénédicte & Stéphane Tissot"
@@ -1431,7 +1431,7 @@
   status: upcoming
   capacity: 6
   cost_estimate: "45 CHF"
-  slides: false
+  slides: true
   wines:
     - name: "Crémant Blanc de Noirs"
       producer: "Bénédicte & Stéphane Tissot"
@@ -1488,7 +1488,7 @@
   status: upcoming
   capacity: 6
   cost_estimate: "29 CHF"
-  slides: false
+  slides: true
   wines:
     - name: "Beaujolais Blanc"
       producer: "Jean Foillard"
