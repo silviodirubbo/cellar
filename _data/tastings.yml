@@ -1264,7 +1264,7 @@
     - name: "Chardonnay Les Bernardines"
       producer: "Domaine des Marnes Blanches"
       vintage: 2022
-      appellation: "Arbois AOC"
+      appellation: "Arbois AOC, ouillé"
       blend: "100% Chardonnay"
       url: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
       colour: white
