@@ -23,7 +23,7 @@
 #                      omitted). The live count of places taken lives in
 #                      _data/availability.yml, written by the
 #                      update-availability workflow
-#   cost_estimate:     string e.g. "32 CHF"
+#   cost_estimate:     string e.g. "32 CHF", per person: bottles shared by the table, plus food
 #   slides:            true once presentation is ready
 #   wines:             list of wines (for presentation slides); each wine may
 #                      include a url field, the producer page a QR code was
@@ -1248,6 +1248,7 @@
   chapter_order: 1
   status: upcoming
   capacity: 6
+  cost_estimate: "37 CHF"
   slides: false
   wines:
     - name: "Savagnin Au Rettin"
@@ -1311,6 +1312,7 @@
   chapter_order: 2
   status: upcoming
   capacity: 6
+  cost_estimate: "43 CHF"
   slides: false
   wines:
     - name: "Pinot Noir En Barberon"
@@ -1369,6 +1371,7 @@
   chapter_order: 3
   status: upcoming
   capacity: 6
+  cost_estimate: "54 CHF"
   slides: false
   wines:
     - name: "Crémant Indigène"
@@ -1427,6 +1430,7 @@
   chapter_order: 4
   status: upcoming
   capacity: 6
+  cost_estimate: "45 CHF"
   slides: false
   wines:
     - name: "Crémant Blanc de Noirs"
@@ -1483,6 +1487,7 @@
   chapter_order: 7
   status: upcoming
   capacity: 6
+  cost_estimate: "29 CHF"
   slides: false
   wines:
     - name: "Beaujolais Blanc"

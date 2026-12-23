@@ -48,7 +48,7 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - `chapter` and `chapter_order` from step 1.
    - `status: upcoming` (the daily sync turns it to `past` the day after).
    - `capacity`: places at the table, 6 if left out.
-   - `cost_estimate`, for example `"38 CHF"`.
+   - `cost_estimate`, for example `"38 CHF"`: per person, the bottles divided by the table plus about 10 CHF for food.
    - `slides: false` until the deck exists.
    - `wines`: `name`, `producer`, `vintage`, `appellation`, `blend`, `colour`, `country`, `region`, `image`, and optionally `url`.
 3. **Assets.** Create `assets/tastings/<slug>/`:
@@ -109,4 +109,4 @@ Jekyll · GitHub Pages · Formspree · Supabase (reserved)
 
 ---
 
-*Cost = bottles only. Nothing on top.*
+*Cost = bottles, plus about 10 CHF each for food. Nothing on top.*
