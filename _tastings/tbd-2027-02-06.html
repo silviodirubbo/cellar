@@ -50,9 +50,15 @@ wine_notes:
 
 /* ── COVER ──────────────────────────────────────────── */
 .slide-cover {
-  background: var(--ink);
+  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/tbd-2027-02-06/cover.jpg') center/cover no-repeat;
   flex-direction: column; align-items: center; justify-content: center;
   text-align: center; cursor: pointer; position: relative;
+}
+.slide-cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(26,24,20,.62);
+  z-index: 0;
 }
 .cover-content { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
 .eyebrow {
@@ -69,7 +75,24 @@ wine_notes:
 /* overrides the shared .cover-meta-gold from _layouts/presentation.html,
    scoped to this deck only (this <style> block renders after the
    layout's, so it wins for this page without touching other decks) */
-.cover-meta-gold { font-size: 21px; font-weight: 500; }
+.cover-meta-gold { font-size: 21px; font-weight: 500; color: #E2C27E; }
+/* lighter than the Loire covers: the small type crosses pale parts of the painting */
+.slide-cover .eyebrow { color: rgba(253,252,250,.72); }
+
+.cover-credit {
+  position: absolute; z-index: 1;
+  bottom: 11%; left: 24px; /* above the painter's signature */
+  text-align: left;
+}
+.cover-credit-title {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 9px;
+  font-style: italic; letter-spacing: .06em; color: rgba(253,252,250,.5);
+  margin-bottom: 2px;
+}
+.cover-credit-artist {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
+  letter-spacing: .1em; text-transform: uppercase; color: rgba(253,252,250,.38);
+}
 
 /* ── GRAPE/BLEND INTRO ──────────────────────────────── */
 .slide-intro {
@@ -150,7 +173,9 @@ wine_notes:
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 1 · COVER
-     No cover painting yet, so the cover is the plain ink background.
+     Image: assets/tastings/tbd-2027-02-06/cover.jpg
+     "Jura Landscape", Gustave Courbet. Title supplied by the host, without a date.
+     Cropped to 16:9 from the top, to keep the lower part and the signature.
      ───────────────────────────────────────────────────────── -->
 {% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <div class="slide slide-cover active">
@@ -160,6 +185,10 @@ wine_notes:
     <div class="cover-rule"></div>
     <div class="cover-meta">Four wines · One Vin de France</div>
     <div class="cover-meta-gold">Tissot · Pierre Girardin · Labet · Marnes Blanches</div>
+  </div>
+  <div class="cover-credit">
+    <div class="cover-credit-title">Jura Landscape</div>
+    <div class="cover-credit-artist">Gustave Courbet</div>
   </div>
 </div>
 

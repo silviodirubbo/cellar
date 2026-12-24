@@ -1,0 +1,32 @@
+{% comment %}
+  Painting word: one large italic word dead centre on a full-bleed
+  painting (cropped, never stretched), with a small line under it and the
+  painter's name at the foot. A flat tint covers the painting, no
+  gradient. The Cellar mark (three circles, the middle
+  one filled, as in the site header) sits at the top left as a watermark.
+  Content stays inside the safe zone: 250px top, 340px bottom.
+  Page front matter: story_bg (sets the chapter colour), painting (file
+  next to the source in src/), painting_position, tint (CSS colour),
+  tint_blend (CSS blend mode, default normal), veil (optional second flat
+  layer, CSS colour), word, word_color, line, credit.
+{% endcomment %}
+<style>
+  .story-pword__art, .story-pword__tint { position: absolute; inset: 0; }
+  .story-pword__art { background-size: cover; background-repeat: no-repeat; }
+  .story-pword__circles { position: absolute; top: 254px; left: 104px; display: flex; gap: 20px; opacity: .45; }
+  .story-pword__circles span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--warm-white); box-sizing: border-box; }
+  .story-pword__circles .is-full { background: var(--warm-white); }
+  .story-pword p { max-width: none; }
+  .story-pword__word { position: absolute; left: 0; right: 0; top: 920px; transform: translate(7px, -50%); margin: 0; text-align: center; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 400px; line-height: 1; }
+  .story-pword__line { position: absolute; left: 0; right: 0; top: 1170px; margin: 0; text-align: center; font-family: var(--font-mono); font-weight: 300; font-size: 27px; letter-spacing: .14em; text-transform: uppercase; color: rgba(253,252,250,.9); }
+  .story-pword__credit { position: absolute; left: 0; right: 0; bottom: 344px; margin: 0; text-align: center; font-family: var(--font-mono); font-weight: 300; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: rgba(253,252,250,.9); }
+</style>
+<div class="story story--{{ page.story_bg }} story-pword">
+  <div class="story-pword__art" style="background-image: url('{{ '/assets/social/instagram/stories/src/' | append: page.painting | relative_url }}'); background-position: {{ page.painting_position | default: 'center' }};" aria-hidden="true"></div>
+  {% if page.tint %}<div class="story-pword__tint" style="background: {{ page.tint }}; mix-blend-mode: {{ page.tint_blend | default: 'normal' }};" aria-hidden="true"></div>{% endif %}
+  {% if page.veil %}<div class="story-pword__tint" style="background: {{ page.veil }};" aria-hidden="true"></div>{% endif %}
+  <div class="story-pword__circles" aria-hidden="true"><span></span><span class="is-full"></span><span></span></div>
+  <h1 class="story-pword__word" style="color: {{ page.word_color | default: 'var(--warm-white)' }};">{{ page.word }}</h1>
+  <p class="story-pword__line">{{ page.line }}</p>
+  <p class="story-pword__credit">{{ page.credit }}</p>
+</div>

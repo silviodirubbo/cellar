@@ -55,9 +55,15 @@ wine_notes:
 
 /* ── COVER ──────────────────────────────────────────── */
 .slide-cover {
-  background: var(--ink);
+  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/tbd-2027-01-09/cover.jpg') center 72%/cover no-repeat;
   flex-direction: column; align-items: center; justify-content: center;
   text-align: center; cursor: pointer; position: relative;
+}
+.slide-cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(26,24,20,.7);
+  z-index: 0;
 }
 .cover-content { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
 .eyebrow {
@@ -74,7 +80,24 @@ wine_notes:
 /* overrides the shared .cover-meta-gold from _layouts/presentation.html,
    scoped to this deck only (this <style> block renders after the
    layout's, so it wins for this page without touching other decks) */
-.cover-meta-gold { font-size: 21px; font-weight: 500; }
+.cover-meta-gold { font-size: 21px; font-weight: 500; color: #E2C27E; }
+/* lighter than the Loire covers: the small type crosses pale parts of the painting */
+.slide-cover .eyebrow { color: rgba(253,252,250,.72); }
+
+.cover-credit {
+  position: absolute; z-index: 1;
+  bottom: 20px; left: 24px;
+  text-align: left;
+}
+.cover-credit-title {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 9px;
+  font-style: italic; letter-spacing: .06em; color: rgba(253,252,250,.5);
+  margin-bottom: 2px;
+}
+.cover-credit-artist {
+  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
+  letter-spacing: .1em; text-transform: uppercase; color: rgba(253,252,250,.38);
+}
 
 /* ── GRAPE/BLEND INTRO ──────────────────────────────── */
 .slide-intro {
@@ -155,7 +178,10 @@ wine_notes:
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 1 · COVER
-     No cover painting yet, so the cover is the plain ink background.
+     Image: assets/tastings/tbd-2027-01-09/cover.jpg
+     "Winter in the Jura", Gustave Courbet, c. 1875. The Phillips Collection, object 0343, compared with the museum image: same painting.
+     The file is the whole painting; the slide shows it at 72% so that the woman
+     stands clear below the text. The signature then falls outside the slide.
      ───────────────────────────────────────────────────────── -->
 {% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <div class="slide slide-cover active">
@@ -166,6 +192,10 @@ wine_notes:
     <div class="cover-rule"></div>
     <div class="cover-meta">Four wines · Three appellations · Two grapes</div>
     <div class="cover-meta-gold">Marnes Blanches · Pignier</div>
+  </div>
+  <div class="cover-credit">
+    <div class="cover-credit-title">Winter in the Jura</div>
+    <div class="cover-credit-artist">Gustave Courbet, c. 1875</div>
   </div>
 </div>
 
