@@ -1,0 +1,19 @@
+{% comment %}
+  Phones only: a slim bar at the foot of the screen with the next evening
+  and its "I'm coming" button. assets/js/main.js shows it while no other
+  button for that evening is in view; without JavaScript it stays hidden.
+  Params: tasting (the next dated evening); link: true on a page without the
+  sign-up dialog's data (Home), where the button leads to the Tastings page.
+{% endcomment %}
+{% capture bar_attrs %}{% include evening-attrs.html tasting=include.tasting %}{% endcapture %}
+<aside class="next-bar" id="nextBar" aria-label="Next evening" hidden>
+  <div class="next-bar__text">
+    <span class="next-bar__when">{{ include.tasting.date | date: "%a %-d %b" }}, {{ ev_start }}{% if avail_left == 0 %} · Fully booked{% elsif avail_left == 1 %} · 1 place left{% elsif avail_left %} · {{ avail_left }} places left{% endif %}</span>
+    <span class="next-bar__title">{{ include.tasting.title }}</span>
+  </div>
+  {% if include.link %}
+  <a class="btn btn--green next-bar__btn" href="{{ '/tastings/' | relative_url }}#join-{{ include.tasting.slug }}">I'm coming</a>
+  {% else %}
+  <button type="button" class="btn btn--green next-bar__btn signup-btn" {{ bar_attrs }}>I'm coming</button>
+  {% endif %}
+</aside>

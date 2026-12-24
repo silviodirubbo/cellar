@@ -4,7 +4,9 @@
    Every wine is one <li class="wine"> in a single grid (#wineGrid),
    rendered by wines/index.html with these attributes:
    data-status, data-colour, data-country, data-region, data-chapter,
-   data-chapter-title, data-chapter-order, data-search.
+   data-chapter-title, data-chapter-order, data-blend, data-search.
+   Grapes are read from data-blend ("Grenache 65%, Syrah 35%"), so a
+   blend is found under each of its grapes.
    Filter groups and their chips are built here from that data, so new
    wines or chapters appear without touching the template. The chips sit
    in a dropdown (a full-screen sheet on phones), the same pattern as the
@@ -67,6 +69,15 @@
   const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   cards.forEach(c => { c.dataset.search = fold(c.dataset.search); });
 
+  // "Grenache 65%, Mourvèdre 20%, autres 15%" -> [Grenache, Mourvèdre].
+  // Percentages, bracketed notes and anything after a middle dot
+  // ("Marsanne · Vieilles Vignes") are not grapes, nor is "autres".
+  const grapesOf = blend => Array.from(new Set(
+    (blend || '').replace(/\([^)]*\)/g, '').split(/,| and /)
+      .map(part => part.split('·')[0].replace(/[\d.]+\s*%/g, '').trim())
+      .filter(name => name && name.toLowerCase() !== 'autres')));
+  const grapes = new Map(cards.map(c => [c, grapesOf(c.dataset.blend)]));
+
   // Which filters exist, and how each one reads and sorts.
   const GROUPS = [
     { key: 'status',  label: 'Status',
@@ -75,6 +86,11 @@
     { key: 'colour',  label: 'Colour',
       label_for: cap,
       order: ['red', 'white', 'rosé', 'sparkling'] },
+    { key: 'grape',   label: 'Grape',
+      label_for: v => v,
+      values_of: c => grapes.get(c),   // a wine can have several
+      sort: 'count',
+      first: 8 },                      // the rest open with a button
     { key: 'country', label: 'Country',
       label_for: v => v },
     { key: 'region',  label: 'Region',
@@ -85,6 +101,8 @@
       sort: 'chapter' }
   ];
 
+  const valuesOf = (g, card) => g.values_of ? g.values_of(card) : [card.dataset[g.key]].filter(Boolean);
+
   const labels = {};   // group key -> value -> chip text
   const state = { q: '' };
   GROUPS.forEach(g => { state[g.key] = null; });
@@ -94,7 +112,7 @@
     if (state.q && card.dataset.search.indexOf(state.q) === -1) return false;
     return GROUPS.every(g => {
       if (g.key === ignoreKey || !state[g.key]) return true;
-      return card.dataset[g.key] === state[g.key];
+      return valuesOf(g, card).includes(state[g.key]);
     });
   }
 
@@ -106,10 +124,10 @@
       const seen = new Map();   // value -> first card carrying it
       const totals = {};
       cards.forEach(c => {
-        const v = c.dataset[g.key];
-        if (!v) return;
-        if (!seen.has(v)) seen.set(v, c);
-        totals[v] = (totals[v] || 0) + 1;
+        valuesOf(g, c).forEach(v => {
+          if (!seen.has(v)) seen.set(v, c);
+          totals[v] = (totals[v] || 0) + 1;
+        });
       });
       if (seen.size < 2) return;   // a one-option filter filters nothing
 
@@ -154,6 +172,22 @@
         chipsByGroup[g.key].push(chip);
       });
 
+      if (g.first && values.length > g.first + 1) {
+        const extra = chipsByGroup[g.key].slice(g.first);
+        extra.forEach(chip => { chip.hidden = true; });
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'wine-filter__more';
+        more.textContent = 'All ' + values.length + ' ' + g.label.toLowerCase() + 's';
+        more.addEventListener('click', e => {
+          e.stopPropagation();   // the button goes away: not a click outside the panel
+          extra.forEach(chip => { chip.hidden = false; });
+          more.remove();
+          extra[0].focus();
+        });
+        items.appendChild(more);
+      }
+
       wrap.appendChild(label);
       wrap.appendChild(items);
       groupsEl.appendChild(wrap);
@@ -172,8 +206,9 @@
     // Each chip's number is how many wines it would give with the OTHER
     // filters as they are now, so a click never lands on an empty grid.
     Object.keys(chipsByGroup).forEach(key => {
+      const group = GROUPS.find(g => g.key === key);
       chipsByGroup[key].forEach(chip => {
-        const n = cards.filter(c => matches(c, key) && c.dataset[key] === chip.dataset.value).length;
+        const n = cards.filter(c => matches(c, key) && valuesOf(group, c).includes(chip.dataset.value)).length;
         chip.querySelector('.chip__n').textContent = n;
         const active = state[key] === chip.dataset.value;
         chip.classList.toggle('chip--active', active);

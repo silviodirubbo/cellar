@@ -2,7 +2,8 @@ name: Check
 
 # Builds the site the way GitHub Pages does and checks it: the data and
 # the files it points to (scripts/validate-data.js), the image size table
-# (scripts/image-sizes.js --check) and every internal link and asset
+# (scripts/image-sizes.js --check), the small image copies
+# (scripts/small-images.js --check) and every internal link and asset
 # (scripts/check-links.js). It only reports: the Pages deploy does not
 # wait for it, so a red Check means "look at this", not "the site is down".
 #
@@ -52,6 +53,10 @@ jobs:
       - name: Image size table is current
         if: always()
         run: node scripts/image-sizes.js --check
+
+      - name: Small images are current
+        if: always()
+        run: node scripts/small-images.js --check
 
       - name: Internal links and assets
         if: always()

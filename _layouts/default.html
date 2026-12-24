@@ -32,7 +32,7 @@
   </main>
   {% include footer.html %}
   <!-- Global JS -->
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% if page.supabase %}
   <script src="{{ '/assets/js/supabase.js' | relative_url }}"></script>
   {% endif %}

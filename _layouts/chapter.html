@@ -42,7 +42,7 @@ layout: default
               {% if tasting.date_tbd %}
                 <span class="date-tbd">Date TBD</span>
               {% else %}
-                <time datetime="{{ tasting.date }}">{{ tasting.date | date: "%-d %b %Y" }}</time>
+                <time datetime="{{ tasting.date }}">{{ tasting.date | date: "%-d %b %Y" }}{% if tasting.status == "upcoming" %}, {{ tasting.start_time | default: site.evening_start }}{% endif %}</time>
               {% endif %}
               <span class="label">{{ tasting.region }}</span>
               {% if tasting.wines.size > 0 %}<span class="label">{{ tasting.wines.size }} wines</span>{% endif %}

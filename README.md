@@ -19,6 +19,7 @@ _data/availability.yml  - live places taken per tasting, written by the calendar
 _tastings/              - one HTML presentation file per tasting
 _chapters/              - one file per curriculum chapter
 chapters/               - chapters index page
+assets/small/           - small copies of covers and bottles for the pages, written by scripts/small-images.js
 assets/tastings/        - images, maps, QR codes, and PDFs per tasting
 assets/social/          - off-site post assets, not used by the site
   instagram/feed/       - Instagram feed posts, one folder per post (src/ rebuilds it)
@@ -29,7 +30,7 @@ _includes/              - nav, footer, chapter progress, story/ slide partials
 assets/css/main.css     - full site styles (fonts.css: the self-hosted @font-face rules)
 assets/fonts/           - Cormorant Garamond and DM Mono, woff2, latin and latin-ext
 assets/js/              - main.js (site-wide), forms.js (dialogs), wines.js (Wines page), supabase.js (reserved)
-scripts/                - status sync, availability updater, data and link checks, image size table, Story renderer
+scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, Story renderer
 tools/calendar-sync/    - Google Apps Script that sends invite counts to GitHub (not built into the site; setup in its README)
 wines/                  - wine grid with filters and hover details (built from _data/tastings.yml)
 planner/                - redirect stub to /tastings/ (old shared links); sign-up and proposals now live on the Tastings page
@@ -48,6 +49,7 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - `chapter` and `chapter_order` from step 1.
    - `status: upcoming` (the daily sync turns it to `past` the day after).
    - `capacity`: places at the table, 6 if left out.
+   - optionally `start_time` and `end_time` (`"19:30"`, in quotes, Geneva time) when an evening differs from the usual 20:00 to 23:00, which is set once in `_config.yml` (`evening_start`, `evening_end`). The site and the calendar entries both read them.
    - `cost_estimate`, for example `"38 CHF"`: per person, the bottles divided by the table plus about 10 CHF for food.
    - `slides: false` until the deck exists.
    - `wines`: `name`, `producer`, `vintage`, `appellation`, `blend`, `colour`, `country`, `region`, `image`, and optionally `url`.
@@ -55,6 +57,7 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - the cover: a file whose name starts with `cover` (`cover.jpg` or `cover.png`). It is found by that prefix and used on the schedule card and the feature card. The link preview is separate (see below).
    - bottle pictures (`bottle_<name>.png`), maps and QR codes (`qr_<producer>.png`). Maps: `map_<appellation>_aop.png` for the topline appellation map (the first slide of a wine), `map_<appellation>_communes.png` or `map_<appellation>_vineyards.png` for a detailed commune or parcel map of the whole appellation, and `map_<lieu-dit>_lieudit.png` for a single site (outline from the French cadastre, only where a source ties the wine to that plot). A detailed map named as `map_detail` in the deck's `wine_notes` adds a second slide for that wine, right after the first, once the file exists. Shared maps (`map_loire.jpg`, `map_touraine.png`) are referenced, not copied. The Jura chapter's maps and QR codes sit together in `assets/tastings/jura/`. A deck outside the Loire sets `map_fallback` (and `map_fallback_tag`) in its front matter, the map shown for a wine that has none of its own. Each wine's `image` field points to its bottle, relative to `assets/tastings/`.
    - then run `node scripts/image-sizes.js`: it records the pixel size of the cover and bottles in `_data/image_sizes.yml`, which the pages use for the `width` and `height` of those images. The Check workflow fails when this file is out of date.
+   - and `cd scripts && npm install && node small-images.js`: it writes the small copies of the cover and bottles in `assets/small/` that Home, Tastings and Wines show. The decks always use the originals. An image without a small copy is shown at full size, and the Check workflow fails until the script has run.
 4. **Deck.** Copy the most recent deck (for example `_tastings/sancerre-pouilly-fume.html`) to `_tastings/<slug>.html`:
    - set `title` in the front matter to the tasting title;
    - keep the `{% assign this_tasting = ... %}` line, which fills in the cover date from the data;

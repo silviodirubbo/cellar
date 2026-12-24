@@ -1,0 +1,12 @@
+{%- comment -%}
+  The data-* attributes that describe one dated evening, for every button
+  that signs up for it or saves it to a calendar. Read by assets/js/main.js
+  (calendar entries) and assets/js/forms.js (the sign-up dialog).
+  Param: tasting (an entry of _data/tastings.yml).
+  Also sets, for the caller: ev_start and ev_end ("20:00", "23:00").
+{%- endcomment -%}
+{%- assign ev_start = include.tasting.start_time | default: site.evening_start -%}
+{%- assign ev_end = include.tasting.end_time | default: site.evening_end -%}
+{%- assign ev_day = include.tasting.date | date: "%Y-%m-%d" -%}
+{%- capture ev_avail %}{% include availability.html tasting=include.tasting %}{% endcapture -%}
+data-slug="{{ include.tasting.slug }}" data-title="{{ include.tasting.title | escape }}" data-start="{{ ev_day }}T{{ ev_start }}" data-end="{{ ev_day }}T{{ ev_end }}" data-when="{{ include.tasting.date | date: '%A %-d %B' }}, {{ ev_start }} to {{ ev_end }}" data-location="{{ include.tasting.location | escape }}" data-cost="{{ include.tasting.cost_estimate }}"{% if include.tasting.slides %} data-slides="true"{% endif %}{% if avail_left %} data-available="{{ avail_left }}" data-capacity="{{ avail_capacity }}"{% endif %}{% if include.tasting.slug == "christmas-night-2026" %} data-bring{% endif %}

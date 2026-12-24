@@ -22,6 +22,7 @@
 //   - availability: every key in _data/availability.yml is a tasting
 //   - capacity: a whole number above 0 when present; an upcoming tasting
 //     without one gets a warning (the site then assumes 6)
+//   - start_time, end_time: "HH:MM" in quotes when present
 //   - force_fully_booked: true when present (a display override)
 //   - Story pages: tasting_slug, tasting_slug_a and tasting_slug_b point
 //     to existing tastings
@@ -77,6 +78,10 @@ for (const t of tastings) {
   if (t.capacity !== undefined && !(Number.isInteger(t.capacity) && t.capacity > 0)) err(`${where}: capacity must be a whole number above 0`);
   if (t.force_fully_booked !== undefined && t.force_fully_booked !== true) err(`${where}: force_fully_booked must be true when present (delete the line to turn it off)`);
   if (t.status === 'upcoming' && t.capacity === undefined) warn(`${where}: upcoming without capacity (the site assumes 6)`);
+
+  for (const k of ['start_time', 'end_time']) {
+    if (t[k] !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(t[k])) err(`${where}: ${k} must be "HH:MM", in quotes`);
+  }
 
   const d = iso(t.date);
   if (t.status === 'upcoming' && !t.date_tbd && d && d < today) warn(`${where}: dated ${d} but still upcoming (the daily sync will mark it past)`);

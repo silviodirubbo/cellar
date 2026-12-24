@@ -2,6 +2,93 @@
    main.js: Global JavaScript
    ============================================================ */
 
+// ── Calendar entries and share links ────────────────────────
+// Shared by the schedule cards (below) and the sign-up dialog (forms.js).
+// An evening is { slug, title, start, end, location }, with start and end
+// as "2027-01-09T20:00", always Geneva time (Europe/Zurich), wherever the
+// visitor is.
+window.Cellar = (() => {
+  const BASE  = 'https://cellargeneve.com';
+  const stamp = s => s.replace(/[-:]/g, '') + '00';
+  const place = ev => ev.location ? ev.location + ', Geneva' : 'Geneva';
+  const link  = ev => BASE + '/tastings/#' + ev.slug;
+  const note  = 'Your place is confirmed once the invite from Cellar arrives.';
+
+  // The evening's data-* attributes, see _includes/evening-attrs.html
+  const evening = el => {
+    const { slug, title, start, end, location } = el.dataset;
+    return { slug, title, start, end, location };
+  };
+
+  // RFC 5545: a line longer than 75 bytes continues on the next one
+  // after a space. 60 characters leave room for accents.
+  const fold = line => line.replace(/(.{60})(?=.)/gu, '$1\r\n ');
+
+  function ics(ev) {
+    const esc = s => (s || '').replace(/[\\;,]/g, m => '\\' + m);
+    const now = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+    return [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cellar//Tastings//EN',
+      'BEGIN:VTIMEZONE', 'TZID:Europe/Zurich',
+      'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST',
+      'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+      'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET',
+      'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
+      'END:VTIMEZONE',
+      'BEGIN:VEVENT',
+      'UID:' + ev.start.slice(0, 10) + '-' + ev.slug + '@cellargeneve.com',
+      'DTSTAMP:' + now,
+      'DTSTART;TZID=Europe/Zurich:' + stamp(ev.start),
+      'DTEND;TZID=Europe/Zurich:' + stamp(ev.end),
+      'SUMMARY:' + esc('Wine tasting: ' + ev.title),
+      'LOCATION:' + esc(place(ev)),
+      'DESCRIPTION:' + esc(note) + '\\n' + link(ev),
+      'URL:' + link(ev),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P1D',
+      'DESCRIPTION:' + esc('Tomorrow: ' + ev.title), 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR', ''
+    ].map(fold).join('\r\n');
+  }
+
+  function saveIcs(ev) {
+    const a = document.createElement('a');
+    a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics(ev));
+    a.download = 'cellar-' + ev.slug + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  // A plain link: Google Calendar opens with the evening filled in
+  const googleUrl = ev => 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Wine tasting: ' + ev.title,
+    dates: stamp(ev.start) + '/' + stamp(ev.end),
+    ctz: 'Europe/Zurich',
+    location: place(ev),
+    details: note + '\n' + link(ev)
+  });
+
+  // The button says what happened for two seconds, then goes back
+  function flash(btn, text) {
+    if (btn.dataset.busy) return;
+    const original = btn.textContent;
+    btn.dataset.busy = '1';
+    btn.textContent = text;
+    setTimeout(() => { btn.textContent = original; delete btn.dataset.busy; }, 2000);
+  }
+
+  async function share(url, btn) {
+    if (navigator.share) {
+      try { await navigator.share({ url }); } catch (e) {}
+    } else {
+      try { await navigator.clipboard.writeText(url); flash(btn, 'Copied'); } catch (e) {}
+    }
+  }
+
+  return { BASE, evening, ics, saveIcs, googleUrl, link, share, flash };
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ── Hamburger nav ─────────────────────────────────────────
@@ -43,24 +130,15 @@ document.addEventListener('DOMContentLoaded', () => {
     return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
   };
   document.querySelectorAll('.share-btn').forEach(btn => {
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', () => {
       const slug   = btn.dataset.slug;
       const slides = btn.dataset.slides === 'true';
-      const base   = 'https://cellargeneve.com';
+      const base   = Cellar.BASE;
       const date   = btn.dataset.date;
       const upcoming = 'upcoming' in btn.dataset && (!date || date >= isoToday());
       const url    = upcoming ? `${base}/tastings/#${slug}`
                    : slides   ? `${base}/tastings/${slug}/` : `${base}/tastings/`;
-      if (navigator.share) {
-        try { await navigator.share({ url }); } catch (e) {}
-      } else {
-        try {
-          await navigator.clipboard.writeText(url);
-          const original = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => btn.textContent = original, 2000);
-        } catch (e) {}
-      }
+      Cellar.share(url, btn);
     });
   });
 
@@ -87,33 +165,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Tastings: add to calendar (.ics download) ─────────────
   document.querySelectorAll('.js-ics').forEach(btn => {
     btn.addEventListener('click', () => {
-      const { date, title, location } = btn.dataset;
-      if (!date || !title) return;
-      const d   = date.replace(/-/g, '');
-      const esc = s => (s || '').replace(/[\\;,]/g, m => '\\' + m);
-      // evenings start at 19:00 local time
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cellar//Tastings//EN',
-        'BEGIN:VEVENT',
-        'UID:' + date + '-' + title.replace(/\W+/g, '') + '@cellar',
-        'DTSTAMP:' + d + 'T000000Z',
-        'DTSTART:' + d + 'T190000',
-        'DTEND:' + d + 'T220000',
-        'SUMMARY:' + esc('Wine tasting: ' + title),
-        'LOCATION:' + esc(location),
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
-      const a = document.createElement('a');
-      a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-      a.download = title.toLowerCase().replace(/\W+/g, '-') + '.ics';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      const original = btn.textContent;
-      btn.textContent = 'Saved ✓';
-      setTimeout(() => btn.textContent = original, 2000);
+      const ev = Cellar.evening(btn);
+      if (!ev.start || !ev.title) return;
+      Cellar.saveIcs(ev);
+      Cellar.flash(btn, 'Saved ✓');
     });
   });
+
+  // ── Phones: the "next evening" bar ────────────────────────
+  // (_includes/next-bar.html, on Home and Tastings.) It shows only while no
+  // other way to join that evening ([data-join-next]) and no footer is on
+  // screen, so there is never a second button for the same thing.
+  const bar = document.getElementById('nextBar');
+  if (bar && 'IntersectionObserver' in window) {
+    const onScreen = new Set();
+    const watch = new IntersectionObserver(entries => {
+      entries.forEach(e => { e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target); });
+      bar.hidden = onScreen.size > 0;
+    });
+    document.querySelectorAll('[data-join-next], .footer').forEach(el => watch.observe(el));
+  }
 
   // ── Tastings: one-tap tag/chapter chips ───────────────────
   const chipbar = document.getElementById('chipbar');

@@ -6,6 +6,9 @@
 #   title:             full name of the tasting
 #   date:              YYYY-MM-DD or null if TBD
 #   date_tbd:          true if date not yet decided
+#   start_time:        optional, "HH:MM" in quotes, Geneva time; without it the
+#                      evening starts at evening_start in _config.yml (20:00)
+#   end_time:          optional, same form; default evening_end (23:00)
 #   location:          venue name or address
 #   region:            primary region (displayed as label)
 #   description:       one or two sentences, kept short

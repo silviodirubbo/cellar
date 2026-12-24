@@ -9,17 +9,43 @@
 
 <!-- ── Sign-up dialog ──────────────────────────────────────── -->
 <div class="avail-overlay" id="signup-overlay" hidden>
-  <div class="avail-modal" role="dialog" aria-modal="true" aria-labelledby="signup-tasting-name">
+  <div class="avail-modal" role="dialog" aria-modal="true" aria-labelledby="signup-tasting-name" tabindex="-1" data-autofocus>
     <div class="avail-modal__header">
       <span class="col-label" style="margin-bottom:0;" id="signup-tasting-name">Sign up</span>
       <button type="button" class="avail-close" id="signup-close" aria-label="Close">✕</button>
     </div>
+    <!-- Shown once the request is sent, in place of the form -->
+    <div class="signup-done" id="signup-success" hidden>
+      <h2 class="signup-done__title" id="signup-done-title" tabindex="-1">Request <em>received.</em></h2>
+      <p class="signup-done__text" id="signup-done-text"></p>
+    </div>
+
+    <dl class="signup-facts" id="signup-facts">
+      <div><dt>When</dt><dd id="signup-when"></dd></div>
+      <div><dt>Where</dt><dd id="signup-where"></dd></div>
+      <div><dt>Cost</dt><dd id="signup-cost"></dd></div>
+    </dl>
+
+    <div class="signup-next" id="signup-next" hidden>
+      <div id="signup-save">
+        <span class="signup-next__label">Save the date meanwhile</span>
+        <div class="signup-next__buttons">
+          <button type="button" class="btn btn--green" id="signup-ics">Apple or Outlook</button>
+          <a class="btn btn--solid" id="signup-google" target="_blank" rel="noopener">Google Calendar</a>
+        </div>
+      </div>
+      <span class="signup-next__label">While you wait</span>
+      <a class="signup-next__link" id="signup-deck">Look at the presentation</a>
+      <button type="button" class="signup-next__link" id="signup-share">Send this evening to a friend</button>
+    </div>
+
+    <div id="signup-ask">
     <div class="signup-full" id="signup-full" hidden>
       <span class="signup-full__label">Fully booked</span>
       <p class="signup-full__text">This tasting is fully booked, but you can still send your request. It will be evaluated if more places or wines can be added.</p>
     </div>
     <p class="signup-avail" id="signup-avail" hidden></p>
-    <p class="propose-intro" style="margin-top:1rem;">Let me know you're coming and I'll be in touch with details.</p>
+    <p class="propose-intro" style="margin-top:1rem;">Tell me you would like to come. Your place is confirmed when my invite reaches you by email.</p>
     <form class="propose-form" action="https://formspree.io/f/xwvgwdgn" method="POST" id="signup-form">
       <input type="hidden" name="type" value="signup">
       <!-- spam trap: real people never see or reach it; Formspree drops a submission that fills it -->
@@ -59,10 +85,11 @@
           </div>
         </div>
       </fieldset>
-      <button type="submit" class="btn btn--green">Confirm attendance</button>
-      <p class="form-success" id="signup-success" hidden>You're in. See you there.</p>
+      <p class="form-privacy">I use your details only to organise the tastings and reply to you. The form is handled by Formspree, a service in the United States. Ask me any time to see or delete your details.</p>
+      <button type="submit" class="btn btn--green">Send request</button>
       <p class="form-error" id="signup-error" hidden>Something went wrong sending this. Please try again, or email me directly.</p>
     </form>
+    </div>
   </div>
 </div>
 
@@ -95,6 +122,7 @@
         <label class="form-label" for="avail-people">Number of people <span class="label" style="font-size:0.55rem;">(including yourself)</span></label>
         <input class="form-input" type="number" id="avail-people" name="people" min="1" max="20" placeholder="e.g. 2">
       </div>
+      <p class="form-privacy">I use your details only to organise the tastings and reply to you. The form is handled by Formspree, a service in the United States. Ask me any time to see or delete your details.</p>
       <button type="submit" class="btn btn--green">Send availability</button>
       <p class="form-success" id="avail-success" hidden>Thank you. I will be in touch once the date is set.</p>
       <p class="form-error" id="avail-error" hidden>Something went wrong sending this. Please try again, or email me directly.</p>
@@ -144,6 +172,7 @@
         <label class="form-label" for="propose-people">Number of people <span class="label" style="font-size:0.55rem;">(including yourself)</span></label>
         <input class="form-input" type="number" id="propose-people" name="people" min="1" max="20" placeholder="e.g. 2">
       </div>
+      <p class="form-privacy">I use your details only to reply to you and plan the tastings. The form is handled by Formspree, a service in the United States. Ask me any time to see or delete your details.</p>
       <button type="submit" class="btn btn--green">Send suggestion</button>
       <p class="form-success" id="propose-success" hidden>Thank you. Suggestion sent.</p>
       <p class="form-error" id="propose-error" hidden>Something went wrong sending this. Please try again, or email me directly.</p>

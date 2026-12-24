@@ -3,6 +3,10 @@ description: Friendly wine tastings in Geneva.
 lang: en_GB
 baseurl: ""
 url: "https://cellargeneve.com"
+# Evenings run from 20:00 to 23:00, Geneva time. One evening can differ with
+# start_time and end_time in _data/tastings.yml.
+evening_start: "20:00"
+evening_end: "23:00"
 # Build
 markdown: kramdown
 # Both are on the GitHub Pages allow-list: jekyll-seo-tag writes the

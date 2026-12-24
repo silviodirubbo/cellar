@@ -1,0 +1,12 @@
+{%- comment -%}
+  Address of an image under assets/tastings/ for the pages outside the decks:
+  the small copy when there is one (scripts/small-images.js), otherwise the
+  original. Params: key (path under assets/tastings/); thumb: true for the
+  archive-size cover.
+{%- endcomment -%}
+{%- assign si_print = site.data.small_images[include.key] -%}
+{%- if si_print -%}
+{{ '/assets/small/' | append: include.key | relative_url }}{% if include.thumb %}.thumb{% endif %}.webp?v={{ si_print }}
+{%- else -%}
+{{ '/assets/tastings/' | append: include.key | relative_url }}
+{%- endif -%}

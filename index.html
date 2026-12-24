@@ -89,16 +89,16 @@ permalink: /
         <div class="home-next">
           <span class="home-next__label">Next up</span>
           <div class="home-next__row home-next__row--first">
-            <time class="home-next__date" datetime="{{ next.date }}">{% if next.date_tbd %}Date to be set{% else %}{{ next.date | date: "%a %-d %b %Y" }}{% endif %}</time>
+            <time class="home-next__date" datetime="{{ next.date }}">{% if next.date_tbd %}Date to be set{% else %}{{ next.date | date: "%a %-d %b %Y" }}, {{ next.start_time | default: site.evening_start }}{% endif %}</time>
             <span class="home-next__title">{{ next.title }}</span>
             {% capture next_avail %}{% include availability.html tasting=next %}{% endcapture %}
             {% if avail_left == 0 %}<span class="home-next__status">Fully booked</span>{% endif %}
-            <a class="home-next__join" href="{{ '/tastings/' | relative_url }}#join-{{ next.slug }}">I'm coming →</a>
+            <a class="home-next__join" data-join-next href="{{ '/tastings/' | relative_url }}#join-{{ next.slug }}">I'm coming →</a>
           </div>
           {% assign then = upcoming | slice: 1, 2 %}
           {% for t in then %}
           <div class="home-next__row">
-            <time class="home-next__date" datetime="{{ t.date }}">{% if t.date_tbd %}Date to be set{% else %}{{ t.date | date: "%a %-d %b %Y" }}{% endif %}</time>
+            <time class="home-next__date" datetime="{{ t.date }}">{% if t.date_tbd %}Date to be set{% else %}{{ t.date | date: "%a %-d %b %Y" }}, {{ t.start_time | default: site.evening_start }}{% endif %}</time>
             <span class="home-next__title">{{ t.title }}</span>
           </div>
           {% endfor %}
@@ -110,7 +110,7 @@ permalink: /
       <article class="home-card">
         <span class="home-card__eyebrow">The cellar book</span>
         <h2 class="home-card__title"><a class="home-card__link" href="{{ '/wines/' | relative_url }}">Wines</a></h2>
-        <p class="home-card__text">{{ wine_count }} wines poured so far, {{ wine_upcoming }} more on the way. Browse them by colour, region or chapter.</p>
+        <p class="home-card__text">{{ wine_count }} wines poured so far, {{ wine_upcoming }} more on the way. Browse them by grape, colour or region.</p>
         <span class="home-card__arrow" aria-hidden="true">→</span>
         {% comment %}
           Bottle shelf: five wines picked at random on every page load.
@@ -134,7 +134,7 @@ permalink: /
               {% assign imark = "[i:" | append: w.image | append: "]" %}
               {% unless pool_seen contains kmark or pool_seen contains imark %}
                 {% assign pool_seen = pool_seen | append: kmark | append: imark %}
-                {% assign src = '/assets/tastings/' | append: w.image | relative_url %}
+                {% capture src %}{% include small-image.html key=w.image %}{% endcapture %}
                 {% assign sz = site.data.image_sizes[w.image] %}
                 {% if sz %}{% assign src = src | append: "|" | append: sz[0] | append: "|" | append: sz[1] %}{% endif %}
                 {% assign pool = pool | push: src %}
@@ -153,7 +153,7 @@ permalink: /
               {% if pick and strip_n < 5 %}
                 {% assign strip_n = strip_n | plus: 1 %}
                 {% assign sz = site.data.image_sizes[pick.image] %}
-                <span class="home-bottles__slot"><img src="{{ '/assets/tastings/' | append: pick.image | relative_url }}" alt="" loading="lazy" decoding="async"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}></span>
+                <span class="home-bottles__slot"><img src="{% include small-image.html key=pick.image %}" alt="" loading="lazy" decoding="async"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}></span>
               {% endif %}
             {% endfor %}
           </noscript>
@@ -206,5 +206,6 @@ permalink: /
 
 {% comment %} The proposal dialog opens here too; the card's href to
    /tastings/#propose stays as the no-JavaScript fallback. {% endcomment %}
+{% unless next.date_tbd or next == nil %}{% include next-bar.html tasting=next link=true %}{% endunless %}
 {% include forms-modals.html %}
-<script src="{{ '/assets/js/forms.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/forms.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

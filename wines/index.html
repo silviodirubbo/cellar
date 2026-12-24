@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wines
-description: Every wine poured at Cellar tastings in Geneva, and the ones still to come. Filter by colour, region or chapter and see which evening each one belongs to.
+description: Every wine poured at Cellar tastings in Geneva, and the ones still to come. Filter by grape, colour, region or chapter and see which evening each one belongs to.
 permalink: /wines/
 ---
 
@@ -61,7 +61,7 @@ permalink: /wines/
       {% endunless %}
 
       {% assign chapter_obj = site.chapters | where: "slug", first_t.chapter | first %}
-      {% assign search_text = w.producer | append: " " | append: w.name | append: " " | append: w.appellation | append: " " | append: w.vintage | downcase %}
+      {% assign search_text = w.producer | append: " " | append: w.name | append: " " | append: w.appellation | append: " " | append: w.vintage | append: " " | append: w.blend | downcase %}
 
       {% capture card %}
       <li class="wine"
@@ -69,6 +69,7 @@ permalink: /wines/
           data-colour="{{ w.colour }}"
           data-country="{{ w.country }}"
           data-region="{{ w.region }}"
+          data-blend="{{ w.blend | escape }}"
           data-chapter="{{ first_t.chapter }}"
           data-chapter-title="{{ chapter_obj.title }}"
           data-chapter-order="{{ chapter_obj.order }}"
@@ -80,7 +81,7 @@ permalink: /wines/
             <span class="wine__photo">
               {% assign sz = site.data.image_sizes[w.image] %}
               <img class="wine__img"
-                   src="{{ '/assets/tastings/' | append: w.image | relative_url }}"{% if sz %}
+                   src="{% include small-image.html key=w.image %}"{% if sz %}
                    width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}
                    alt="Bottle of {{ w.name }} by {{ w.producer }}"
                    loading="lazy" decoding="async">
@@ -110,6 +111,7 @@ permalink: /wines/
               </li>
               {% endfor %}
             </ul>
+            {% if w.url %}<a class="wine__more-link" href="{{ w.url }}" target="_blank" rel="noopener" aria-label="Read more about {{ w.producer | escape }} (opens another site)">Read more ↗</a>{% endif %}
           </div>
         </div>
 
@@ -157,7 +159,7 @@ permalink: /wines/
     <div class="wine-tools">
       <div class="wine-tools__bar">
         <label class="visually-hidden" for="wineSearch">Search wines</label>
-        <input class="wine-search" type="search" id="wineSearch" placeholder="Search producer, wine, appellation" autocomplete="off">
+        <input class="wine-search" type="search" id="wineSearch" placeholder="Search producer, wine, grape" autocomplete="off">
         <p class="wine-count" id="wineCount" aria-live="polite"><span id="wineCountText">{{ n_poured | plus: n_upcoming }} wines</span></p>
         <button type="button" class="filter-toggle wine-shuffle" id="wineShuffle">
           <svg class="filter-toggle__icon wine-shuffle__icon" width="13" height="13" viewBox="0 0 16 16"

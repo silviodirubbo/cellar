@@ -617,6 +617,23 @@ hr, .rule { border: none; border-top: 1px solid var(--rule); margin: 3rem 0; }
 }
 .signup-avail[hidden] { display: none; }
 .signup-full__text { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.6; margin: 0; max-width: none; }
+/* the evening's facts, above the form and again once the request is sent */
+.avail-modal:focus { outline: none; }
+.signup-facts { margin-top: 1rem; }
+.signup-facts > div { display: grid; grid-template-columns: 4.2rem 1fr; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+.signup-facts > div[hidden], .signup-next [hidden] { display: none; }
+.signup-facts dt, .signup-next__label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); }
+.signup-facts dd { font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.35; color: var(--ink); }
+.signup-done__title { font-size: 1.9rem; margin-top: 1.4rem; }
+.signup-done__title:focus { outline: none; }
+.signup-done__text { margin-top: 0.6rem; font-size: 1rem; line-height: 1.55; color: var(--ink-mid); max-width: none; }
+.signup-next__label { display: block; margin: 1.5rem 0 0.7rem; }
+.signup-next__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.signup-next__buttons .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 0.5rem; letter-spacing: 0.08em; text-align: center; }
+.signup-next__link { display: flex; align-items: center; min-height: 44px; width: 100%; padding: 0; font-family: var(--font-serif); font-size: 1.05rem; text-align: left; color: var(--green); background: none; border: 0; border-top: 1px solid var(--rule); cursor: pointer; transition: color 0.2s var(--ease); }
+.signup-next__link::after { content: '\2192'; margin-left: auto; }
+.signup-next__link:hover { color: var(--ink); }
+.form-privacy { font-size: 0.85rem; line-height: 1.5; color: var(--ink-light); margin: 0.25rem 0 1.1rem; max-width: none; }
 .propose-intro { font-family: var(--font-serif); font-size: 0.9rem; color: var(--ink-light); line-height: 1.65; margin-bottom: 1.5rem; max-width: none; }
 .propose-form { display: flex; flex-direction: column; gap: 0; }
 .form-field { margin-bottom: 1rem; }
@@ -750,6 +767,13 @@ body.modal-open { overflow: hidden; }
   gap: 1.25rem 2rem;
   flex-wrap: wrap;
 }
+/* the next evening, beside the title: joining comes first, proposing second */
+.th-next__when { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; max-width: none; }
+.page-header--tastings .th-next__title { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.25; color: var(--warm-white); margin-top: 0.2rem; }
+.th-next__actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.9rem; }
+.th-propose { color: rgba(253,252,250,0.8); border-bottom-color: rgba(253,252,250,0.32); }
+.th-propose:hover { color: var(--warm-white); border-bottom-color: var(--warm-white); }
+
 /* The green sits on the dark masthead: a hairline keeps its edge visible. */
 .th-cta { flex: 0 0 auto; border-color: rgba(253,252,250,0.28); }
 .th-cta:hover { background: var(--warm-white); border-color: var(--warm-white); color: var(--ink); }
@@ -1060,7 +1084,7 @@ a.th-stat:hover .th-stat__num { color: var(--warm-white); }
   top: 0.1rem;
   text-align: right;
 }
-.tl-row__dow, .tl-row__mon {
+.tl-row__dow, .tl-row__mon, .tl-row__time {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -1078,6 +1102,7 @@ a.th-stat:hover .th-stat__num { color: var(--warm-white); }
   color: var(--green);
   margin: 0.15rem 0;
 }
+.tl-row__time { color: var(--ink-mid); margin-top: 0.15rem; }
 .tl-row__day--tbd { color: var(--gold); }
 .tl-row__day--past { color: var(--ink-light); font-size: 1.5rem; }
 .tl-row__today-word {
@@ -1693,6 +1718,22 @@ a.th-stat:hover .th-stat__num { color: var(--warm-white); }
   color: var(--ink-light);
 }
 .wine-filter__items { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip[hidden] { display: none; }
+.wine-filter__more {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  background: none;
+  border: 0;
+  padding: 0.32rem 0.4rem;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-light);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.wine-filter__more:hover { color: var(--green); }
 .chip--empty { opacity: 0.4; }
 
 /* Count (in the toolbar row), then active filters and clear when filtering */
@@ -1879,6 +1920,18 @@ a.th-stat:hover .th-stat__num { color: var(--warm-white); }
 .wine__more-tastings a:hover { border-bottom-color: var(--warm-white); }
 .wine__more-tastings a:focus-visible { outline: 1px solid var(--warm-white); outline-offset: 2px; }
 
+.wine__more-link {
+  align-self: flex-start;
+  padding: 0.3rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(253,252,250,0.85);
+}
+.wine__more-link:hover { color: var(--warm-white); }
+.wine__more-link:focus-visible { outline: 1px solid var(--warm-white); outline-offset: 2px; }
+
 /* Caption under each tile: producer, wine, vintage */
 .wine__cap { padding-top: 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
 .wine__prod {
@@ -1941,6 +1994,7 @@ a.th-stat:hover .th-stat__num { color: var(--warm-white); }
   .chip,
   .wine-active__tok { min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; }
   .filter-toggle,
+  .wine-filter__more,
   .chip-group__label { min-height: 44px; }
   .btn--solid,
   .btn--green { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
@@ -1954,3 +2008,28 @@ a.th-stat:hover .th-stat__num { color: var(--warm-white); }
   .tl-end-link::after,
   .home-next__join::after { content: ''; position: absolute; inset: -0.8rem -0.4rem; }
 }
+
+/* ============================================================
+   NEXT EVENING BAR: phones only (_includes/next-bar.html)
+   ============================================================ */
+.next-bar { display: none; }
+@media (max-width: 640px) {
+  .next-bar:not([hidden]) {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 90;                     /* under the nav, the filter sheet and the dialogs */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.25rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--warm-white);
+    border-top: 1px solid var(--rule);
+    animation: next-bar-in 0.25s var(--ease);
+  }
+  .next-bar__text { min-width: 0; }
+  .next-bar__when { display: block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--ink-light); }
+  .next-bar__title { display: block; font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.25; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .next-bar__btn { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; letter-spacing: 0.12em; }
+}
+@keyframes next-bar-in { from { transform: translateY(100%); } }

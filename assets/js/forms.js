@@ -30,7 +30,7 @@
     lastTrigger = trigger || null;
     overlay.hidden = false;
     document.body.classList.add('modal-open');
-    const target = overlay.querySelector('.form-input') || overlay.querySelector('.avail-close');
+    const target = overlay.querySelector('[data-autofocus]') || overlay.querySelector('.form-input') || overlay.querySelector('.avail-close');
     if (target) target.focus();
   }
 
@@ -124,8 +124,32 @@
   // tasting has no availability entry. The dialog then shows
   // "N places available out of C" ("1 place available out of C" for
   // exactly 1), plus the fully booked note at 0.
-  function openSignup(slug, title, trigger, avail, bring) {
-    document.getElementById('signup-success').hidden = true;
+  // The "I'm coming" button carries the evening's data-* attributes
+  // (_includes/evening-attrs.html): title, when, location, cost, places.
+  const byId = id => document.getElementById(id);
+  let evening = null;       // the button whose evening the dialog shows
+
+  function setFact(id, text) {
+    byId(id).textContent = text;
+    byId(id).parentElement.hidden = !text;
+  }
+
+  // sent: false shows the form, true the "Request received" panel
+  function showSignup(sent) {
+    byId('signup-ask').hidden = sent;
+    byId('signup-success').hidden = !sent;
+    byId('signup-next').hidden = !sent;
+  }
+
+  function openSignup(btn, trigger) {
+    evening = btn;
+    const { title, when, location, cost } = btn.dataset;
+    const avail = signupAvail(btn);
+    showSignup(false);
+    byId('signup-error').hidden = true;
+    setFact('signup-when', when || '');
+    setFact('signup-where', location ? location + ', Geneva' : '');
+    setFact('signup-cost', cost ? 'About ' + cost + ', wine and food' : '');
     const availLine = document.getElementById('signup-avail');
     const fullNote = document.getElementById('signup-full');
     if (availLine) {
@@ -137,7 +161,7 @@
     if (fullNote) fullNote.hidden = !avail || avail.available !== '0';
     document.getElementById('signup-tasting-name').textContent = title;
     document.getElementById('signup-tasting-field').value = title;
-    setBottleChoice(bring);
+    setBottleChoice('bring' in btn.dataset);
     openModal(signupOverlay, trigger);
   }
 
@@ -146,6 +170,31 @@
     return d.available !== undefined && d.capacity !== undefined
       ? { available: d.available, capacity: d.capacity }
       : null;
+  }
+
+  // After a request is sent. It is a request, not a place: the invite
+  // confirms it. A fully booked evening gets no calendar buttons.
+  function showReceived() {
+    const ev = Cellar.evening(evening);
+    const full = evening.dataset.available === '0';
+    byId('signup-done-text').textContent = full
+      ? 'Thank you. This evening is fully booked for now. If a place opens up, my invite will reach you by email.'
+      : 'Thank you. Your place is not confirmed yet: my invite, with the details, will follow by email.';
+    byId('signup-save').hidden = full;
+    byId('signup-google').href = Cellar.googleUrl(ev);
+    byId('signup-deck').href = '/tastings/' + ev.slug + '/';
+    byId('signup-deck').hidden = evening.dataset.slides !== 'true';
+    showSignup(true);
+    signupOverlay.querySelector('.avail-modal').scrollTop = 0;
+    byId('signup-done-title').focus();
+  }
+
+  if (byId('signup-ics')) {
+    byId('signup-ics').addEventListener('click', e => {
+      Cellar.saveIcs(Cellar.evening(evening));
+      Cellar.flash(e.currentTarget, 'Saved ✓');
+    });
+    byId('signup-share').addEventListener('click', e => Cellar.share(Cellar.link(Cellar.evening(evening)), e.currentTarget));
   }
 
   function openAvail(slug, title, trigger) {
@@ -161,7 +210,7 @@
   }
 
   document.querySelectorAll('.signup-btn').forEach(btn => {
-    btn.addEventListener('click', () => openSignup(btn.dataset.slug, btn.dataset.title, btn, signupAvail(btn), 'bring' in btn.dataset));
+    btn.addEventListener('click', () => openSignup(btn, btn));
   });
   document.querySelectorAll('.avail-btn').forEach(btn => {
     btn.addEventListener('click', () => openAvail(btn.dataset.slug, btn.dataset.title, btn));
@@ -177,9 +226,7 @@
   const signupForm = document.getElementById('signup-form');
   if (signupForm) signupForm.addEventListener('submit', e => {
     e.preventDefault();
-    submitForm(e.target, 'signup-success', 'signup-error', () => {
-      setTimeout(() => closeModal(signupOverlay), 2500);
-    });
+    submitForm(e.target, 'signup-success', 'signup-error', showReceived);
   });
 
   const availForm = document.getElementById('avail-form');
@@ -206,7 +253,7 @@
     const cssSlug = window.CSS && CSS.escape ? CSS.escape(slug) : slug;
     const signup = document.querySelector('.signup-btn[data-slug="' + cssSlug + '"]');
     const avail  = document.querySelector('.avail-btn[data-slug="' + cssSlug + '"]');
-    if (signup) { openSignup(slug, signup.dataset.title, null, signupAvail(signup), 'bring' in signup.dataset); return; }
+    if (signup) { openSignup(signup, null); return; }
     if (avail)  { openAvail(slug, avail.dataset.title, null); return; }
 
     // No dialog for this one (it has already happened): show its entry.
