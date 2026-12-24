@@ -1,0 +1,27 @@
+{% comment %}
+  The grapes slide of a Jura deck. Facts come from _data/jura.yml.
+  Front matter of the deck:
+    grapes: a list of { name (a key of site.data.jura.grapes), wines (list) }
+    grapes_note: optional line under the columns
+    art: { file, title, band } the painting, a detail of which drifts along
+    the top; band is how far down it starts, as a negative margin
+{% endcomment %}
+<div class="slide slide-intro j-grapes j-grapes--{{ page.grapes.size }}">
+  <div class="j-band" style="--band:{{ page.art.band }}" aria-hidden="true"><img src="{{ site.baseurl }}/assets/tastings/{{ page.art.file }}" alt=""></div>
+  <div class="intro-label">The Grapes</div>
+  <div class="intro-cols">
+    {% for g in page.grapes %}{% assign f = site.data.jura.grapes[g.name] %}
+    <div class="intro-grape-col">
+      <div class="ig-name">{{ g.name }}</div>
+      <dl class="j-facts">
+        <div><dt>Origin</dt><dd>{{ f.origin }}</dd></div>
+        <div><dt>Soil</dt><dd>{{ f.soil }}</dd></div>
+        <div><dt>Vine</dt><dd>{{ f.vine }}</dd></div>
+        <div><dt>Glass</dt><dd>{{ f.glass }}</dd></div>
+        <div class="j-tonight"><dt>Tonight</dt><dd>{% for w in g.wines %}<span>{{ w }}</span>{% endfor %}</dd></div>
+      </dl>
+    </div>
+    {% endfor %}
+  </div>
+  {% if page.grapes_note %}<div class="intro-throughline">{{ page.grapes_note }}</div>{% endif %}
+</div>

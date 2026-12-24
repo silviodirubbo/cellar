@@ -1,0 +1,7 @@
+{% comment %}
+  A barrel seen from its end, drawn as a thin outline in the deck colours.
+  Params: style ("ouille" full to the top, "voile" partly empty with the
+  veil on the wine), id (unique on the page, for the clip path).
+  The levels are a drawing, not a measure. In the voile version the level
+  falls into place when the slide opens (assets/css/deck-jura.css).
+{% endcomment %}<svg class="jb jb--{{ include.style }}" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><clipPath id="jb-{{ include.id }}"><circle cx="100" cy="100" r="86"/></clipPath></defs><circle class="jb-rim" cx="100" cy="100" r="97"/><g clip-path="url(#jb-{{ include.id }})"><rect class="jb-air" x="0" y="0" width="200" height="200"/><g class="jb-wine"><rect class="jb-fill" x="0" y="{% if include.style == 'voile' %}52{% else %}0{% endif %}" width="200" height="200"/>{% if include.style == "voile" %}<rect class="jb-veil" x="0" y="50" width="200" height="6"/>{% endif %}</g><path class="jb-staves" d="M43 0V200M71.5 0V200M100 0V200M128.5 0V200M157 0V200"/></g><circle class="jb-head" cx="100" cy="100" r="86"/></svg>

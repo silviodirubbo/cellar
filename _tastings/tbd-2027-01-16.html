@@ -1,173 +1,85 @@
 ---
 layout: presentation
 title: "Jura Reds"
-# Deck-only facts for the wine slides, matched to tastings.yml by name.
-# Name, producer, vintage, appellation and blend come from the data through
-# _includes/deck/wine-slide.html. Sources are in the slide comments below.
+# Per wine: appellation map, then detailed map. Name, producer, vintage, appellation, blend and bottle
+# come from _data/tastings.yml; grape facts and map positions from
+# _data/jura.yml; the rest from wine_notes below, matched by wine name.
+# Keys: see _includes/deck/jura-wine.html. Sources are in the slide comments.
+# stop: the vineyard's village where a source names it; else the village of
+# a village appellation; else the village of the domaine. stop_kind says which.
+# place and place_note: the same on the wine slides, with what is not known.
+art:
+  file: "tbd-2027-01-16/painting.jpg"
+  title: "Young Ladies of the Village"
+  band: "-20%"
+grapes:
+  - name: "Poulsard"
+    wines: ["Petit Curoulet", "Poulsard Amphore"]
+  - name: "Trousseau"
+    wines: ["Les Gauthières"]
+  - name: "Pinot Noir"
+    wines: ["En Barberon"]
 # map_fallback replaces the Loire overview for a wine without its own map.
 map_fallback: "pinot-noir-across-regions/map_jura.jpg"
 map_fallback_tag: "Jura"
 wine_notes:
   - name: "Pinot Noir En Barberon"
+    stop: "Montigny-lès-Arsures"
+    stop_kind: "Village of the domaine"
+    map: "jura/map_cotes-du-jura_aop.png"
+    map_tag: "Côtes du Jura · AOP Area"
+    place: "Côtes du Jura"
+    place_note: "Appellation only, no parcel given"
     soil: "Clay (Lias)"
-    map: "jura/map_cotes-du-jura_aop.png"
-    map_tag: "Côtes du Jura · AOP Area"
     qr: "jura/qr_tissot.png"
+    link: "https://www.stephane-tissot.com/"
   - name: "Petit Curoulet"
-    lieu_dit: "Petit Curoulet"
+    stop: "Arbois"
+    stop_kind: "Town of the plot"
+    map: "jura/map_arbois_aop.png"
+    map_tag: "Arbois · AOP Area"
+    map_detail: "jura/map_petit-curoulet_lieudit.png"
+    map_detail_tag: "Arbois · Petit Curoulet"
+    place: "Petit Curoulet, Arbois"
+    place_note: "Named plot in the land registry"
     soil: "Grey marl and limestone"
-    rows:
-      - label: "Élevage"
-        value: "13 months in oak vat"
-    map: "jura/map_arbois_aop.png"
-    map_tag: "Arbois · AOP Area"
-    map_detail: "jura/map_arbois_communes.png"
-    map_detail_tag: "Arbois · Communes and vineyards"
+    ageing: "13 months in oak vat"
     qr: "jura/qr_saint-pierre.png"
+    link: "https://closcachet.com.au/pages/domaine-de-saint-pierre"
   - name: "Poulsard Amphore"
-    soil: "Limestone"
-    rows:
-      - label: "Élevage"
-        value: "Amphora, no added sulphur"
+    stop: "Arbois"
+    stop_kind: "The appellation's town"
     map: "jura/map_arbois_aop.png"
     map_tag: "Arbois · AOP Area"
-    map_detail: "jura/map_arbois_communes.png"
-    map_detail_tag: "Arbois · Communes and vineyards"
+    map_detail: "jura/map_arbois_vineyards.png"
+    map_detail_tag: "Arbois · Classified land and vineyards"
+    place: "Arbois"
+    place_note: "Appellation only, no parcel given"
+    soil: "Limestone"
+    ageing: "Amphora, no added sulphur"
     qr: "jura/qr_tissot.png"
+    link: "https://www.stephane-tissot.com/"
   - name: "Trousseau Les Gauthières"
-    soil: "Marl"
-    rows:
-      - label: "Élevage"
-        value: "Tank, no added sulphur"
+    stop: "Montaigu"
+    stop_kind: "Village of the plot"
     map: "jura/map_cotes-du-jura_aop.png"
     map_tag: "Côtes du Jura · AOP Area"
-    map_detail: "jura/map_montaigu_commune.png"
-    map_detail_tag: "Montaigu · Commune"
+    map_detail: "jura/map_les-gauthieres_lieudit.png"
+    map_detail_tag: "Montaigu · Les Gauthières"
+    place: "Les Gauthières, Montaigu"
+    place_note: "Named plot in the land registry"
+    soil: "Marl"
+    ageing: "Tank, no added sulphur"
     qr: "jura/qr_pignier.png"
+    link: "https://www.polanerselections.com/producers/pignier/"
 ---
+<link rel="stylesheet" href="{{ '/assets/css/deck-jura.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <style>
-
-/* ── COVER ──────────────────────────────────────────── */
+/* --art and --art-phone: the painting behind the cover on phones */
 .slide-cover {
+  --art: url('{{ site.baseurl }}/assets/tastings/tbd-2027-01-16/painting.jpg'); --art-phone: 42% center;
   background: var(--ink) url('{{ site.baseurl }}/assets/tastings/tbd-2027-01-16/cover.jpg') center/cover no-repeat;
-  flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; cursor: pointer; position: relative;
 }
-.slide-cover::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: rgba(26,24,20,.62);
-  z-index: 0;
-}
-.cover-content { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
-.eyebrow {
-  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px;
-  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 36px;
-}
-.cover-title { font-size: 104px; font-weight: 300; line-height: 1; color: var(--warm-white); }
-.cover-subtitle { font-size: 28px; font-weight: 300; font-style: italic; color: var(--warm-white); margin-top: 12px; }
-.cover-rule { width: 40px; height: 1px; background: var(--gold); margin: 28px auto; }
-.cover-meta {
-  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 21px;
-  letter-spacing: .14em; text-transform: uppercase; color: rgba(253,252,250,.55);
-}
-/* overrides the shared .cover-meta-gold from _layouts/presentation.html,
-   scoped to this deck only (this <style> block renders after the
-   layout's, so it wins for this page without touching other decks) */
-.cover-meta-gold { font-size: 21px; font-weight: 500; color: #E2C27E; }
-/* lighter than the Loire covers: the small type crosses pale parts of the painting */
-.slide-cover .eyebrow { color: rgba(253,252,250,.72); }
-
-.cover-credit {
-  position: absolute; z-index: 1;
-  bottom: 11%; left: 24px; /* above the painter's signature */
-  text-align: left;
-}
-.cover-credit-title {
-  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 9px;
-  font-style: italic; letter-spacing: .06em; color: rgba(253,252,250,.5);
-  margin-bottom: 2px;
-}
-.cover-credit-artist {
-  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
-  letter-spacing: .1em; text-transform: uppercase; color: rgba(253,252,250,.38);
-}
-
-/* ── GRAPE/BLEND INTRO ──────────────────────────────── */
-.slide-intro {
-  background: var(--warm-white); color: var(--ink);
-  flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 72px; cursor: pointer;
-}
-.intro-label {
-  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px;
-  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 18px;
-}
-.intro-grapes {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-.intro-grape-primary {
-  font-size: 112px; font-weight: 300; color: var(--ink); letter-spacing: -.02em;
-}
-.intro-grape-secondary {
-  font-size: 40px; font-weight: 300; font-style: italic; color: var(--ink-mid);
-  margin-top: 14px; letter-spacing: -.01em;
-}
-
-.intro-vline { width: 1px; height: 38px; background: var(--rule); margin: 28px auto; }
-.intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 640px; }
-.ig-label {
-  font-family: 'DM Mono', monospace; font-weight: 500; font-size: 20px;
-  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 8px;
-}
-.ig-val { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.5; }
-.ig-val em { color: var(--green); font-style: italic; }
-
-/* grape columns, same classes as saumur-champigny.html, type sized up to
-   match this grape slide */
-.intro-cols { display: flex; align-items: flex-start; width: 100%; max-width: 1080px; }
-.intro-grape-col { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 28px; }
-.ig-name { font-size: 68px; font-weight: 300; color: var(--ink); line-height: 1; letter-spacing: -.02em; margin-bottom: 20px; }
-.ig-wines { font-size: 18px; font-weight: 300; color: var(--ink-mid); line-height: 1.6; }
-.ig-wines em { color: var(--green); font-style: italic; }
-.intro-divider { width: 1px; background: var(--rule); align-self: stretch; margin: 8px 0; }
-.intro-throughline { font-size: 22px; font-weight: 300; font-style: italic; color: var(--green); }
-
-/* ── MAP-ONLY SLIDE ─────────────────────────────────── */
-.slide-map {
-  background: var(--warm-white);
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.slide-map img {
-  max-width: 100%; max-height: 100%;
-  object-fit: contain;
-  display: block;
-}
-.map-label-center {
-  position: absolute;
-  bottom: 16px; left: 16px;
-  font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
-  background: rgba(253,252,250,.9); padding: 5px 9px;
-}
-
-/* ── WINE SLIDE ─────────────────────────────────────── */
-
-/* bottle block, same as saumur-champigny.html; the slides themselves come
-   from _includes/deck/wine-slide.html */
-
-.w-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-
-/* QR block, same as saumur-champigny.html, shown once a QR file exists */
-.wine-qr { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.wine-qr img { width: 74px; height: 74px; object-fit: contain; display: block; }
 </style>
 
 <!-- ─────────────────────────────────────────────────────────
@@ -193,45 +105,28 @@ wine_notes:
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 2 · THE GRAPES
-     Each grape with its wines of the evening, from tastings.yml.
+     Facts and their source: _data/jura.yml.
      ───────────────────────────────────────────────────────── -->
-<div class="slide slide-intro">
-  <div class="intro-label">The Grapes</div>
-  <div class="intro-cols">
-    <div class="intro-grape-col">
-      <div class="ig-name">Poulsard</div>
-      <div class="ig-wines">Petit Curoulet<br>Poulsard Amphore</div>
-    </div>
-    <div class="intro-divider"></div>
-    <div class="intro-grape-col">
-      <div class="ig-name">Trousseau</div>
-      <div class="ig-wines">Les Gauthières</div>
-    </div>
-    <div class="intro-divider"></div>
-    <div class="intro-grape-col">
-      <div class="ig-name">Pinot Noir</div>
-      <div class="ig-wines">En Barberon</div>
-    </div>
-  </div>
-</div>
+{% include deck/jura-grapes.html %}
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 3 · FRANCE MAP
      Shared with _tastings/pinot-noir-across-regions.html.
      ───────────────────────────────────────────────────────── -->
-<div class="slide slide-map" style="position:relative;">
+<div class="slide slide-map">
   <img src="{{ site.baseurl }}/assets/tastings/pinot-noir-across-regions/map_france.jpg" alt="France · Wine Regions" loading="lazy">
   <div class="map-label-center">France · Wine Regions</div>
 </div>
 
 <!-- ─────────────────────────────────────────────────────────
-     SLIDE 4 · JURA MAP
-     Shared with _tastings/pinot-noir-across-regions.html.
+     SLIDE 4 · THE FOUR STOPS
+     Map drawn for this site from Overture Maps data (OpenStreetMap, release
+     2026-12-16): communes, rivers, vineyard parcels; relief from the AWS
+     Terrain Tiles. The shaded area is the Cotes du Jura commune list
+     (fr.wikipedia.org, citing INAO), as whole communes. Domaine villages:
+     jura-vins.com. Positions: _data/jura.yml.
      ───────────────────────────────────────────────────────── -->
-<div class="slide slide-map" style="position:relative;">
-  <img src="{{ site.baseurl }}/assets/tastings/pinot-noir-across-regions/map_jura.jpg" alt="Jura" loading="lazy">
-  <div class="map-label-center">Jura</div>
-</div>
+{% include deck/jura-stops.html wines=this_tasting.wines %}
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDES 5 ON · THE FOUR WINES, generated from tastings.yml
@@ -252,7 +147,15 @@ wine_notes:
      Bottles, vessel and soils checked later: closcachet.com.au (Petit
      Curoulet), bbr.com (Poulsard Amphore), lespassionnesduvin.com (En
      Barberon). QR: Tissot's own site; Saint-Pierre's importer, Clos Cachet.
+     Parcels: Petit Curoulet (Arbois, 3.1 ha) and Les Gauthieres (Montaigu,
+     3.8 ha) are named plots of the French cadastre; importer and merchant
+     name the same places. En Barberon: the cadastre has a Barberon at Domblans
+     and Mantry, but no source ties the wine to it, so it is not drawn.
+     Poulsard Amphore: no parcel named.
+     An outline is the whole named plot, not the grower's own rows in it.
+     Sources: cadastre (Etalab, September 2026 edition); classified land:
+     INAO parcel areas, through IGN (data.geopf.fr).
      ───────────────────────────────────────────────────────── -->
 {% for wine in this_tasting.wines %}
-{% include deck/wine-slide.html wine=wine index=forloop.index total=forloop.length %}
+{% include deck/jura-wine.html wine=wine index=forloop.index total=forloop.length %}
 {% endfor %}

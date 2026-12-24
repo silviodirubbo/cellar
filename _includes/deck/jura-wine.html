@@ -1,0 +1,58 @@
+{% comment %}
+  The wine slides of the Jura decks. Same structure and sequence as
+  _includes/deck/wine-slide.html: the appellation map, then the detailed
+  map, each beside the same panel with the bottle. Only the panel differs:
+  larger type, facts grouped as place, wine, grape, soil and ageing, and a
+  small barrel where the appellation says ouillé, sous voile or vin jaune.
+  Name, producer, vintage, appellation, blend and bottle come from
+  _data/tastings.yml; the rest from the deck's wine_notes, matched by name:
+    map, map_tag, map_detail, map_detail_tag, qr   as in wine-slide.html
+    place, place_note   where it grows, and how precisely that is known
+    style      defaults to the part of the appellation after a comma
+    wine_note  a second line under vintage and style
+    soil, ageing
+    stop, stop_kind     for _includes/deck/jura-stops.html
+    link       the address behind the QR code, a plain link on phones
+  Phones get the same map with larger names when <map>_phone.png exists.
+  Params: wine, index, total.
+{% endcomment %}
+{% assign w = include.wine %}{% assign note = page.wine_notes | where: "name", w.name | first %}
+{% assign parts = w.appellation | split: ", " %}{% assign appel = parts | first %}
+{% assign style = note.style %}{% if style == nil and parts.size > 1 %}{% assign style = parts | last | capitalize %}{% endif %}
+{% assign barrel = nil %}{% if w.appellation contains "ouillé" %}{% assign barrel = "ouille" %}{% elsif w.appellation contains "sous voile" or w.appellation contains "vin jaune" %}{% assign barrel = "voile" %}{% endif %}
+{% assign qr_file = nil %}{% if note.qr %}{% assign qr_path = "/assets/tastings/" | append: note.qr %}{% assign qr_file = site.static_files | where: "path", qr_path | first %}{% endif %}
+{% for n in (1..2) %}
+{% if n == 1 %}{% assign map = note.map | default: page.map_fallback %}{% assign tag = note.map_tag | default: page.map_fallback_tag %}{% else %}{% assign map = note.map_detail %}{% assign tag = note.map_detail_tag %}{% endif %}
+{% if map %}
+{% assign small = map | replace: ".png", "_phone.png" %}{% if map == page.map_fallback %}{% assign small = "jura/map_stops_phone.png" %}{% endif %}{% assign small_path = "/assets/tastings/" | append: small %}{% assign small_file = site.static_files | where: "path", small_path | first %}
+<div class="slide slide-wine j-wine">
+  <div class="wine-map">
+    <picture>{% if small_file %}<source media="(max-width: 700px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)" srcset="{{ site.baseurl }}{{ small_path }}">{% endif %}<img src="{{ site.baseurl }}/assets/tastings/{{ map }}" alt="Map: {{ tag }}" loading="lazy"></picture>
+    <div class="map-tag">{{ tag }}</div>
+  </div>
+  <div class="wine-panel">
+    <div class="panel-head">
+      <div class="w-counter">{% if include.index < 10 %}0{% endif %}{{ include.index }} / {% if include.total < 10 %}0{% endif %}{{ include.total }}</div>
+      <div class="w-appellation">{{ appel }}</div>
+      <div class="w-hrule"></div>
+    </div>
+    <div class="w-name">{{ w.name }}</div>
+    <div class="w-producer">{{ w.producer }}</div>
+    <div class="j-body">
+      <div class="wine-bottle">{% if w.image %}<img src="{{ site.baseurl }}/assets/tastings/{{ w.image }}" alt="{{ w.name }}, {{ w.producer }}" loading="lazy">{% endif %}</div>
+      <dl class="j-groups">
+        {% if w.vintage or note.wine_note or style and barrel == nil %}<div><dt>Wine</dt><dd>{{ w.vintage }}{% if style and barrel == nil %}{% if w.vintage %} · {% endif %}{{ style }}{% endif %}{% if note.wine_note %}<small>{{ note.wine_note }}</small>{% endif %}</dd></div>{% endif %}
+        {% if w.blend %}<div><dt>Grape</dt><dd>{{ w.blend }}</dd></div>{% endif %}
+        <div><dt>Place</dt><dd>{{ note.place }}<small>{{ note.place_note }}</small></dd></div>
+        {% if note.soil %}<div><dt>Soil</dt><dd>{{ note.soil }}</dd></div>{% endif %}
+        {% if note.ageing %}<div><dt>Ageing</dt><dd>{{ note.ageing }}</dd></div>{% endif %}
+      </dl>
+    </div>
+    {% if barrel or qr_file %}<div class="j-foot">
+      {% if barrel %}{% assign bid = include.index | append: "-" | append: n %}<div class="j-style">{% include deck/jura-barrel.html style=barrel id=bid %}<div><em>{{ style }}</em><span>{% if barrel == "ouille" %}Barrel kept topped up{% else %}Not topped up, under a veil of yeast{% endif %}</span></div></div>{% endif %}
+      {% if qr_file %}<div class="wine-qr"><img src="{{ site.baseurl }}{{ qr_path }}" alt="QR code for {{ w.name }}, {{ w.producer }}" loading="lazy"></div>{% endif %}
+      {% if note.link %}<a class="j-link" href="{{ note.link }}">About the producer →</a>{% endif %}
+    </div>{% endif %}
+  </div>
+</div>
+{% endif %}{% endfor %}

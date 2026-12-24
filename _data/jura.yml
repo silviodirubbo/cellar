@@ -1,0 +1,53 @@
+# Facts and places shared by the four Jura decks (tbd-2027-01-09, 01-16,
+# 01-23 and 02-06). Read by _includes/deck/jura-grapes.html and
+# _includes/deck/jura-stops.html.
+#
+# Grapes: every line is from the guide of the Comite Interprofessionnel des
+# Vins du Jura, "Jura wines, a whole world of flavours to be discovered",
+# page "Five grape varieties" (jura-vins.com, English edition, 2015).
+grapes:
+  Chardonnay:
+    colour: White
+    origin: "From Burgundy, in the Jura since the 10th century"
+    soil: "Light limestone soils"
+    vine: "Adapts easily. The most planted grape here"
+    glass: "Citrus, peach, white flowers"
+  Savagnin:
+    colour: White
+    origin: "Typical of the Jura"
+    soil: "Grey marl"
+    vine: "Demanding, ripens slowly"
+    glass: "Topped up: lemon, white flowers. Under the veil: butter, almonds, walnuts, spices"
+  Poulsard:
+    colour: Red
+    origin: "An old native grape, also called Ploussard"
+    soil: "Strong soils of marl or clay"
+    vine: "Thin skins, white juice"
+    glass: "Light ruby. Small red fruits"
+  Trousseau:
+    colour: Red
+    origin: "Native to Franche-Comté"
+    soil: "Light, gravelly, warm soils"
+    vine: "Demanding, picked late"
+    glass: "Pepper, spice, red fruits"
+  Pinot Noir:
+    colour: Red
+    origin: "In the Jura since the 15th century"
+    soil: "Gravelly soils"
+    vine: "Often the first to ripen"
+    glass: "Bright red. Cherry, wild fruit, undergrowth"
+
+# Places on assets/tastings/jura/map_stops.png, in percent of its width and
+# height. x and y: the village (Overture Maps). px and py: where its number
+# sits, joined to the village by a thin line, so close villages stay legible.
+# side: which side of the number the name goes.
+places:
+  L'Étoile: { x: 39.52, y: 58.62, px: 30, py: 57, side: left }
+  Arbois: { x: 69.09, y: 17.95, px: 74, py: 21, side: right }
+  Montigny-lès-Arsures: { x: 70.02, y: 13.51, px: 62, py: 6.5, side: left }
+  Château-Chalon: { x: 50.87, y: 50.06, px: 56, py: 49, side: right }
+  Montaigu: { x: 43.33, y: 70.68, px: 53, py: 72, side: right }
+  Cesancey: { x: 34.59, y: 78.05, px: 26, py: 77, side: left }
+  Sainte-Agnès: { x: 31.74, y: 81.73, px: 28.5, py: 76, side: left }
+  Vincelles: { x: 32.4, y: 83.47, px: 26, py: 88, side: left }
+  Rotalier: { x: 32.17, y: 85.87, px: 42, py: 88, side: right }

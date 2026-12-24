@@ -1,0 +1,23 @@
+{% comment %}
+  The four stops: one numbered map for the evening, one stop per wine.
+  Each wine's stop and stop_kind come from the deck's wine_notes, the
+  position of the place from _data/jura.yml. Param: wines (tasting.wines).
+{% endcomment %}
+<div class="slide slide-wine j-stops">
+  <div class="wine-map">
+    <img src="{{ site.baseurl }}/assets/tastings/jura/map_stops.png" alt="Map of the Jura vineyards with the four stops of the evening">
+    <svg class="j-lines" aria-hidden="true">{% for w in include.wines %}{% assign note = page.wine_notes | where: "name", w.name | first %}{% assign p = site.data.jura.places[note.stop] %}<line x1="{{ p.x }}%" y1="{{ p.y }}%" x2="{{ p.px }}%" y2="{{ p.py }}%"/><circle cx="{{ p.x }}%" cy="{{ p.y }}%" r="4"/>{% endfor %}</svg>
+    {% assign done = "|" %}{% for w in include.wines %}{% assign note = page.wine_notes | where: "name", w.name | first %}{% assign key = note.stop | prepend: "|" | append: "|" %}{% unless done contains key %}{% assign done = done | append: note.stop | append: "|" %}{% assign p = site.data.jura.places[note.stop] %}
+    <div class="j-pin j-pin--{{ p.side }}" style="left:{{ p.px }}%;top:{{ p.py }}%;--i:{{ forloop.index }}">{% for v in include.wines %}{% assign n2 = page.wine_notes | where: "name", v.name | first %}{% if n2.stop == note.stop %}<b>{{ forloop.index }}</b>{% endif %}{% endfor %}<span>{{ note.stop }}</span></div>{% endunless %}{% endfor %}
+    <div class="map-tag">Jura · The stops of the evening</div>
+  </div>
+  <div class="wine-panel">
+    <div class="j-stops-title">Four Stops</div>
+    <ol class="j-stops-list">
+      {% for w in include.wines %}{% assign note = page.wine_notes | where: "name", w.name | first %}
+      <li style="--i:{{ forloop.index }}"><b>{{ forloop.index }}</b><div><div class="j-stop-place">{{ note.stop }}</div><div class="j-stop-wine">{{ w.name }}</div><div class="j-stop-kind">{{ note.stop_kind }}</div></div></li>
+      {% endfor %}
+    </ol>
+    <div class="j-credit">Map: OpenStreetMap contributors, Overture Maps</div>
+  </div>
+</div>

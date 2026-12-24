@@ -1,0 +1,222 @@
+/* ============================================================
+   deck-jura.css: what the four Jura decks share on top of deck.css:
+   the cover, the grapes, the barrels, the four stops, the wine slide,
+   and the phone layout. Linked by each deck, after the layout's own
+   styles, so no other deck is touched.
+   ============================================================ */
+
+/* ── Cover ─────────────────────────────────────────────── */
+.slide-cover { flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+.slide-cover::before { content: ''; position: absolute; inset: 0; background: rgba(26,24,20,.62); z-index: 0; }
+.cover-content { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
+.eyebrow { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px; letter-spacing: .16em; text-transform: uppercase; color: rgba(253,252,250,.72); margin-bottom: 36px; }
+.cover-title { font-size: 104px; font-weight: 300; line-height: 1; color: var(--warm-white); }
+.cover-subtitle { font-size: 28px; font-weight: 300; font-style: italic; color: var(--warm-white); margin-top: 12px; }
+.cover-rule { width: 40px; height: 1px; background: var(--gold); margin: 28px auto; }
+.cover-meta { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 21px; letter-spacing: .14em; text-transform: uppercase; color: rgba(253,252,250,.55); }
+.cover-meta-gold { font-size: 21px; font-weight: 500; color: #E2C27E; }
+.cover-credit { position: absolute; z-index: 1; bottom: 11%; left: 24px; text-align: left; } /* above the painter's signature */
+.cover-credit-title { font-family: 'DM Mono', monospace; font-weight: 300; font-size: 9px; font-style: italic; letter-spacing: .06em; color: rgba(253,252,250,.5); margin-bottom: 2px; }
+.cover-credit-artist { font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: rgba(253,252,250,.38); }
+
+/* ── Grapes ────────────────────────────────────────────── */
+.slide-intro { background: var(--warm-white); color: var(--ink); flex-direction: column; align-items: center; cursor: pointer; }
+.intro-label { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 23px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-light); text-align: center; }
+.j-band { width: 100%; height: 170px; flex: 0 0 170px; overflow: hidden; }
+.j-band img { width: 112%; height: auto; display: block; margin-top: var(--band, -34%); }
+.j-grapes .intro-label { margin: 28px 0 14px; }
+.intro-cols { display: flex; width: 100%; padding: 0 64px; }
+.intro-grape-col { flex: 1 1 0; min-width: 0; padding: 0 32px; border-left: 1px solid var(--rule); }
+.intro-grape-col:first-child { border-left: 0; }
+.ig-name { font-size: 60px; font-weight: 300; line-height: 1; letter-spacing: -.02em; margin-bottom: 20px; }
+.j-facts > div { display: grid; grid-template-columns: 84px 1fr; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--rule); }
+.j-facts dt { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-light); }
+.j-facts dd { font-size: 20px; line-height: 1.22; color: var(--ink-mid); }
+.j-tonight dd { color: var(--green); font-style: italic; }
+.j-tonight dd span { display: block; }
+.intro-throughline { font-size: 22px; font-weight: 300; font-style: italic; color: var(--green); margin-top: 18px; }
+
+/* ── France map ────────────────────────────────────────── */
+.slide-map { background: var(--warm-white); flex-direction: column; align-items: center; justify-content: center; }
+.slide-map img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.map-label-center { position: absolute; bottom: 16px; left: 16px; font-family: 'DM Mono', monospace; font-weight: 300; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: rgba(253,252,250,.9); padding: 5px 9px; }
+
+/* ── Barrels ───────────────────────────────────────────── */
+.jb { display: block; width: 100%; height: auto; }
+.jb circle { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.jb-air { fill: var(--warm-white); }
+.jb-fill { fill: #E2C27E; }
+.jb-veil { fill: var(--off-white); stroke: var(--gold); stroke-width: 1.2; }
+.jb-staves { fill: none; stroke: var(--ink); stroke-width: .7; opacity: .2; }
+.slide-barrel { background: var(--warm-white); color: var(--ink); flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+.j-barrels { display: flex; width: 100%; padding: 0 64px; margin-top: 34px; }
+.j-barrels > div { flex: 1 1 0; display: grid; grid-template-columns: 250px 1fr; gap: 36px; align-items: center; padding: 0 36px; }
+.j-barrels > div + div { border-left: 1px solid var(--rule); }
+.j-barrels h2 { font-size: 56px; font-weight: 300; line-height: 1; letter-spacing: -.02em; margin-bottom: 16px; }
+.j-barrels p { font-size: 21px; line-height: 1.28; color: var(--ink-mid); }
+.j-barrels ul { list-style: none; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 21px; line-height: 1.4; font-style: italic; color: var(--green); }
+
+/* ── Four stops ────────────────────────────────────────── */
+.j-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.j-lines line { stroke: var(--ink); stroke-width: 1; }
+.j-lines circle { fill: var(--warm-white); stroke: var(--ink); stroke-width: 1.4; }
+.j-pin { position: absolute; display: flex; align-items: center; gap: 5px; transform: translate(-17px, -50%); white-space: nowrap; }
+.j-pin--left { flex-direction: row-reverse; transform: translate(calc(-100% + 17px), -50%); }
+.j-pin b, .j-stops-list b { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #A14E2B; color: var(--warm-white); font-size: 21px; font-weight: 400; line-height: 33px; text-align: center; font-variant-numeric: lining-nums; }
+.j-pin span { font-size: 25px; font-weight: 400; margin: 0 3px; color: var(--ink); text-shadow: 0 0 3px #FDFCFA, 0 0 3px #FDFCFA, 0 0 5px #FDFCFA, 0 0 5px #FDFCFA; }
+.j-stops-title { font-size: 46px; font-weight: 300; line-height: 1; padding: 8px 0 20px; border-bottom: 1px solid var(--rule); }
+.j-stops-list { list-style: none; }
+.j-stops-list li { display: grid; grid-template-columns: 34px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.j-stops-list li:last-child { border-bottom: 0; }
+.j-stop-place { font-size: 28px; font-weight: 300; line-height: 1.1; }
+.j-stop-wine { font-size: 20px; font-style: italic; color: var(--green); line-height: 1.25; }
+.j-credit { display: none; }
+.j-stop-kind { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .06em; color: var(--ink-light); margin-top: 5px; }
+
+/* ── Wine panel: larger type, grouped facts ────────────── */
+.wine-map picture { display: block; width: 100%; height: 100%; }
+.j-wine .wine-panel { padding: 62px 32px 70px; }
+.j-wine .w-counter, .j-wine .w-appellation { font-size: 13px; font-weight: 400; letter-spacing: .1em; }
+.j-wine .w-appellation { margin-bottom: 12px; }
+.j-wine .w-name { font-size: 36px; line-height: 1.02; letter-spacing: -.01em; margin: 14px 0 4px; }
+.j-wine .w-producer { font-size: 20px; margin-bottom: 14px; }
+.j-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 104px 1fr; gap: 22px; }
+.j-wine .wine-bottle { min-height: 0; padding: 0; align-items: flex-start; justify-content: center; }
+.j-wine .wine-bottle img { max-width: 100%; max-height: 330px; }
+.j-groups > div { padding: 7px 0 8px; border-top: 1px solid var(--rule); }
+.j-groups > div:first-child { border-top: 0; padding-top: 0; }
+.j-groups dt { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1px; }
+.j-groups dd { font-size: 20px; font-weight: 400; line-height: 1.16; color: var(--ink); }
+.j-groups small { display: block; font-size: 17px; font-style: italic; line-height: 1.15; color: var(--ink-mid); margin-top: 1px; }
+.j-foot { flex: 0 0 auto; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.j-style { display: flex; align-items: center; gap: 14px; }
+.j-style .jb { width: 72px; flex: 0 0 72px; }
+.j-style em { display: block; font-size: 24px; line-height: 1; }
+.j-style span { display: block; font-size: 17px; line-height: 1.12; color: var(--ink-mid); margin-top: 4px; font-weight: 400; }
+.wine-qr { flex: 0 0 auto; margin-left: auto; }
+.wine-qr img { width: 72px; height: 72px; object-fit: contain; display: block; }
+.j-link { display: none; }
+
+/* ── Movement: once, when a slide opens, and only if wanted ── */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .active .intro-grape-col .ig-name { animation: j-rise .7s ease-out both; }
+  .active .j-facts > div { animation: j-rise .6s ease-out both; }
+  .active .j-facts > div:nth-child(1) { animation-delay: .2s; }
+  .active .j-facts > div:nth-child(2) { animation-delay: .35s; }
+  .active .j-facts > div:nth-child(3) { animation-delay: .5s; }
+  .active .j-facts > div:nth-child(4) { animation-delay: .65s; }
+  .active .j-facts > div:nth-child(5) { animation-delay: .8s; }
+  .active .j-band img { animation: j-drift 40s ease-in-out infinite alternate; }
+  .active .jb--voile .jb-wine { animation: j-level 2.4s .4s ease-in-out both; }
+  .active .jb--voile .jb-veil { animation: j-fade 1.2s 2.4s ease-out both; }
+  .active .j-pin { animation: j-fade .5s calc(var(--i) * .25s) ease-out both; }
+}
+@keyframes j-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes j-fade { from { opacity: 0; } }
+@keyframes j-drift { to { transform: translateX(-10.7%); } }
+@keyframes j-level { from { transform: translateY(-52px); } }
+
+/* ── Phones ───────────────────────────────────
+   Held upright, or sideways (the second block adds to the first).
+   The 16:9 stage is let go: each slide fills the screen, scrolls if it
+   must, and the buttons sit in a bar at the foot. !important only where
+   the layout's script writes inline values. Computers and tablets keep the stage. */
+@media screen and (max-width: 700px) and (orientation: portrait), screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  #viewport { display: block; height: 100vh; height: 100dvh; }
+  #stage { width: 100%; height: 100%; transform: none !important; }
+  #stage .slide { width: 100%; height: auto; bottom: 54px; overflow-x: hidden; overflow-y: auto; }
+
+  #nav { z-index: 60; }
+  #btn-back { z-index: 61; }
+  #nav { left: 0; right: 0; bottom: 0; height: 54px; padding: 0 14px; justify-content: flex-end; gap: 6px; background: var(--warm-white); border-top: 1px solid var(--rule); }
+  #btn-back { top: auto; right: auto; left: 14px; bottom: 8px; font-size: 0; }
+  #btn-back::after { content: '← Tastings'; display: block; font-size: 12px; line-height: 16px; }
+  #stage .chrome { letter-spacing: .04em; font-size: 12px; padding: 10px; line-height: 16px; color: var(--ink) !important; border-color: rgba(26,24,20,.28) !important; background: none !important; }
+  #stage #btn-back { font-size: 0; line-height: 0; }
+  #nav-count { font-size: 12px; min-width: 44px; padding: 0; color: var(--ink-mid) !important; background: none !important; }
+
+  #stage .slide-cover { background-image: var(--art); background-size: cover; background-position: var(--art-phone, center); padding: 0 20px; }
+  .eyebrow { font-size: 14px; letter-spacing: .08em; margin-bottom: 26px; }
+  .cover-title { font-size: 82px; }
+  .cover-subtitle { font-size: 30px; }
+  .cover-meta, .cover-meta-gold { font-size: 14px; letter-spacing: .06em; line-height: 1.6; color: rgba(253,252,250,.8); }
+  .cover-meta-gold { color: #E2C27E; }
+  #stage .cover-credit { left: 20px; bottom: 18px; }
+  .cover-credit-title, .cover-credit-artist { font-size: 11px; color: rgba(253,252,250,.75); }
+
+  .slide-intro, .slide-barrel { justify-content: flex-start; }
+  .j-band { height: 96px; flex-basis: 96px; }
+  .j-band img { width: 190%; margin-top: calc(var(--band, -34%) * 1.7); }
+  .intro-label { font-size: 15px; }
+  .j-grapes .intro-label { margin: 24px 0 4px; }
+  .intro-cols { display: block; padding: 0 20px; }
+  .intro-grape-col { padding: 20px 0 14px; border-left: 0; }
+  .ig-name { font-size: 48px; margin-bottom: 12px; }
+  .intro-throughline { font-size: 20px; margin: 4px 20px 26px; text-align: center; }
+
+  #stage .slide-map { background: var(--warm-white); }
+  .map-label-center, .map-tag { font-size: 11px; letter-spacing: .06em; }
+
+  .slide-barrel .intro-label { margin-top: 26px; }
+  .j-barrels { display: block; padding: 0 20px; margin-top: 8px; }
+  .j-barrels > div { grid-template-columns: 116px 1fr; gap: 20px; padding: 22px 0; align-items: start; }
+  .j-barrels > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .j-barrels h2 { font-size: 42px; margin-bottom: 10px; }
+  .j-barrels p, .j-barrels ul { font-size: 20px; }
+
+  #stage .slide-wine { flex-direction: column; justify-content: flex-start; }
+  #stage .wine-map { width: 100%; }
+  #stage .j-stops .wine-map { height: auto; flex: 0 0 auto; aspect-ratio: 853 / 720; }
+  #stage .j-stops .map-tag { display: none; }
+  .j-pin b { width: 26px; height: 26px; font-size: 17px; line-height: 25px; }
+  .j-pin { transform: translate(-13px, -50%); gap: 3px; }
+  .j-pin--left { transform: translate(calc(-100% + 13px), -50%); }
+  .j-pin span { font-size: min(4.4vw, 18px); margin: 0; }
+  .j-lines circle { r: 3px; }
+  #stage .wine-panel { width: 100%; height: auto; flex: 1 0 auto; border-left: 0; padding: 20px 20px 26px; }
+  .j-stops-title { font-size: 40px; padding: 0 0 12px; }
+  .j-stops-list li { padding: 11px 0; }
+  .j-credit { display: block; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-light); padding-top: 12px; }
+
+  /* phone maps are square, with names drawn larger */
+  #stage .j-wine .wine-map { height: auto; flex: 0 0 auto; aspect-ratio: 1; }
+  #stage .j-wine .map-tag { position: absolute; top: 0; left: 0; bottom: auto; }
+  .j-wine .w-name { font-size: 38px; }
+  .j-wine .w-producer { font-size: 21px; }
+  .j-body { grid-template-columns: 96px 1fr; gap: 20px; }
+  .j-groups dd { font-size: 21px; }
+  .j-groups small { font-size: 18px; }
+  .j-foot { margin-top: 14px; flex-wrap: wrap; align-items: center; }
+  .j-style .jb { width: 78px; flex-basis: 78px; }
+  .j-style span { font-size: 18px; }
+  .wine-qr { display: none; }
+  .j-link { display: block; width: 100%; font-family: 'DM Mono', monospace; font-size: 13px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 12px 0; }
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  .eyebrow { margin-bottom: 14px; }
+  .cover-title { font-size: 64px; }
+  .cover-subtitle { font-size: 24px; margin-top: 4px; }
+  .cover-rule { margin: 14px auto; }
+  .j-band { height: 64px; flex-basis: 64px; }
+  .j-band img { width: 112%; margin-top: var(--band, -34%); }
+  .j-grapes .intro-label { margin: 14px 0 0; }
+  .intro-cols { display: flex; }
+  .intro-grape-col { padding: 12px 18px; border-left: 1px solid var(--rule); }
+  .intro-grape-col:first-child { padding-left: 0; }
+  .ig-name { font-size: 38px; }
+  .j-facts > div { grid-template-columns: 74px 1fr; }
+  .j-facts dt { font-size: 11px; letter-spacing: .04em; }
+  .j-facts dd { font-size: 18px; }
+  .j-barrels { display: flex; }
+  .j-barrels > div { grid-template-columns: 104px 1fr; gap: 18px; padding: 10px 18px; }
+  .j-barrels > div + div { border-top: 0; border-left: 1px solid var(--rule); }
+  .j-barrels h2 { font-size: 36px; }
+  .j-barrels p, .j-barrels ul { font-size: 18px; margin-top: 8px; padding-top: 8px; }
+  .j-barrels p { margin-top: 0; padding-top: 0; }
+  #stage .slide-wine { flex-direction: row; overflow: hidden; }
+  #stage .j-stops .wine-map { height: 100%; width: calc((100vh - 54px) * 853 / 720); max-width: 54%; }
+  #stage .j-wine .wine-map { width: calc(100vh - 54px); height: 100%; max-width: 46%; aspect-ratio: auto; }
+  #stage .wine-panel { width: auto; height: 100%; flex: 1 1 0; min-width: 0; overflow-y: auto; }
+  .j-foot { margin-top: 12px; }
+}
