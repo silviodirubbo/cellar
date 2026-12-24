@@ -21,6 +21,7 @@
   tastings. The chapter tag, the same on every row, then gives way to the
   date, set as large as the title; the chapter dots show at the top and
   the content stays inside the safe zone (250px top, 340px bottom).
+  hide_places: true leaves out the place status on every row.
 {% endcomment %}
 {% if page.chapter_slug %}
 <style>
@@ -32,6 +33,8 @@
   .story-dates .story-upcoming__rule { margin-bottom: 48px; }
   .story-dates .story-upcoming { gap: 30px; margin-bottom: 40px; }
   .story-dates .story-upcoming__date { font-family: var(--font-serif); font-weight: 400; font-size: 46px; line-height: 52px; letter-spacing: 0; text-transform: none; color: var(--warm-white); font-variant-numeric: lining-nums; }
+  {% if page.hide_places %}.story-dates .story-upcoming { margin-bottom: 100px; }
+  .story-dates .story-upcoming::before { bottom: 26px; }{% endif %}
   .story-dates .story-upcoming__status { grid-column: 2; font-size: 25px; }
 </style>
 {% endif %}
@@ -60,7 +63,7 @@
             {% if page.chapter_slug %}<div class="story-upcoming__date">{{ t.date | date: "%a %-d %b" }}</div>{% else %}<div class="story-upcoming__tag">{% if t_chapter %}{{ t_chapter.title }}{% endif %}</div>{% endif %}
             <div class="story-list__title story-upcoming__title">{{ t.title }}</div>
             {% unless page.chapter_slug %}<div class="story-upcoming__date">{{ t.date | date: "%a %-d %b" }}</div>{% endunless %}
-            <div class="story-upcoming__status">
+            {% unless page.hide_places %}<div class="story-upcoming__status">
               {%- if avail_left == nil -%}
                 {{ avail_capacity }} places
               {%- elsif avail_left == 0 -%}
@@ -70,7 +73,7 @@
               {%- else -%}
                 {{ avail_left }} places available
               {%- endif -%}
-            </div>
+            </div>{% endunless %}
           </div>
         </div>
       {% endfor %}
