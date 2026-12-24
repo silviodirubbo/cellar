@@ -16,10 +16,17 @@ A lightweight site that tracks private wine tasting evenings in Geneva. Each eve
 _data/tastings.yml      - single source of truth for all events
 _data/tags.yml          - tag categories for the tastings filter
 _data/night_after.yml   - "The night after": five lines per past evening, the only place to write them
+_data/your_words.yml    - every other sentence only the host can write: grapes, chapters, why each painting. A line shows once written
+_data/paintings.yml     - the paintings behind the evenings: credit and three details each, for the "Look closer" pages
+_data/places.yml        - where regions and evenings sit on the maps
+_data/maps.yml          - size and scale of the map drawings, written by scripts/base-maps.js
 _data/availability.yml  - live places taken per tasting, written by the calendar sync
 _tastings/              - one HTML presentation file per tasting
 _night_after/           - one page per past evening, written by scripts/night-after.js (nothing to edit)
-_chapters/              - one file per curriculum chapter
+_chapters/              - one file per curriculum chapter (`painting:` is the evening whose cover opens its page)
+_look/                  - one "Look closer" page per painting, at /tastings/<slug>/look-closer/
+_grapes/                - one page per grape, at /wines/grapes/<slug>/
+calendar.ics            - the calendar guests can subscribe to, rebuilt from tastings.yml with the site
 chapters/               - chapters index page
 assets/small/           - small copies of covers and bottles for the pages, written by scripts/small-images.js
 assets/tastings/        - images, maps, QR codes, and PDFs per tasting
@@ -32,9 +39,9 @@ _includes/              - nav, footer, chapter progress, story/ slide partials
 assets/css/main.css     - full site styles (fonts.css: the self-hosted @font-face rules)
 assets/fonts/           - Cormorant Garamond and DM Mono, woff2, latin and latin-ext
 assets/js/              - main.js (site-wide), forms.js (dialogs), wines.js (Wines page), supabase.js (reserved)
-scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, night-after blocks and pages, Story renderer
+scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, map drawings, night-after blocks and pages, Story renderer
 tools/calendar-sync/    - Google Apps Script that sends invite counts to GitHub (not built into the site; setup in its README)
-wines/                  - wine grid with filters and hover details (built from _data/tastings.yml)
+wines/                  - wine grid with filters (`/wines/?region=Loire` arrives filtered), the map (map.html) and the grapes (grapes.html)
 planner/                - redirect stub to /tastings/ (old shared links); sign-up and proposals now live on the Tastings page
 tastings/               - public tastings index
 ```
@@ -60,6 +67,8 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - bottle pictures (`bottle_<name>.png`), maps and QR codes (`qr_<producer>.png`). Maps: `map_<appellation>_aop.png` for the topline appellation map (the first slide of a wine), `map_<appellation>_communes.png` or `map_<appellation>_vineyards.png` for a detailed commune or parcel map of the whole appellation, and `map_<lieu-dit>_lieudit.png` for a single site (outline from the French cadastre, only where a source ties the wine to that plot). A detailed map named as `map_detail` in the deck's `wine_notes` adds a second slide for that wine, right after the first, once the file exists. Shared maps (`map_loire.jpg`, `map_touraine.png`) are referenced, not copied. The Jura chapter's maps and QR codes sit together in `assets/tastings/jura/`. A deck outside the Loire sets `map_fallback` (and `map_fallback_tag`) in its front matter, the map shown for a wine that has none of its own. Each wine's `image` field points to its bottle, relative to `assets/tastings/`.
    - then run `node scripts/image-sizes.js`: it records the pixel size of the cover and bottles in `_data/image_sizes.yml`, which the pages use for the `width` and `height` of those images. The Check workflow fails when this file is out of date.
    - and `cd scripts && npm install && node small-images.js`: it writes the small copies of the cover and bottles in `assets/small/` that Home, Tastings and Wines show. The decks always use the originals. An image without a small copy is shown at full size, and the Check workflow fails until the script has run.
+   - **The painting (optional).** For a cover that is a painting with a sure credit, add an entry to `_data/paintings.yml` (its header explains the numbers) and an empty page `_look/<slug>.md` like the others, then run `small-images.js` again: it cuts out the details. Describe only what can be seen, or what a source confirms. The links to the page appear by themselves.
+   - **The maps.** A region not poured before, or a new Rhône or Loire evening, needs a line in `_data/places.yml`. `validate-data.js` says which is missing.
 4. **Deck.** Copy the most recent deck (for example `_tastings/sancerre-pouilly-fume.html`) to `_tastings/<slug>.html`:
    - set `title` in the front matter to the tasting title;
    - keep the `{% assign this_tasting = ... %}` line, which fills in the cover date from the data;
@@ -79,6 +88,14 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    node render-stories.js
    ```
    It needs the Ruby toolchain as well (it runs its own Jekyll build). The fonts are self-hosted (`assets/fonts/`), so no access to Google Fonts is needed.
+
+## Maps
+
+The drawings in `_includes/maps/` and `_data/maps.yml` come from `scripts/base-maps.js` and are only redrawn to change their area. Coasts and borders: Natural Earth, through world-atlas. Rivers: World Data Bank II and GSHHG, in `scripts/rivers.json`. Towns: GeoNames. The circles, counts and numbers are placed at build time from `_data/tastings.yml` and `_data/places.yml`.
+
+## Calendar feed
+
+`/calendar.ics` holds every dated evening since 24 December 2026, held ones included, so an evening does not vanish from a guest's calendar afterwards. It is rebuilt each time the site is, and calendar apps fetch it when they choose (Google can take a day). The file needs CRLF line ends, which `.gitattributes` protects.
 
 ## Christmas Night 2026 (branch christmas-night-draft)
 

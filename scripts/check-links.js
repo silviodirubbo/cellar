@@ -32,7 +32,7 @@ const anchors = [];
 
 function resolve(from, url) {
   url = url.trim();
-  if (!url || /^(mailto:|tel:|data:|javascript:|#)/.test(url)) return null;
+  if (!url || /^(mailto:|tel:|data:|webcal:|javascript:|#)/.test(url)) return null;
   if (url === SITE || url.startsWith(SITE + '/')) url = url.slice(SITE.length) || '/';
   if (/^(https?:)?\/\//.test(url)) return null; // external
   const [p, hash] = url.split('#');

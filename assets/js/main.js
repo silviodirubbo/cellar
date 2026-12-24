@@ -172,6 +172,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ── Copy an address (the calendar of all evenings) ────────
+  document.querySelectorAll('.js-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy); Cellar.flash(btn, 'Copied'); }
+      catch (e) { window.prompt('Copy this address', btn.dataset.copy); }
+    });
+  });
+  const sub = document.getElementById('subscribe');
+  if (sub) {
+    const openSub = () => { if (location.hash === '#subscribe') sub.open = true; };
+    window.addEventListener('hashchange', openSub);
+    openSub();
+  }
+
   // ── Phones: the "next evening" bar ────────────────────────
   // (_includes/next-bar.html, on Home and Tastings.) It shows only while no
   // other way to join that evening ([data-join-next]) and no footer is on

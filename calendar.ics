@@ -1,0 +1,57 @@
+---
+layout: null
+permalink: /calendar.ics
+# The calendar guests subscribe to: every dated evening since it started
+# (24 December 2026). Held evenings stay in it. Keep the CRLF line ends.
+sitemap: false
+---
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cellar//Tastings//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cellar tastings
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Zurich
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+{%- assign evenings = site.data.tastings | where: "date_tbd", false | sort: "date" -%}
+{%- for t in evenings -%}
+{%- assign day = t.date | date: "%Y-%m-%d" -%}
+{%- if day < "2026-12-24" -%}{%- continue -%}{%- endif -%}
+{%- assign s = t.start_time | default: site.evening_start | remove: ":" -%}
+{%- assign e = t.end_time | default: site.evening_end | remove: ":" -%}
+{%- assign title = t.title | replace: ",", "\," | replace: ";", "\;" -%}
+{%- assign place = t.location | replace: ",", "\," %}
+BEGIN:VEVENT
+UID:{{ t.slug }}@cellargeneve.com
+DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
+DTSTART;TZID=Europe/Zurich:{{ t.date | date: "%Y%m%d" }}T{{ s }}00
+DTEND;TZID=Europe/Zurich:{{ t.date | date: "%Y%m%d" }}T{{ e }}00
+SUMMARY:Wine tasting:
+  {{ title }}
+LOCATION:{% if place %}{{ place }}\, {% endif %}Geneva
+DESCRIPTION:{% if t.status == "upcoming" %}Your place is confirmed once the invite
+  from Cellar arrives.\n{% endif %}
+ {{ site.url }}/tastings/#{{ t.slug }}
+URL:{{ site.url }}/tastings/#{{ t.slug }}
+TRANSP:TRANSPARENT
+END:VEVENT
+{%- endfor %}
+END:VCALENDAR

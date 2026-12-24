@@ -1,0 +1,32 @@
+{%- comment -%}
+  Europe with one circle per wine region: full for wines poured, dashed for
+  those still to come. Positions: _data/places.yml.
+  Params: poured, coming (lists of wines); links: true makes the circles open
+  the region on the map page; min: names from this many wines up; view: the
+  part of the drawing to show, as an SVG viewBox; class; planned: a region
+  with evenings planned but no wine chosen yet; label.
+{%- endcomment -%}
+{%- assign mp = site.data.maps.europe -%}
+{%- assign mr_min = include.min | default: 1 -%}
+{%- capture mr_box %}0 0 {{ mp.w }} {{ mp.h }}{% endcapture -%}
+<svg class="map {{ include.class }}" viewBox="{{ include.view | default: mr_box }}" {% if include.links %}role="group"{% else %}role="img"{% endif %} aria-label="{{ include.label | default: 'Map of the regions our wines come from' }}" preserveAspectRatio="xMidYMid slice">
+{% include maps/europe.svg %}
+{% for pl in site.data.places.regions %}
+  {%- assign mr_name = pl[0] -%}{%- assign mr_at = pl[1] -%}
+  {%- assign mr_p = include.poured | where: "region", mr_name | size -%}
+  {%- assign mr_u = include.coming | where: "region", mr_name | size -%}
+  {%- if mr_name == include.planned -%}{%- assign mr_u = 1 -%}{%- endif -%}
+  {%- assign mr_n = mr_p | plus: mr_u -%}
+  {%- if mr_n == 0 -%}{%- continue -%}{%- endif -%}
+  {%- assign mr_x = mr_at.lon | minus: mp.lon0 | times: mp.kx | round: 1 -%}
+  {%- assign mr_y = mp.lat1 | minus: mr_at.lat | times: mp.ky | round: 1 -%}
+  {%- assign mr_r = site.data.maps.radius[mr_n] -%}
+  {%- if mr_at.side == "l" -%}{%- assign mr_tx = mr_x | minus: mr_r | minus: 5 -%}{%- else -%}{%- assign mr_tx = mr_x | plus: mr_r | plus: 5 -%}{%- endif -%}
+  {%- if include.links %}<a class="map-r" data-region="{{ mr_name }}" href="{{ '/wines/map/' | relative_url }}#{{ mr_name | slugify: 'latin' }}" aria-label="{{ mr_name }}: {% if mr_name == include.planned %}evenings planned{% else %}{{ mr_p }} poured{% if mr_u > 0 %}, {{ mr_u }} to come{% endif %}{% endif %}"><circle class="map-hit" cx="{{ mr_x }}" cy="{{ mr_y }}" r="{{ mr_r | at_least: 15 }}"/>{% else %}<g class="map-r">{% endif -%}
+  {%- if mr_u > 0 %}<circle class="map-u" cx="{{ mr_x }}" cy="{{ mr_y }}" r="{{ mr_r }}"/>{% endif -%}
+  {%- if mr_p > 0 %}<circle class="map-p" cx="{{ mr_x }}" cy="{{ mr_y }}" r="{{ site.data.maps.radius[mr_p] }}"/>{% endif -%}
+  {%- if mr_p >= 5 %}<text class="map-n" aria-hidden="true" x="{{ mr_x }}" y="{{ mr_y | plus: 3.8 }}" text-anchor="middle">{{ mr_p }}</text>{% endif -%}
+  <text class="map-t{% if mr_n < mr_min %} map-t--minor{% endif %}" x="{{ mr_tx }}" y="{{ mr_y | plus: 4.5 }}" text-anchor="{% if mr_at.side == 'l' %}end{% else %}start{% endif %}">{{ mr_name }}</text>
+  {%- if include.links %}</a>{% else %}</g>{% endif %}
+{% endfor %}
+</svg>

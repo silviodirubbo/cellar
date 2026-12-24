@@ -114,6 +114,26 @@ for (const [slug, n] of Object.entries(nights)) {
   if (!empty.length && t.status !== 'past') err(`${where}: written, but the evening has not been held yet`);
 }
 
+// The pages around the evenings: maps, paintings, grapes, your words
+const places = load('_data/places.yml');
+const paintings = load('_data/paintings.yml');
+const words = load('_data/your_words.yml');
+const grapes = new Set(fs.readdirSync(rel('_grapes')).map((f) => f.replace(/\.md$/, '')));
+for (const t of tastings) {
+  for (const w of t.wines || []) if (!places.regions[w.region]) err(`tastings.yml ${t.slug}: region "${w.region}" has no place on the map (add it to _data/places.yml)`);
+  if (['rhone', 'loire'].includes(t.chapter) && (t.wines || []).length && !places.evenings[t.slug] && !(places.unplaced || []).includes(t.slug)) warn(`places.yml: ${t.slug} has no number on its chapter map`);
+}
+for (const s of Object.keys(places.evenings)) if (!slugs.has(s)) err(`places.yml: evening "${s}" has no tasting`);
+for (const [s, p] of Object.entries(paintings)) {
+  if (!slugs.has(s)) err(`paintings.yml: "${s}" has no tasting`);
+  if (!fs.existsSync(rel('_look', `${s}.md`))) err(`paintings.yml: ${s} has no page (_look/${s}.md)`);
+  if (!p.title || !p.artist || (p.details || []).length !== 3) err(`paintings.yml ${s}: needs a title, an artist and three details`);
+}
+for (const f of fs.readdirSync(rel('_look'))) if (!paintings[f.replace(/\.md$/, '')]) err(`_look/${f}: not in paintings.yml`);
+for (const s of Object.keys(words.grapes || {})) if (!grapes.has(s)) err(`your_words.yml: grape "${s}" has no page`);
+for (const s of Object.keys(words.chapters || {})) if (!chapters.has(s)) err(`your_words.yml: chapter "${s}" does not exist`);
+for (const s of Object.keys(words.paintings || {})) if (!paintings[s]) err(`your_words.yml: painting "${s}" is not in paintings.yml`);
+
 const storyDir = rel('assets/social/instagram/stories/src');
 if (fs.existsSync(storyDir)) {
   for (const f of fs.readdirSync(storyDir).filter((x) => x.endsWith('.html'))) {

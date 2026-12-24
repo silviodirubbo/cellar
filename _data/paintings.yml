@@ -1,0 +1,210 @@
+# "Look closer": three details of the painting of an evening, on
+# /tastings/<slug>/look-closer/. Latest evening first.
+#
+# Only what can be seen in the picture, or what is certain, belongs here. Why a
+# painting was chosen goes in your_words.yml. Title and artist: as credited in
+# the deck.
+#
+#   details   x, y: the point, in percent of the picture; box: the part shown
+#             below it, as left, top and width in percent
+#   trim      left and right edge of the picture inside a cover that has bands
+#             beside it, in percent
+#
+# After a change: node scripts/small-images.js (it cuts the details out).
+
+christmas-night-2026:
+  title: "The Annunciation"
+  artist: "Lorenzo Lotto, c. 1534"
+  details:
+    - { x: 55.5, y: 74.0, box: [43.5, 67.9, 25.0],
+        title: "A cat on the run",
+        text: "It crosses the red floor between the two figures, back arched." }
+    - { x: 50.7, y: 56.6, box: [41.0, 52.7, 19.5],
+        title: "An hourglass",
+        text: "On the small wooden stool, half hidden under a cloth." }
+    - { x: 46.5, y: 27.2, box: [28.5, 21.2, 30.0],
+        title: "The shelf",
+        text: "Books, a candlestick and, hanging below, a white towel." }
+
+sancerre-pouilly-fume:
+  title: "La Fable"
+  artist: "Berthe Morisot, 1883"
+  details:
+    - { x: 18.7, y: 37.3, box: [12.5, 26.9, 23.0],
+        title: "A blue bow",
+        text: "Tied in the hair of the girl in pink, who sits facing the woman on the bench." }
+    - { x: 77.0, y: 50.1, box: [65.5, 38.8, 23.0],
+        title: "The yellow basket",
+        text: "It stands on the bench beside the woman, painted in a few broad strokes." }
+    - { x: 56.0, y: 83.3, box: [46.5, 73.9, 20.0],
+        title: "White patches on the ground",
+        text: "Quick strokes with no outline, left loose in the foreground." }
+
+vouvray-montlouis:
+  title: "Bords de Loire"
+  artist: "Félix Vallotton, 1923"
+  details:
+    - { x: 27.5, y: 47.6, box: [19.3, 39.4, 17.3],
+        title: "A man fishing",
+        text: "He stands at the edge of the sand with a hat and a long rod. He is easy to miss." }
+    - { x: 66.7, y: 71.0, box: [55.3, 59.5, 24.0],
+        title: "A blue boat",
+        text: "Pulled up to the sand and empty, with its reflection in the dark green water." }
+    - { x: 5.5, y: 91.6, box: [0.0, 85.2, 14.4],
+        title: "The signature and the year",
+        text: "F. Vallotton, and a small 23 for 1923, in the bottom left corner." }
+
+chinon-bourgueil:
+  title: "The Loire"
+  artist: "Alfred Sisley, 1896"
+  details:
+    - { x: 20.6, y: 78.4, box: [10.5, 69.5, 20.0],
+        title: "Someone on the bank",
+        text: "A small figure in blue, standing alone beside the river." }
+    - { x: 52.0, y: 79.0, box: [35.5, 67.1, 34.0],
+        title: "A long, flat boat",
+        text: "It lies along the bank, with the trees reflected in the water behind it." }
+    - { x: 88.0, y: 96.0, box: [76.0, 79.0, 24.0],
+        title: "The signature",
+        text: "Sisley, in dark red, in the bottom right corner." }
+
+saumur-champigny:
+  title: "Scene on the Loire, near the Coteaux de Mauves"
+  artist: "J. M. W. Turner, c. 1830"
+  details:
+    - { x: 41.0, y: 80.8, box: [26.0, 69.3, 29.0],
+        title: "A loaded boat",
+        text: "Several people and a load, low in the still water. One figure stands above the others." }
+    - { x: 60.7, y: 39.1, box: [50.0, 30.6, 22.0],
+        title: "Walls on the clifftop",
+        text: "A few pale strokes at the edge of the blue cliff, enough to read as a building." }
+    - { x: 7.0, y: 57.1, box: [0.0, 39.4, 29.0],
+        title: "The red bank",
+        text: "The near slope is rust and dark red, set against the blue of the one behind." }
+
+savennieres-bonnezeaux:
+  title: "River Maine, Angers"
+  artist: "J. M. W. Turner, c. 1826-8"
+  details:
+    - { x: 86.2, y: 15.6, box: [76.0, 5.0, 20.5],
+        title: "The light in the sky",
+        text: "A pale yellow glow in the grey, above the towers on the right." }
+    - { x: 73.8, y: 72.7, box: [65.0, 65.3, 18.5],
+        title: "A red cap",
+        text: "Someone in a white shirt and a bright red cap bends towards the water." }
+    - { x: 33.0, y: 53.3, box: [17.5, 39.8, 31.0],
+        title: "The bridge",
+        text: "A row of arches crossing the river, with thin masts rising behind it." }
+
+pinot-noir-across-regions:
+  title: "Château de Chillon"
+  artist: "Gustave Courbet, 1873 to 1876 series"
+  details:
+    - { x: 83.5, y: 43.7, box: [74.0, 36.4, 21.5],
+        title: "White on the mountains",
+        text: "A little snow on the ridge, far behind the castle." }
+    - { x: 59.2, y: 36.0, box: [51.0, 27.5, 16.5],
+        title: "The small turret",
+        text: "It clings to the corner of the wall, under its own pointed roof." }
+    - { x: 92.5, y: 97.3, box: [80.0, 79.7, 20.0],
+        title: "The signature",
+        text: "G. Courbet, in red, in the bottom right corner." }
+
+muscadet:
+  title: "Nantes from the Île Feydeau"
+  artist: "J. M. W. Turner, c. 1829"
+  details:
+    - { x: 69.3, y: 93.6, box: [61.3, 76.9, 21.3],
+        title: "Melons on the quay",
+        text: "A heap of them on the stone, next to the women sitting in the foreground." }
+    - { x: 30.3, y: 35.0, box: [22.7, 26.0, 16.0],
+        title: "A tall clock tower",
+        text: "It rises above the long row of pale buildings on the left." }
+    - { x: 24.3, y: 79.1, box: [17.0, 78.1, 15.3],
+        title: "A barrel in the boat",
+        text: "A small one, upright, between the passengers and their sacks." }
+
+northern-rhone-whites:
+  title: "Starry Night over the Rhône"
+  artist: "Vincent van Gogh, 1888"
+  trim: [13.60, 86.40]
+  details:
+    - { x: 76.1, y: 88.3, box: [65.1, 73.7, 26.1],
+        title: "Two people walking",
+        text: "Close together, at the bottom right of the picture." }
+    - { x: 50.0, y: 71.0, box: [36.3, 53.3, 31.6],
+        title: "Boats at the bank",
+        text: "Dark against the water, with thin masts crossing the reflections." }
+    - { x: 37.9, y: 59.5, box: [26.0, 42.6, 24.7],
+        title: "Lights on the water",
+        text: "Long yellow streaks below the lamps of the far bank." }
+
+ouille-sous-voile:
+  title: "Winter in the Jura"
+  artist: "Gustave Courbet, c. 1875"
+  details:
+    - { x: 53.7, y: 79.9, box: [42.7, 69.7, 22.0],
+        title: "A figure with a red head covering",
+        text: "Seen from behind on the white road, a basket on one arm. The only person in the picture." }
+    - { x: 55.3, y: 54.9, box: [43.3, 45.9, 22.7],
+        title: "Red leaves above the snow",
+        text: "A patch of red and orange in the middle of the picture, between the grey rocks." }
+    - { x: 93.3, y: 88.9, box: [82.3, 84.4, 17.6],
+        title: "The signature",
+        text: "G. Courbet, in red, in the bottom right corner." }
+
+jura-reds:
+  title: "Young Ladies of the Village"
+  artist: "Gustave Courbet, 1851-52"
+  details:
+    - { x: 29.0, y: 49.7, box: [21.0, 35.5, 18.5],
+        title: "Two hands meeting",
+        text: "One of the women reaches out to a barefoot girl in an apron." }
+    - { x: 56.5, y: 68.4, box: [48.0, 58.6, 18.0],
+        title: "A black and white dog",
+        text: "Tail up, turned towards the cattle." }
+    - { x: 6.0, y: 95.6, box: [0.0, 78.2, 17.0],
+        title: "The signature",
+        text: "G. Courbet, in red, in the bottom left corner." }
+
+jura-iii:
+  title: "The Black Rocks at Trouville"
+  artist: "Gustave Courbet, 1865-66"
+  details:
+    - { x: 30.6, y: 59.6, box: [23.5, 50.7, 14.5],
+        title: "The nearer boat",
+        text: "A pale sail on the horizon, left of the centre." }
+    - { x: 50.7, y: 60.0, box: [44.5, 52.5, 12.5],
+        title: "The one further off",
+        text: "A second sail, a few touches of paint, easy to miss." }
+    - { x: 10.5, y: 95.2, box: [1.0, 73.8, 20.0],
+        title: "The signature",
+        text: "G. Courbet, in dark letters, in the bottom left corner." }
+
+jura-iv:
+  title: "Gorge dans le Jura"
+  artist: "Gustave Courbet, 1873"
+  details:
+    - { x: 56.0, y: 16.4, box: [46.5, 2.7, 19.5],
+        title: "The gap between the cliffs",
+        text: "A strip of pale sky and blue-green hills, far behind the rock." }
+    - { x: 53.0, y: 69.8, box: [42.0, 55.2, 24.0],
+        title: "The edge of the river",
+        text: "A broken white line where the water meets the foot of the cliff." }
+    - { x: 33.0, y: 66.0, box: [21.0, 57.0, 24.0],
+        title: "Orange on the dark rock",
+        text: "A few warm strokes along the top of the boulder by the water." }
+
+gsm-across-regions:
+  title: "Étude pour une vendange"
+  artist: "Frédéric Bazille, 1868"
+  details:
+    - { x: 54.5, y: 93.3, box: [42.0, 73.7, 30.0],
+        title: "One vine, from root to leaf",
+        text: "The trunk of a single vine shows on the red earth, with its shadow beside it." }
+    - { x: 90.0, y: 59.5, box: [78.0, 50.0, 21.5],
+        title: "A pale road",
+        text: "It runs through the fields on the right, towards the trees." }
+    - { x: 28.5, y: 52.4, box: [14.5, 40.9, 28.5],
+        title: "Grey-green above the vines",
+        text: "A bush, or a small tree, taller than the rows around it." }

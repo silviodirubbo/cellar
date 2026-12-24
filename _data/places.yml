@@ -1,0 +1,75 @@
+# Where things sit on the maps. Read by the map, grape and chapter pages.
+#
+# regions   one line per wine region (the `region` of a wine in tastings.yml).
+#           The point is a town at the heart of our bottles from there, named
+#           in `at`. side: which side of the circle the name goes (l or r).
+# evenings  one line per evening on a chapter map: the village it is numbered
+#           at (`at`) and where the number sits (dx, dy: map units away from the
+#           village, joined by a thin line, so close villages stay legible).
+#           An evening without a line has no number on the map.
+# towns     names for orientation. side: l, r, u (above) or b (below).
+#
+# Coordinates: GeoNames, except Gigondas (Wikipedia) and the Jura villages (Overture Maps, as in jura.yml).
+# A new region or evening needs a line here; validate-data.js says so.
+
+regions:
+  Loire:                { lon: 0.683, lat: 47.383, side: l, at: Tours }
+  Northern Rhône:       { lon: 4.833, lat: 45.067, side: l, at: Tournon and Tain }
+  Southern Rhône:       { lon: 4.832, lat: 44.056, side: l, at: Châteauneuf-du-Pape }
+  Burgundy:             { lon: 4.833, lat: 47.033, side: l, at: Beaune }
+  Jura:                 { lon: 5.775, lat: 46.903, side: r, at: Arbois }
+  Beaujolais:           { lon: 4.681, lat: 46.162, side: l, at: Villié-Morgon }
+  Alsace:               { lon: 7.367, lat: 48.083, side: l, at: Colmar }
+  Bordeaux:             { lon: -0.25, lat: 44.55, side: l, at: Langon }
+  Languedoc-Roussillon: { lon: 3.214, lat: 43.341, side: l, at: Béziers }
+  Piedmont:             { lon: 7.943, lat: 44.611, side: r, at: Barolo }
+  Tuscany:              { lon: 11.985, lat: 43.275, side: l, at: Cortona }
+  Campania:             { lon: 14.797, lat: 40.92, side: l, at: Avellino }
+  Alto Adige:           { lon: 11.262, lat: 46.455, side: r, at: Appiano }
+  Friuli:               { lon: 13.502, lat: 45.893, side: r, at: Gradisca d'Isonzo }
+  Valais:               { lon: 7.536, lat: 46.292, side: r, at: Sierre }
+  Castilla y León:      { lon: -5.395, lat: 41.524, side: r, at: Toro }
+
+evenings:
+  muscadet:                       { lon: -1.283, lat: 47.087, dx: 0, dy: 0, at: Clisson }
+  savennieres-bonnezeaux:         { lon: -0.657, lat: 47.382, dx: -4, dy: 26, at: Savennières }
+  saumur-champigny:               { lon: -0.083, lat: 47.267, dx: -14, dy: 24, at: Saumur }
+  chinon-bourgueil:               { lon: 0.25, lat: 47.167, dx: 0, dy: 0, at: Chinon }
+  vouvray-montlouis:              { lon: 0.799, lat: 47.411, dx: 14, dy: 26, at: Vouvray }
+  sancerre-pouilly-fume:          { lon: 2.834, lat: 47.329, dx: -24, dy: 0, at: Sancerre }
+  cote-rotie-horizontal:          { lon: 4.809, lat: 45.489, dx: 34, dy: -10, at: Ampuis }
+  condrieu-horizontal:            { lon: 4.768, lat: 45.463, dx: -34, dy: 6, at: Condrieu }
+  northern-rhone-whites:          { lon: 4.846, lat: 44.948, dx: -34, dy: 0, at: Saint-Péray }
+  northern-rhone-syrahs:          { lon: 4.833, lat: 45.067, dx: 34, dy: -6, at: Tournon and Tain }
+  southern-rhone-overview:        { lon: 5.005, lat: 44.165, dx: 24, dy: -14, at: Gigondas }
+  chateauneuf-du-pape-the-whites: { lon: 4.832, lat: 44.056, dx: -34, dy: -12, at: Châteauneuf-du-Pape }
+  chateauneuf-du-pape-the-reds:   { lon: 4.832, lat: 44.056, dx: -34, dy: 20, at: Châteauneuf-du-Pape }
+
+# evenings left off their chapter map on purpose
+# (from the Rhône to Tuscany: no single place on the Rhône map)
+unplaced: [syrah-rhone-cortona]
+
+towns:
+  loire:
+    - { name: Nantes, lon: -1.553, lat: 47.217, side: u }
+    - { name: Angers, lon: -0.55, lat: 47.467, side: u }
+    - { name: Tours, lon: 0.683, lat: 47.383, side: u }
+    - { name: Orléans, lon: 1.904, lat: 47.903, side: u }
+  rhone:
+    - { name: Lyon, lon: 4.847, lat: 45.748, side: r }
+    - { name: Valence, lon: 4.9, lat: 44.933, side: r }
+    - { name: Avignon, lon: 4.809, lat: 43.948, side: r }
+  # the villages our Jura bottles come from, plus two towns to place them
+  jura:
+    - { name: Montigny-lès-Arsures, lon: 5.782, lat: 46.924, side: r, wine: true }
+    - { name: Arbois, lon: 5.775, lat: 46.903, side: l, wine: true }
+    - { name: Château-Chalon, lon: 5.628, lat: 46.754, side: r, wine: true }
+    - { name: L'Étoile, lon: 5.537, lat: 46.714, side: l, wine: true }
+    - { name: Sainte-Agnès, lon: 5.475, lat: 46.607, side: l, wine: true }
+    - { name: Rotalier, lon: 5.478, lat: 46.588, side: r, wine: true }
+    - { name: Geneva, lon: 6.146, lat: 46.202, side: l }
+    - { name: Beaune, lon: 4.833, lat: 47.033, side: r }
+  alsace:
+    - { name: Strasbourg, lon: 7.746, lat: 48.584, side: l }
+    - { name: Colmar, lon: 7.367, lat: 48.083, side: l }
+    - { name: Basel, lon: 7.573, lat: 47.558, side: r }

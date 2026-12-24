@@ -1,0 +1,13 @@
+{%- comment -%} The calendar of all evenings (calendar.ics), for a guest's own calendar app. {%- endcomment -%}
+{%- assign sub_host = site.url | remove: "https://" -%}
+<details class="subscribe" id="subscribe">
+  <summary><span class="subscribe__t">Every evening in your own calendar</span></summary>
+  <div class="subscribe__b">
+    <p>Subscribe once, and new dates and changes arrive by themselves. Your calendar app decides how often it looks: Google can take a day.</p>
+    <div class="subscribe__a">
+      <a class="btn btn--green" href="webcal://{{ sub_host }}/calendar.ics">Apple or Outlook</a>
+      <a class="btn btn--green" href="https://calendar.google.com/calendar/render?cid={{ 'webcal://' | append: sub_host | append: '/calendar.ics' | cgi_escape }}" target="_blank" rel="noopener">Google Calendar</a>
+      <button type="button" class="btn btn--text js-copy" data-copy="{{ site.url }}/calendar.ics">Copy the address</button>
+    </div>
+  </div>
+</details>

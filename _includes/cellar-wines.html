@@ -1,0 +1,21 @@
+{%- comment -%}
+  Every wine once, as the Wines page counts them (same producer, name,
+  vintage and appellation is one wine). Sets, for the caller:
+    all_nights   the evenings, held ones first (latest first), then to come
+    wines_poured, wines_coming   the wines, in that order
+{%- endcomment -%}
+{%- assign cw_past = site.data.tastings | where: "status", "past" | sort: "date" | reverse -%}
+{%- assign cw_fixed = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" -%}
+{%- assign cw_tbd = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", true -%}
+{%- assign all_nights = cw_past | concat: cw_fixed | concat: cw_tbd -%}
+{%- assign wines_poured = "" | split: "" -%}
+{%- assign wines_coming = "" | split: "" -%}
+{%- assign cw_seen = "" -%}
+{%- for cw_t in all_nights -%}{%- for cw_w in cw_t.wines -%}
+  {%- capture cw_key %}[{{ cw_w.producer }}|{{ cw_w.name }}|{{ cw_w.vintage }}|{{ cw_w.appellation }}]{% endcapture -%}
+  {%- unless cw_seen contains cw_key -%}
+    {%- assign cw_seen = cw_seen | append: cw_key -%}
+    {%- if cw_t.status == "past" -%}{%- assign wines_poured = wines_poured | push: cw_w -%}
+    {%- else -%}{%- assign wines_coming = wines_coming | push: cw_w -%}{%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}{%- endfor -%}

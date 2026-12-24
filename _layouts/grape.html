@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{% comment %} One grape: every wine that holds it, by region, and its evenings. {% endcomment %}
+{% include cellar-wines.html %}
+{% include grape-wines.html wines=wines_poured grape=page.title %}{% assign gp = gw %}{% assign alone = gw_alone %}
+{% include grape-wines.html wines=wines_coming grape=page.title %}{% assign gu = gw %}{% assign alone = alone | plus: gw_alone %}
+{% assign gall = gp | concat: gu %}
+{% assign blended = gall.size | minus: alone %}
+{% assign regions = gall | group_by: "region" | sort: "size" | reverse %}
+{% assign words = site.data.your_words.grapes[page.slug] %}
+<section class="gp">
+  <div class="container">
+    <a class="back" href="{{ '/wines/grapes/' | relative_url }}">← Grapes</a>
+    <div class="gp__h">
+      <div>
+        <h1>{{ page.title }}<em><i>: </i>{{ gall.size }} wines</em></h1>
+        <p class="gp__s">{{ gp.size }} poured{% if gu.size > 0 %}, {{ gu.size }} still to come{% endif %}. {% if blended == 0 %}Always on its own.{% elsif alone == 0 %}Always in a blend.{% else %}{{ alone }} on its own, {{ blended }} in a blend.{% endif %}</p>
+        {% if words and words != "" %}<p class="gp__w">{{ words | escape }}</p>{% endif %}
+      </div>
+      <div class="gp__m">{% capture lb %}Map of the regions of our {{ page.title }}{% endcapture %}{% include map-regions.html poured=gp coming=gu links=true view="100 165 480 360" label=lb %}</div>
+    </div>
+
+    <h2 class="sub">By region</h2>
+    {% for r in regions %}
+    <div class="gr">
+      <div class="gr__h"><h3>{{ r.name }}</h3><span>{{ r.size }} wine{% if r.size != 1 %}s{% endif %}</span><a href="{{ '/wines/map/' | relative_url }}#{{ r.name | slugify: 'latin' }}">On the map →</a></div>
+      <ul class="gl">
+        {% for w in r.items %}
+        {% assign parts = w.blend | split: "," %}
+        <li>
+          <span class="gl__i">{% if w.image %}{% assign sz = site.data.image_sizes[w.image] %}<img src="{% include small-image.html key=w.image %}" alt="" loading="lazy"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}>{% endif %}</span>
+          <span class="gl__t"><b>{{ w.producer }}</b><em>{{ w.name }}</em>
+            <small>{% if w.vintage %}{{ w.vintage }} · {% endif %}{% if parts.size == 1 %}on its own{% elsif parts.size > 4 %}in a larger blend{% else %}{{ w.blend }}{% endif %}</small>
+            {% for t in all_nights %}{% for w2 in t.wines %}{% if w2.producer == w.producer and w2.name == w.name and w2.vintage == w.vintage and w2.appellation == w.appellation %}<a href="{{ '/tastings/' | relative_url }}#{{ t.slug }}">{{ t.title }}{% if t.status == "upcoming" %}, to come{% endif %} →</a>{% break %}{% endif %}{% endfor %}{% endfor %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+
+    <h2 class="sub">The nights</h2>
+    <div class="nl">
+      {% for t in all_nights %}
+      {% include grape-wines.html wines=t.wines grape=page.title %}
+      {% if gw.size > 0 %}<a href="{{ '/tastings/' | relative_url }}#{{ t.slug }}"><time{% unless t.date_tbd %} datetime="{{ t.date }}"{% endunless %}>{% if t.date_tbd %}Date to be set{% else %}{{ t.date | date: "%-d %b %Y" }}{% endif %}</time><b>{{ t.title }}</b><span>{{ gw.size }} of {{ t.wines.size }} wines{% if t.status == "upcoming" %} · to come{% endif %}</span></a>{% endif %}
+      {% endfor %}
+    </div>
+    {% assign grapes = site.grapes | sort: "order" %}
+    {% assign nx = grapes[page.order] | default: grapes[0] %}
+    <a class="nextp" href="{{ nx.url | relative_url }}"><small>Next grape</small>{{ nx.title }} →</a>
+  </div>
+</section>

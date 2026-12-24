@@ -40,6 +40,14 @@ collections:
   night_after:
     output: true
     permalink: /tastings/:name/night-after/
+  # "Look closer": one page per painting in _data/paintings.yml
+  look:
+    output: true
+    permalink: /tastings/:name/look-closer/
+  # one page per grape we have met most often
+  grapes:
+    output: true
+    permalink: /wines/grapes/:name/
 # Defaults
 defaults:
   # Link preview image (og:image, twitter:image) of every page and deck. A
@@ -62,6 +70,16 @@ defaults:
       type: "chapters"
     values:
       layout: "chapter"
+  - scope:
+      path: ""
+      type: "look"
+    values:
+      layout: "look-closer"
+  - scope:
+      path: ""
+      type: "grapes"
+    values:
+      layout: "grape"
   # out of the sitemap: most are not written yet, and the site links the others
   - scope:
       path: ""

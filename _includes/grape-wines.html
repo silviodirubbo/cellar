@@ -1,0 +1,14 @@
+{%- comment -%}
+  The wines of a list that hold a grape, alone or in a blend. Grenache does
+  not count Grenache Blanc. Params: wines, grape. Sets: gw (list), gw_alone
+  (how many are made of that grape only).
+{%- endcomment -%}
+{%- assign gw = "" | split: "" -%}{%- assign gw_alone = 0 -%}
+{%- for gw_w in include.wines -%}
+  {%- assign gw_b = gw_w.blend | default: "" -%}
+  {%- unless include.grape contains "Blanc" -%}{%- assign gw_b = gw_b | remove: "Grenache Blanc" -%}{%- endunless -%}
+  {%- if gw_b contains include.grape -%}
+    {%- assign gw = gw | push: gw_w -%}
+    {%- unless gw_w.blend contains "," -%}{%- assign gw_alone = gw_alone | plus: 1 -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}

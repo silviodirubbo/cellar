@@ -1,0 +1,11 @@
+{%- comment -%}
+  A framed painting with its credit, and "Look closer" when it has that page.
+  Params: slug; class; eager: true above the fold. Uses cover.html.
+{%- endcomment -%}
+{%- include cover.html slug=include.slug -%}
+<figure class="art {{ include.class }}">
+  {% if paint %}<a class="art__a" href="{{ '/tastings/' | append: include.slug | append: '/look-closer/' | relative_url }}">{% endif %}
+  <img src="{{ cover_src }}" alt="{% if paint %}{{ paint.title | escape }}, {{ paint.artist | escape }}{% endif %}" width="{{ cover_w }}" height="{{ cover_h }}"{% unless include.eager %} loading="lazy"{% endunless %}>
+  {% if paint %}<span class="art__l">Look closer →</span></a>
+  <figcaption><em>{{ paint.title }}</em>, {{ paint.artist }}</figcaption>{% endif %}
+</figure>

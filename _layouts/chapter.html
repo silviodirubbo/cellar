@@ -1,71 +1,96 @@
 ---
 layout: default
 ---
-
+{% comment %}
+  A chapter as a story: its painting (painting: in the chapter file), its map,
+  its evenings, what we learned (_data/your_words.yml, hidden while empty).
+{% endcomment %}
 {% assign chapter = page %}
 {% assign items = site.data.tastings | where: "chapter", chapter.slug | sort: "chapter_order" %}
 {% assign held = items | where: "status", "past" | size %}
 {% assign total = items.size %}
-{% if chapter.planned_total and chapter.planned_total > total %}
-  {% assign total = chapter.planned_total %}
-{% endif %}
+{% if chapter.planned_total and chapter.planned_total > total %}{% assign total = chapter.planned_total %}{% endif %}
+{% assign ch_poured = "" | split: "" %}{% assign ch_coming = "" | split: "" %}
+{% for t in items %}{% if t.status == "past" %}{% assign ch_poured = ch_poured | concat: t.wines %}{% elsif t.wines %}{% assign ch_coming = ch_coming | concat: t.wines %}{% endif %}{% endfor %}
+{% assign ch_wines = ch_poured | concat: ch_coming %}
 
-<header class="page-header" style="--chapter-accent: {{ chapter.color }};">
+<article class="st" style="--chapter-accent: {{ chapter.color }};">
+  <div class="container"><a class="back" href="{{ '/chapters/' | relative_url }}">← Chapters</a></div>
+  {% if chapter.painting %}<div class="st__p">{% include painting.html slug=chapter.painting eager=true %}</div>{% endif %}
   <div class="container">
-    <span class="section-label">Chapter {{ chapter.numeral }}</span>
-    <div class="chapter-hero__head">
+    <header class="st__h{% unless chapter.painting %} st__h--plain{% endunless %}">
+      <span class="section-label">{% if chapter.state == "ongoing" %}Alongside the chapters{% else %}Chapter {{ chapter.numeral }}{% endif %} · {{ chapter.state | capitalize }}</span>
       <h1>{{ chapter.title }}</h1>
-      <span class="chapter-state"><span class="chapter-state__dot" aria-hidden="true"></span>{{ chapter.state | capitalize }}</span>
-    </div>
-    <p class="page-header__sub mt-3">{{ chapter.blurb }}</p>
-    <div class="mt-4">
+      <p class="st__o">{{ chapter.blurb }}</p>
       {% include chapter-progress.html held=held total=total %}
-    </div>
-  </div>
-</header>
+    </header>
 
-<section class="section">
-  <div class="container">
-    <div class="chapter-sequence">
-      {% for tasting in items %}
-        {% if tasting.status == "past" %}
-          {% assign node_class = "tl-node--held" %}
-        {% elsif tasting.date_tbd %}
-          {% assign node_class = "tl-node--tbd" %}
+    <section class="st__m{% if chapter.slug == 'loire' %} st__m--wide{% endif %}">
+      <div class="st__map">
+        {% if site.data.maps[chapter.slug] %}
+        {% include map-chapter.html chapter=chapter.slug items=items %}
+        <p class="map-note">{% case chapter.slug %}{% when "jura" %}Large dots: the villages our bottles come from.{% when "alsace" %}The vineyards run along the foothills west of Colmar and Strasbourg. The evenings will be placed once their wines are chosen.{% when "loire" %}Each number sits at one village of its evening. The other wines come from nearby.{% else %}Each number is joined to one village of its evening. The other wines come from nearby or, for evenings 2 and 3, from along the valley. The evening from the Rhône to Cortona is not placed.{% endcase %}</p>
         {% else %}
-          {% assign node_class = "" %}
+        {% include map-regions.html poured=ch_poured coming=ch_coming links=true min=2 view="20 131 610 409" %}
+        <p class="map-note">Each circle sits on one town of its region. The size follows the number of wines.</p>
         {% endif %}
-        <article class="chapter-item">
-          <span class="tl-node {{ node_class }}" aria-hidden="true"></span>
-          <div class="chapter-item__body">
-            <div class="chapter-item__meta">
-              {% if tasting.date_tbd %}
-                <span class="date-tbd">Date TBD</span>
-              {% else %}
-                <time datetime="{{ tasting.date }}">{{ tasting.date | date: "%-d %b %Y" }}{% if tasting.status == "upcoming" %}, {{ tasting.start_time | default: site.evening_start }}{% endif %}</time>
-              {% endif %}
-              <span class="label">{{ tasting.region }}</span>
-              {% if tasting.wines.size > 0 %}<span class="label">{{ tasting.wines.size }} wines</span>{% endif %}
-            </div>
-            <h2 class="chapter-item__title">{{ tasting.title }}</h2>
-            {% include tasting-description.html tasting=tasting class="chapter-item__desc" %}
-            <div class="chapter-item__foot">
-              {% if tasting.slides %}
-                <a href="{{ site.baseurl }}/tastings/{{ tasting.slug }}/" class="btn btn--text">Presentation →</a>
-              {% elsif tasting.status == "past" %}
-                <span class="label">Presentation coming</span>
-              {% elsif tasting.date_tbd %}
-                <a href="{{ '/tastings/' | relative_url }}#join-{{ tasting.slug }}" class="btn btn--text">My availability →</a>
-              {% else %}
-                <a href="{{ '/tastings/' | relative_url }}#join-{{ tasting.slug }}" class="btn btn--text">I'm coming →</a>
-              {% endif %}
-              {% include night-after-ready.html slug=tasting.slug %}
-              {% if recap %}<a href="{{ '/tastings/' | append: tasting.slug | append: '/night-after/' | relative_url }}" class="btn btn--text">The night after →</a>{% endif %}
-              <a href="{{ '/tastings/' | relative_url }}#{{ tasting.slug }}" class="btn btn--text">On the calendar →</a>
-            </div>
-          </div>
-        </article>
-      {% endfor %}
-    </div>
+      </div>
+      <div>
+        <h2 class="sub">The evenings</h2>
+        <ol class="st__l">
+          {% for t in items %}<li{% unless t.status == "past" %} class="un"{% endunless %}><a href="#{{ t.slug }}">{{ t.title }}</a><small>{% if t.date_tbd %}Date to be set{% else %}{{ t.date | date: "%-d %b %Y" }}{% endif %}</small></li>{% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    {% for t in items %}
+    {% include cover.html slug=t.slug %}
+    {% assign bottles = t.wines | where_exp: "w", "w.image" %}
+    <section class="ep" id="{{ t.slug }}">
+      <div class="ep__n" aria-hidden="true">{{ forloop.index }}</div>
+      <div class="ep__t">
+        <small>{% if t.date_tbd %}Date to be set{% else %}<time datetime="{{ t.date }}">{{ t.date | date: "%-d %b %Y" }}{% unless t.status == "past" %}, {{ t.start_time | default: site.evening_start }}{% endunless %}</time>{% endif %}{% if t.wines.size > 0 %} · {{ t.wines.size }} wines{% endif %}{% unless t.status == "past" %} · to come{% endunless %}</small>
+        <h2>{{ t.title }}</h2>
+        {% include tasting-description.html tasting=t class="ep__d" %}
+        <div class="lnk">
+          {% unless t.status == "past" %}<a href="{{ '/tastings/' | relative_url }}#join-{{ t.slug }}">{% if t.date_tbd %}My availability{% else %}I'm coming{% endif %} →</a>{% endunless %}
+          {% if t.slides %}<a href="{{ '/tastings/' | append: t.slug | append: '/' | relative_url }}">Presentation →</a>{% endif %}
+          {% if paint %}<a href="{{ '/tastings/' | append: t.slug | append: '/look-closer/' | relative_url }}">Look closer →</a>{% endif %}
+          {% include night-after-ready.html slug=t.slug %}
+          {% if recap %}<a href="{{ '/tastings/' | append: t.slug | append: '/night-after/' | relative_url }}">The night after →</a>{% endif %}
+          <a href="{{ '/tastings/' | relative_url }}#{{ t.slug }}">On the calendar →</a>
+        </div>
+      </div>
+      {% if cover_src or bottles.size > 0 %}
+      <div class="ep__r" aria-hidden="true">
+        {% if cover_src %}<img class="ep__c" src="{{ cover_src }}" alt="" width="{{ cover_w }}" height="{{ cover_h }}" loading="lazy">{% endif %}
+        {% if bottles.size > 0 %}<div class="ep__b">{% for w in bottles %}{% assign sz = site.data.image_sizes[w.image] %}<img src="{% include small-image.html key=w.image %}" alt="" loading="lazy"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}>{% endfor %}</div>{% endif %}
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+
+    {% assign lw = site.data.your_words.chapters[chapter.slug] %}
+    {% capture learned %}{% if lw.learned_1 and lw.learned_1 != "" %}<li>{{ lw.learned_1 | escape }}</li>{% endif %}{% if lw.learned_2 and lw.learned_2 != "" %}<li>{{ lw.learned_2 | escape }}</li>{% endif %}{% endcapture %}
+    {% assign learned = learned | strip %}
+    {% assign best = lw.bottle | default: "" %}
+    {% if learned != "" or best != "" %}
+    <section class="lr">
+      <span class="section-label">{% if chapter.state == "complete" %}What we learned{% else %}What we are learning{% endif %}</span>
+      {% if learned != "" %}<ol class="na-list">{{ learned }}</ol>{% endif %}
+      {% if best != "" %}<p class="lr__b"><small>The bottle that explained it best</small>{{ best | escape }}</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% assign chapters = site.chapters | sort: "order" %}
+    {% assign nxi = 0 %}{% for c in chapters %}{% if c.slug == chapter.slug %}{% assign nxi = forloop.index | modulo: chapters.size %}{% endif %}{% endfor %}
+    {% assign nx = chapters[nxi] %}
+    {% assign regions = ch_wines | map: "region" | uniq %}
+    <nav class="go" aria-label="From this chapter">
+      {% capture gg %}{% assign grapes = site.grapes | sort: "order" %}{% for g in grapes %}{% include grape-wines.html wines=ch_wines grape=g.title %}{% if gw.size > 0 %}<a href="{{ g.url | relative_url }}">{{ g.title }} <i>{{ gw.size }}</i></a>{% endif %}{% endfor %}{% endcapture %}
+      {% if gg contains "<a" %}<div><small>Grapes in this chapter</small>{{ gg }}</div>{% endif %}
+      <div><small>On the map</small>{% if chapter.slug == "alsace" %}<a href="{{ '/wines/map/' | relative_url }}#alsace">Alsace</a>{% elsif regions.size > 0 and regions.size < 4 %}{% for r in regions %}<a href="{{ '/wines/map/' | relative_url }}#{{ r | slugify: 'latin' }}">{{ r }}</a>{% endfor %}{% else %}<a href="{{ '/wines/map/' | relative_url }}">All regions</a>{% endif %}</div>
+      <div><small>Next chapter</small><a href="{{ nx.url | relative_url }}">{{ nx.title }} →</a></div>
+    </nav>
   </div>
-</section>
+</article>

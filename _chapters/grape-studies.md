@@ -9,6 +9,8 @@ order: 0
 state: ongoing
 color: "var(--green)"
 story_label: "Grape Studies"
+painting: pinot-noir-across-regions   # the evening whose painting opens the chapter
+description: "Grape Studies at Cellar in Geneva: one grape at a time, tasted side by side across regions."
 blurb: >
   One grape at a time, tracked across regions rather than one region
   across many grapes. Not a numbered step in the curriculum: a standing

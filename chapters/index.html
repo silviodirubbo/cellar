@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Chapters
-description: The curriculum, chapter by chapter.
+description: The Cellar tastings in Geneva chapter by chapter, from the Rhône and the Loire to the Jura, Alsace and the Grape Studies.
 permalink: /chapters/
 ---
 
@@ -11,31 +11,26 @@ permalink: /chapters/
   <div class="container">
     <span class="section-label">Curriculum</span>
     <h1>Chapters</h1>
-    <p class="page-header__sub mt-3">The series organised the way it's taught rather than the way it happened. Each chapter runs its own arc, from the first tasting to the last, held evenings and evenings still to come, in the order they build on each other.</p>
+    <p class="page-header__sub mt-3">The series organised the way it's taught rather than the way it happened. Each chapter is a story, told one evening at a time.</p>
   </div>
 </header>
 
-<section class="section">
+<section class="ci">
   <div class="container">
-    <div class="chapters-list">
-      {% for chapter in chapters %}
-        {% assign items = site.data.tastings | where: "chapter", chapter.slug %}
-        {% assign held = items | where: "status", "past" | size %}
-        {% assign total = items.size %}
-        {% if chapter.planned_total and chapter.planned_total > total %}
-          {% assign total = chapter.planned_total %}
-        {% endif %}
-        <a class="chapters-row {% if chapter.state == "ongoing" %}chapters-row--feature{% endif %}" href="{{ chapter.url | relative_url }}" style="--chapter-accent: {{ chapter.color }};">
-          <span class="chapters-row__numeral" aria-hidden="true">{{ chapter.numeral }}</span>
-          <span class="chapters-row__body">
-            <span class="chapters-row__title">{{ chapter.title }}</span>
-            <span class="chapters-row__state">{{ chapter.state | capitalize }}</span>
-            <span class="chapters-row__blurb">{{ chapter.blurb }}</span>
-            {% include chapter-progress.html held=held total=total %}
-          </span>
-          <span class="chapters-row__arrow" aria-hidden="true">→</span>
-        </a>
-      {% endfor %}
-    </div>
+    {% for chapter in chapters %}
+    {% assign items = site.data.tastings | where: "chapter", chapter.slug %}
+    {% assign held = items | where: "status", "past" | size %}
+    {% assign total = items.size %}
+    {% if chapter.planned_total and chapter.planned_total > total %}{% assign total = chapter.planned_total %}{% endif %}
+    <a class="ci__r{% unless chapter.painting %} ci__r--plain{% endunless %}" href="{{ chapter.url | relative_url }}" style="--chapter-accent: {{ chapter.color }};">
+      {% if chapter.painting %}{% include cover.html slug=chapter.painting %}<span class="ci__p"><img src="{{ cover_src }}" alt="" width="{{ cover_w }}" height="{{ cover_h }}"></span>{% else %}<span class="ci__p ci__p--num" aria-hidden="true">{{ chapter.numeral }}</span>{% endif %}
+      <span class="ci__t">
+        <small>{% if chapter.state == "ongoing" %}Alongside{% else %}Chapter {{ chapter.numeral }}{% endif %} · {{ chapter.state | capitalize }}</small>
+        <b>{{ chapter.title }}</b>
+        <span class="ci__b">{{ chapter.blurb }}</span>
+        {% include chapter-progress.html held=held total=total %}
+      </span>
+    </a>
+    {% endfor %}
   </div>
 </section>

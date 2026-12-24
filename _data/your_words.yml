@@ -1,0 +1,76 @@
+# ============================================================
+#  YOUR WORDS: every sentence the site is waiting for, except
+#  "The night after" (that one is in night_after.yml)
+# ============================================================
+#
+#  Write between the "double quotes". Inside a line, use 'single' ones.
+#  A line shows on the site as soon as it is written. While it is empty,
+#  nothing shows: no gap, no placeholder.
+
+# ── 1. GRAPES ── what this grape has taught you so far, about two lines
+#     on /wines/grapes/syrah/ and so on
+
+grapes:
+  syrah: ""
+  chardonnay: ""
+  chenin-blanc: ""
+  grenache: ""
+  mourvedre: ""
+
+# ── 2. CHAPTERS ── what we learned: up to three lines, the third for the
+#     bottle that explained it best. At the foot of each chapter page
+
+chapters:
+  rhone:
+    learned_1: ""
+    learned_2: ""
+    bottle: ""
+  loire:
+    learned_1: ""
+    learned_2: ""
+    bottle: ""
+  grape-studies:
+    learned_1: ""
+    learned_2: ""
+    bottle: ""
+  jura:
+    learned_1: ""
+    learned_2: ""
+    bottle: ""
+  alsace:
+    learned_1: ""
+    learned_2: ""
+    bottle: ""
+
+# ── 3. PAINTINGS ── why you chose this painting for this night, one or two
+#     sentences. On its "Look closer" page
+
+paintings:
+  # The Annunciation, Lorenzo Lotto, c. 1534  (Christmas Night 2026)
+  christmas-night-2026: ""
+  # La Fable, Berthe Morisot, 1883  (Sancerre & Pouilly-Fumé)
+  sancerre-pouilly-fume: ""
+  # Bords de Loire, Félix Vallotton, 1923  (Vouvray & Montlouis)
+  vouvray-montlouis: ""
+  # The Loire, Alfred Sisley, 1896  (Chinon & Bourgueil)
+  chinon-bourgueil: ""
+  # Scene on the Loire, near the Coteaux de Mauves, J. M. W. Turner, c. 1830  (Saumur & Champigny)
+  saumur-champigny: ""
+  # River Maine, Angers, J. M. W. Turner, c. 1826-8  (Savennières & Bonnezeaux)
+  savennieres-bonnezeaux: ""
+  # Château de Chillon, Gustave Courbet, 1873 to 1876 series  (Pinot Noir Across Regions)
+  pinot-noir-across-regions: ""
+  # Nantes from the Île Feydeau, J. M. W. Turner, c. 1829  (Muscadet)
+  muscadet: ""
+  # Starry Night over the Rhône, Vincent van Gogh, 1888  (Northern Rhône Whites)
+  northern-rhone-whites: ""
+  # Winter in the Jura, Gustave Courbet, c. 1875  (Ouillé & Sous Voile)
+  ouille-sous-voile: ""
+  # Young Ladies of the Village, Gustave Courbet, 1851-52  (Jura Reds)
+  jura-reds: ""
+  # The Black Rocks at Trouville, Gustave Courbet, 1865-66  (Jura III)
+  jura-iii: ""
+  # Gorge dans le Jura, Gustave Courbet, 1873  (Jura IV)
+  jura-iv: ""
+  # Étude pour une vendange, Frédéric Bazille, 1868  (GSM Across Regions)
+  gsm-across-regions: ""

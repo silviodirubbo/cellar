@@ -9,6 +9,8 @@ order: 2
 state: complete
 color: "#5B6670"
 story_label: "Loire Valley Chapter"
+painting: vouvray-montlouis   # the evening whose painting opens the chapter
+description: "The Loire chapter of the Cellar tastings in Geneva: six evenings along the river, from Muscadet to Sancerre."
 blurb: >
   West to east along the river, from Muscadet at the Atlantic edge to
   Sauvignon Blanc at Sancerre, with Chenin Blanc carrying the middle.

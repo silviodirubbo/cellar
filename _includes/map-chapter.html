@@ -1,0 +1,24 @@
+{%- comment -%}
+  The map of one chapter (a drawing in _includes/maps/ with the chapter's
+  name): its numbered evenings and a few towns, from _data/places.yml.
+  Params: chapter (its slug); items (its evenings, in order).
+{%- endcomment -%}
+{%- assign mp = site.data.maps[include.chapter] -%}
+<svg class="map map--chapter map--{{ include.chapter }}" viewBox="0 0 {{ mp.w }} {{ mp.h }}" role="group" aria-label="Map of the chapter">
+{% case include.chapter %}{% when "loire" %}{% include maps/loire.svg %}{% when "rhone" %}{% include maps/rhone.svg %}{% when "jura" %}{% include maps/jura.svg %}{% when "alsace" %}{% include maps/alsace.svg %}{% endcase %}
+{% for tw in site.data.places.towns[include.chapter] %}
+  {%- assign x = tw.lon | minus: mp.lon0 | times: mp.kx | round: 1 -%}
+  {%- assign y = mp.lat1 | minus: tw.lat | times: mp.ky | round: 1 -%}
+  {%- assign tx = x -%}{%- assign ty = y | plus: 4 -%}{%- assign an = "middle" -%}
+  {%- case tw.side -%}{%- when "l" -%}{%- assign tx = x | minus: 9 -%}{%- assign an = "end" -%}{%- when "r" -%}{%- assign tx = x | plus: 9 -%}{%- assign an = "start" -%}{%- when "u" -%}{%- assign ty = y | minus: 10 -%}{%- when "b" -%}{%- assign ty = y | plus: 19 -%}{%- endcase -%}
+  <circle class="map-town{% if tw.wine %} map-town--wine{% endif %}" cx="{{ x }}" cy="{{ y }}" r="{% if tw.wine %}4.5{% else %}2.4{% endif %}"/><text class="map-tw{% if tw.wine %} map-tw--wine{% endif %}" x="{{ tx }}" y="{{ ty }}" text-anchor="{{ an }}">{{ tw.name }}</text>
+{% endfor %}
+{% for t in include.items %}
+  {%- assign at = site.data.places.evenings[t.slug] -%}
+  {%- unless at -%}{%- continue -%}{%- endunless -%}
+  {%- assign x = at.lon | minus: mp.lon0 | times: mp.kx | round: 1 -%}
+  {%- assign y = mp.lat1 | minus: at.lat | times: mp.ky | round: 1 -%}
+  {%- assign nx = x | plus: at.dx -%}{%- assign ny = y | plus: at.dy -%}
+  <a class="map-e{% unless t.status == 'past' %} map-e--next{% endunless %}" href="#{{ t.slug }}" aria-label="Evening {{ forloop.index }}: {{ t.title | escape }}, at {{ at.at }}"><path class="map-lead" d="M{{ x }} {{ y }}L{{ nx }} {{ ny }}"/><circle class="map-dot" cx="{{ x }}" cy="{{ y }}" r="3"/><circle class="map-num" cx="{{ nx }}" cy="{{ ny }}" r="13"/><text x="{{ nx }}" y="{{ ny | plus: 4.5 }}" text-anchor="middle">{{ forloop.index }}</text></a>
+{% endfor %}
+</svg>

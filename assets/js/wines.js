@@ -466,5 +466,9 @@
   shuffleEl.addEventListener('click', shuffle);
 
   buildGroups();
+  // Links from the map and the chapters arrive filtered: /wines/?region=Loire
+  new URLSearchParams(location.search).forEach((v, k) => {
+    if (labels[k] && v in labels[k]) state[k] = v;
+  });
   apply();
 })();

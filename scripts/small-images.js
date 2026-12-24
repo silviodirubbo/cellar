@@ -15,6 +15,9 @@
 //   assets/small/<path>.webp        a bottle, or a cover for the schedule cards
 //                                   and "The night after" pages
 //   assets/small/<path>.thumb.webp  a cover for the archive list
+//   assets/small/<slug>/look-1.webp  the details of a painting, cut out as
+//                                   _data/paintings.yml says (look-0: the whole
+//                                   picture, when the cover has side bands)
 // and lists the original in _data/small_images.yml with a fingerprint of its
 // contents, which --check compares and the pages add to the address (?v=).
 // An image that is not in that file yet is shown at full size, so
@@ -44,13 +47,39 @@ function originals() {
   }
   const tastings = yaml.load(fs.readFileSync(path.join(REPO, '_data', 'tastings.yml'), 'utf8'));
   for (const t of tastings) for (const w of t.wines || []) if (w.image) keys.add(w.image);
-  return [...keys].filter((k) => fs.existsSync(path.join(ASSETS, k))).sort();
+  const found = [...keys].filter((k) => fs.existsSync(path.join(ASSETS, k)));
+  return found.concat(Object.keys(paintings).map((s) => `${s}/look`)).sort();
+}
+
+// "Look closer": one entry per painting, "<slug>/look"
+const paintings = yaml.load(fs.readFileSync(path.join(REPO, '_data', 'paintings.yml'), 'utf8')) || {};
+const isLook = (key) => key.endsWith('/look');
+const lookSource = (key) => {
+  const dir = path.join(ASSETS, path.dirname(key));
+  const f = fs.readdirSync(dir).filter((x) => x.startsWith('cover')).sort()[0];
+  return path.join(dir, f);
+};
+async function writeLook(sharp, key, dest) {
+  const p = paintings[path.dirname(key)];
+  const src = lookSource(key);
+  const { width: W, height: H } = await sharp(src).metadata();
+  const [t0, t1] = p.trim || [0, 100];
+  const left = Math.round(W * t0 / 100), w = Math.round(W * (t1 - t0) / 100);
+  if (p.trim) await sharp(src).extract({ left, top: 0, width: w, height: H }).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toFile(dest(`${path.dirname(key)}/look-0.webp`));
+  for (const [i, d] of p.details.entries()) {
+    const [x, y, bw] = d.box;
+    const cw = Math.round(w * bw / 100), ch = Math.round(cw * 0.72);
+    const cx = Math.min(left + Math.round(w * x / 100), left + w - cw), cy = Math.max(0, Math.min(Math.round(H * y / 100), H - ch));
+    await sharp(src).extract({ left: cx, top: cy, width: cw, height: ch }).resize({ width: 800 }).webp({ quality: 80 }).toFile(dest(`${path.dirname(key)}/look-${i + 1}.webp`));
+  }
 }
 
 const isCover = (key) => path.basename(key).startsWith('cover');
-const outputs = (key) => isCover(key) ? [`${key}.webp`, `${key}.thumb.webp`] : [`${key}.webp`];
+const outputs = (key) => isLook(key) ? (paintings[path.dirname(key)] ? [...(paintings[path.dirname(key)].trim ? [0] : []), 1, 2, 3].map((n) => `${key}-${n}.webp`) : [0, 1, 2, 3].map((n) => `${key}-${n}.webp`)) : isCover(key) ? [`${key}.webp`, `${key}.thumb.webp`] : [`${key}.webp`];
 const fingerprint = (key) =>
-  crypto.createHash('sha256').update(fs.readFileSync(path.join(ASSETS, key))).digest('hex').slice(0, 8);
+  isLook(key)
+    ? crypto.createHash('sha256').update(fs.readFileSync(lookSource(key))).update(JSON.stringify([paintings[path.dirname(key)].trim, paintings[path.dirname(key)].details.map((d) => d.box)])).digest('hex').slice(0, 8)
+    : crypto.createHash('sha256').update(fs.readFileSync(path.join(ASSETS, key))).digest('hex').slice(0, 8);
 
 async function main() {
   const known = fs.existsSync(OUT) ? yaml.load(fs.readFileSync(OUT, 'utf8')) || {} : {};
@@ -73,7 +102,9 @@ async function main() {
     const src = path.join(ASSETS, key);
     const dest = (f) => path.join(SMALL, f);
     fs.mkdirSync(path.dirname(dest(key)), { recursive: true });
-    if (isCover(key)) {
+    if (isLook(key)) {
+      await writeLook(sharp, key, dest);
+    } else if (isCover(key)) {
       await sharp(src).rotate().resize({ ...COVER, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest(`${key}.webp`));
       await sharp(src).rotate().resize(THUMB).webp({ quality: 78 }).toFile(dest(`${key}.thumb.webp`));
     } else {

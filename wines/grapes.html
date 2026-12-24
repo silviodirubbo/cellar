@@ -1,0 +1,31 @@
+---
+layout: default
+title: Grapes
+description: The five grapes met most often at the Cellar tastings in Geneva, each with its wines, regions and evenings.
+permalink: /wines/grapes/
+---
+{% include cellar-wines.html %}
+{% assign every = wines_poured | concat: wines_coming %}
+<header class="page-header page-header--tastings page-header--short">
+  <div class="container">
+    <span class="section-label">Cellar book</span>
+    <h1 class="th-title">Grapes<span class="th-title__dot">.</span></h1>
+    <p class="mt-3">One page for each of the five grapes we have met most often.</p>
+  </div>
+</header>
+<div class="container">{% include wine-ways.html on="grapes" %}</div>
+<section class="gi">
+  <div class="container">
+    {% assign grapes = site.grapes | sort: "order" %}
+    {% for g in grapes %}
+    {% include grape-wines.html wines=every grape=g.title %}
+    {% assign regions = gw | map: "region" | uniq %}
+    <a class="gi__r" href="{{ g.url | relative_url }}">
+      <span class="gi__n">{{ gw.size }}</span>
+      <span class="gi__t"><b>{{ g.title }}</b><small>{{ gw.size }} wines · {{ regions.size }} region{% if regions.size != 1 %}s{% endif %}</small></span>
+      <span class="gi__b" aria-hidden="true">{% assign shown = 0 %}{% assign with = gw | where_exp: "w", "w.image" %}{% assign step = with.size | divided_by: 5 | at_least: 1 %}{% for w in with %}{% assign m = forloop.index0 | modulo: step %}{% if m == 0 and shown < 5 %}{% assign shown = shown | plus: 1 %}{% assign sz = site.data.image_sizes[w.image] %}<img src="{% include small-image.html key=w.image %}" alt="" loading="lazy"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}>{% endif %}{% endfor %}</span>
+      <span class="gi__a" aria-hidden="true">→</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
