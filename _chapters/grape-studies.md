@@ -1,5 +1,6 @@
 ---
 slug: grape-studies
+image: /assets/tastings/fiano-horizontal/cover.jpeg   # link preview
 title: "Grape Studies"
 numeral: "G"
 order: 0

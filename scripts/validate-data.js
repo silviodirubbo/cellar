@@ -68,6 +68,12 @@ for (const t of tastings) {
   if (t.slides === true && !decks.has(s)) err(`${where}: slides: true but _tastings/${s}.html does not exist`);
   if (t.slides !== true && decks.has(s)) warn(`${where}: _tastings/${s}.html exists but slides is not true (a deck staged for review, unlinked until activated)`);
 
+  if (decks.has(s)) {
+    const hidden = /^sitemap: false\s*$/m.test(fs.readFileSync(rel('_tastings', `${s}.html`), 'utf8').split('\n---')[0]);
+    if (t.slides === true && hidden) warn(`${where}: slides: true but _tastings/${s}.html still has sitemap: false (delete that line)`);
+    if (t.slides !== true && !hidden) warn(`${where}: _tastings/${s}.html is not ready but is listed in the sitemap (add sitemap: false)`);
+  }
+
   if (t.capacity !== undefined && !(Number.isInteger(t.capacity) && t.capacity > 0)) err(`${where}: capacity must be a whole number above 0`);
   if (t.force_fully_booked !== undefined && t.force_fully_booked !== true) err(`${where}: force_fully_booked must be true when present (delete the line to turn it off)`);
   if (t.status === 'upcoming' && t.capacity === undefined) warn(`${where}: upcoming without capacity (the site assumes 6)`);

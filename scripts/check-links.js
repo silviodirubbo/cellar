@@ -60,6 +60,8 @@ for (const f of files) {
   if (f.endsWith('.html')) {
     const s = fs.readFileSync(f, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
     for (const m of s.matchAll(/\s(?:href|src|poster)\s*=\s*["']([^"']+)["']/g)) check(f, m[1]);
+    // link preview images (og:image, twitter:image)
+    for (const m of s.matchAll(/<meta\s[^>]*:image"\s+content="([^"]+)"/g)) check(f, m[1]);
     for (const m of s.matchAll(/\ssrcset\s*=\s*["']([^"']+)["']/g)) m[1].split(',').forEach((x) => check(f, x.trim().split(/\s+/)[0]));
     for (const m of s.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) check(f, m[1]);
   } else if (f.endsWith('.css')) {

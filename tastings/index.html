@@ -3,6 +3,7 @@ layout: default
 title: Tastings
 description: Past and upcoming wine tastings organised by Silvio di Rubbo in Geneva.
 permalink: /tastings/
+image: /assets/tastings/muscadet/cover.png   # link preview
 ---
 
 {% assign upcoming_fixed = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" %}

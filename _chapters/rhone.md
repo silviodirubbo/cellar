@@ -1,5 +1,6 @@
 ---
 slug: rhone
+image: /assets/tastings/cote-rotie-horizontal/cover.jpg   # link preview
 title: "Rhône"
 numeral: "I"
 order: 1

@@ -1,5 +1,6 @@
 ---
 slug: alsace
+image: /assets/tastings/gsm-across-regions/cover.jpg   # link preview
 title: "Alsace"
 numeral: "IV"
 order: 4

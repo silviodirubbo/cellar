@@ -1,5 +1,6 @@
 ---
 slug: loire
+image: /assets/tastings/saumur-champigny/cover.jpg   # link preview
 title: "Loire"
 numeral: "II"
 order: 2
