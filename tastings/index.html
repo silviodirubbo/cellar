@@ -309,6 +309,8 @@ permalink: /tastings/
               {% else %}
                 <span class="card-actions__note">Presentation coming</span>
               {% endif %}
+              {% include night-after-ready.html slug=tasting.slug %}
+              {% if recap %}<a href="{{ '/tastings/' | append: tasting.slug | append: '/night-after/' | relative_url }}" class="card-link">The night after</a>{% endif %}
               <button type="button" class="card-link share-btn" data-slug="{{ tasting.slug }}" data-slides="{{ tasting.slides }}">Share</button>
             </div>
           </div>

@@ -58,6 +58,10 @@ jobs:
         if: always()
         run: node scripts/small-images.js --check
 
+      - name: Every past evening has its place in night_after.yml
+        if: always()
+        run: node scripts/night-after.js --check
+
       - name: Internal links and assets
         if: always()
         run: node scripts/check-links.js _site

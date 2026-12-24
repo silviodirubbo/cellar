@@ -1,0 +1,45 @@
+{% comment %}
+  The last slide of every deck, added by _layouts/presentation.html: the
+  evening's wines side by side, the next evening, and a link to "The night
+  after" only once that page is written (_includes/night-after-ready.html).
+  Params: tasting (nil for an unlisted deck), wines.
+  No wines in the data yet, or closing_wines: false in the deck's front matter
+  (a deck that already shows them side by side): the next evening alone.
+  The next evening is the first dated one still to come after this deck's own.
+{% endcomment %}
+{% assign cl_next = nil %}{% assign cl_day = include.tasting.date | date: "%Y-%m-%d" | default: "" %}
+{% assign cl_up = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" %}
+{% for t in cl_up %}{% assign d = t.date | date: "%Y-%m-%d" %}{% if d > cl_day and cl_next == nil %}{% assign cl_next = t %}{% endif %}{% endfor %}
+{% assign recap = nil %}{% if include.tasting.status == "past" %}{% include night-after-ready.html slug=include.tasting.slug %}{% endif %}
+{% assign cl_n = include.wines.size | default: 0 %}{% if page.closing_wines == false %}{% assign cl_n = 0 %}{% endif %}
+{% capture cl_body %}
+    <div class="cl-label">{% if cl_next %}Next evening{% else %}What comes next{% endif %}</div>
+    <div class="cl-next">
+      {% if cl_next %}<div class="cl-next-title">{{ cl_next.title }}</div>
+      <div class="cl-next-when">{{ cl_next.date | date: "%A %-d %B %Y" }}, {{ cl_next.start_time | default: site.evening_start }}</div>
+      {% else %}<div class="cl-next-title">Dates to follow</div>{% endif %}
+    </div>
+    <div class="cl-links">
+      {% if cl_next %}<a href="{{ '/tastings/' | relative_url }}#join-{{ cl_next.slug }}">I'm coming →</a>{% else %}<a href="{{ '/tastings/' | relative_url }}">All tastings →</a>{% endif %}
+      {% if recap %}<a href="{{ '/tastings/' | append: include.tasting.slug | append: '/night-after/' | relative_url }}">The night after →</a>{% endif %}
+    </div>
+{% endcapture %}
+{% if cl_n > 0 %}
+<div class="slide slide-closing">
+  <div class="cl-label">The wines, side by side</div>
+  <h2 class="cl-title">{{ include.tasting.title | default: page.title }}</h2>
+  <div class="cl-shelf cl-shelf--{{ cl_n }}">
+    {% for w in include.wines %}
+    <div class="cl-wine">
+      <div class="cl-bottle">{% if w.image %}<img src="{{ site.baseurl }}/assets/tastings/{{ w.image }}" alt="" loading="lazy">{% endif %}</div>
+      <div class="cl-name">{{ w.name }}</div>
+      <div class="cl-producer">{{ w.producer }}</div>
+      {% if w.vintage %}<div class="cl-vintage">{{ w.vintage }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="cl-foot">{{ cl_body }}</div>
+</div>
+{% else %}
+<div class="slide slide-closing slide-closing--next">{{ cl_body }}</div>
+{% endif %}

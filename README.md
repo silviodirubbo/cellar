@@ -15,8 +15,10 @@ A lightweight site that tracks private wine tasting evenings in Geneva. Each eve
 ```
 _data/tastings.yml      - single source of truth for all events
 _data/tags.yml          - tag categories for the tastings filter
+_data/night_after.yml   - "The night after": five lines per past evening, the only place to write them
 _data/availability.yml  - live places taken per tasting, written by the calendar sync
 _tastings/              - one HTML presentation file per tasting
+_night_after/           - one page per past evening, written by scripts/night-after.js (nothing to edit)
 _chapters/              - one file per curriculum chapter
 chapters/               - chapters index page
 assets/small/           - small copies of covers and bottles for the pages, written by scripts/small-images.js
@@ -30,7 +32,7 @@ _includes/              - nav, footer, chapter progress, story/ slide partials
 assets/css/main.css     - full site styles (fonts.css: the self-hosted @font-face rules)
 assets/fonts/           - Cormorant Garamond and DM Mono, woff2, latin and latin-ext
 assets/js/              - main.js (site-wide), forms.js (dialogs), wines.js (Wines page), supabase.js (reserved)
-scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, Story renderer
+scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, night-after blocks and pages, Story renderer
 tools/calendar-sync/    - Google Apps Script that sends invite counts to GitHub (not built into the site; setup in its README)
 wines/                  - wine grid with filters and hover details (built from _data/tastings.yml)
 planner/                - redirect stub to /tastings/ (old shared links); sign-up and proposals now live on the Tastings page
@@ -63,11 +65,14 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - keep the `{% assign this_tasting = ... %}` line, which fills in the cover date from the data;
    - keep the cover title as `<h1 class="cover-title">`;
    - build the wine slides with `{% for wine in this_tasting.wines %}{% include deck/wine-slide.html wine=wine index=forloop.index total=forloop.length %}{% endfor %}` (see `_tastings/vouvray-montlouis.html`). Names, producers, vintages, appellations and blends then come from `tastings.yml`, in its order. Deck-only extras (style, lieu-dit, soil, extra rows, map, QR) go in the deck's front matter under `wine_notes`, matched by wine name. A map or QR file named there appears on its slide as soon as the file exists. The four Jura decks use their own includes instead (`_includes/deck/jura-*.html`, `assets/css/deck-jura.css`, facts and map positions in `_data/jura.yml`): one numbered map for the evening, then the usual appellation and detail maps per wine, and a layout for phones. A map `<name>.png` there can have a `<name>_phone.png` twin, square and with larger labels, which phones get;
+   - on a phone every deck gets its layout from `assets/css/deck-phone.css` (the Jura decks from `deck-jura.css`), with a strip of the evening's bottles that jumps between wines: it finds a wine's slides by their counter (`02 / 05`). Each slide has its own address (`/tastings/<slug>/#5`). A wine's `url` replaces its QR code there;
+   - the closing slide (`_includes/deck/closing.html`: the wines side by side, the next evening, the recap link) is added to every deck by the layout. `closing_wines: false` in the front matter leaves out the wines, for a deck that already has such a slide;
    - then set `slides: true` in the data and, if the deck has it, delete `sitemap: false` from its front matter (it keeps an unfinished deck out of the sitemap).
 5. **Check locally.** `bundle exec jekyll serve`, then look at `/tastings/` and `/tastings/<slug>/`. The Check workflow runs the same build, the data checks and a link crawl on every push.
 6. **Calendar invite.** In the Cellar calendar (cellar.geneve@gmail.com), create the event on the tasting date and paste the tasting link into its description, for example `https://cellargeneve.com/tastings/<slug>/`. The calendar sync matches events by date and this link (the title is only a fallback). Then invite guests as usual.
 7. **Availability, automatic from here.** On every invite change, and hourly, the calendar sync counts guests who have not declined (the organiser account excluded) and sends the count to the Update availability workflow, which writes `_data/availability.yml`. Pages redeploys, the card shows "N places available" or "Fully booked", and the sign-up form shows "N places available out of C". Do not edit `availability.yml` by hand; to remove a count, run Update availability from the Actions tab with `taken` set to `clear`. To hold a corrected count against the sync (for example after a reschedule, until the invites are fixed), set `taken` by hand and add `pinned: true` under that tasting: the sync and manual runs then leave the entry alone. Delete the `pinned: true` line to let the sync resume. To show a tasting as "Fully booked" whatever the real count (display only), add `force_fully_booked: true` to its entry in `_data/tastings.yml`: the overview card, the home page's Next up row, the sign-up dialog and the stories then read it as full, while `availability.yml` keeps the real count and the sync keeps updating it. Delete the line to undo; the daily status sync also deletes it once the tasting is past. Setup and troubleshooting: `tools/calendar-sync/README.md`.
-8. **After the evening.** The daily Sync tasting status workflow sets `status: past` and removes `capacity` and `cost_estimate`. Nothing to do.
+8. **After the evening.** The daily Sync tasting status workflow sets `status: past` and removes `capacity` and `cost_estimate`. It also adds the evening's empty block to `_data/night_after.yml`.
+   - **The night after.** Fill in the five lines of that block: three things to remember, the number of the bottle of the night, what to try next. The page `/tastings/<slug>/night-after/`, and the links to it from the deck's closing slide, the Tastings archive and the chapter page, appear once all five are written and disappear if one is emptied.
 9. **Instagram Stories (optional).** Add a page to `assets/social/instagram/stories/src/` with `layout: story`, a `story_type`, a `permalink`, `sitemap: false` and `tasting_slug: <slug>` (see the existing files). Render the PNGs with:
    ```
    cd scripts && npm install && npx playwright install chromium

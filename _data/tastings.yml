@@ -77,6 +77,7 @@
       country: France
       region: "Southern Rhône"
       image: "southern-rhone-overview/bottle_lirac_mordoree.png"
+      url: "https://www.domaine-mordoree.com/vins/lirac/"
     - name: "La Plume du Peintre"
       producer: "Domaine de la Mordorée"
       vintage: 2023
@@ -86,6 +87,7 @@
       country: France
       region: "Southern Rhône"
       image: "southern-rhone-overview/bottle_tavel_mordoree.png"
+      url: "https://www.domaine-mordoree.com/vins/tavel/"
     - name: "Les Hautes Garrigues"
       producer: "Domaine Santa Duc"
       vintage: 2022
@@ -95,6 +97,7 @@
       country: France
       region: "Southern Rhône"
       image: "southern-rhone-overview/bottle_les_hautes_garrigues.png"
+      url: "https://www.santaduc.fr/en/our-wines-our-lands/gigondas/les-hautes-garrigues/"
     - name: "IGP Vaucluse"
       producer: "Domaine Gourt de Mautens"
       vintage: 2012
@@ -105,6 +108,7 @@
       region: "Southern Rhône"
       image: "southern-rhone-overview/bottle_gourt_de_mautens.png"
       
+      url: "https://www.khollar.app/producer/Gourt%20de%20Mautens"
 - slug: condrieu-horizontal
   title: "Condrieu Horizontal"
   date: 2026-07-30
@@ -135,6 +139,7 @@
       country: France
       region: "Northern Rhône"
       image: "condrieu-horizontal/bottle_vernay_terrasses.png.png"
+      url: "https://domainevernay.com/nos_vins/"
     - name: "Les Chaillées de l'Enfer"
       producer: "Domaine Georges Vernay"
       vintage: 2023
@@ -144,6 +149,7 @@
       country: France
       region: "Northern Rhône"
       image: "condrieu-horizontal/bottle_vernay_chaillees.png.png"
+      url: "https://domainevernay.com/nos_vins/"
     - name: "Villa Pontciana"
       producer: "François Villard"
       vintage: 2020
@@ -153,6 +159,7 @@
       country: France
       region: "Northern Rhône"
       image: "condrieu-horizontal/bottle_villard.png.png"
+      url: "https://www.domainevillard.com/fiche-villa-pontciana/"
 
 - slug: bourgogne-chardonnay-brunello
   title: "Chardonnay & Barolo"
@@ -186,6 +193,7 @@
       country: France
       region: "Burgundy"
       image: "bourgogne-chardonnay-brunello/bottle_ami.jpg"
+      url: "https://www.domaineami.com/"
     - name: "Meursault"
       producer: "Chanson Père et Fils"
       vintage: 2005
@@ -195,6 +203,7 @@
       country: France
       region: "Burgundy"
       image: "bourgogne-chardonnay-brunello/bottle_chanson.png"
+      url: "https://www.domaine-chanson.com/vin/meursault/"
     - name: "Barolo La Morra"
       producer: "Agricola Brandini"
       vintage: 2017
@@ -204,6 +213,7 @@
       country: Italy
       region: "Piedmont"
       image: "bourgogne-chardonnay-brunello/bottle_brandini.png"
+      url: "https://www.agricolabrandini.it/it/wine-23-barolo"
     - name: "Cerrati Vigna Cucco Riserva"
       producer: "Tenuta Cucco"
       vintage: 2007
@@ -213,6 +223,7 @@
       country: Italy
       region: "Piedmont"
       image: "bourgogne-chardonnay-brunello/bottle_cucco.png"
+      url: "https://tenutacucco.it/prodotto/barolo-docg-cerrati-vigna-cucco-riserva/"
 
 - slug: chateauneuf-du-pape-the-whites
   title: "Châteauneuf-du-Pape: The Whites"
@@ -246,6 +257,7 @@
       country: France
       region: "Southern Rhône"
       image: "chateauneuf-du-pape-the-whites/bottle_vieux-telegraphe.png"
+      url: "https://www.vieux-telegraphe.fr/"
     - name: "Châteauneuf-du-Pape Blanc"
       producer: "Clos des Papes"
       vintage: 2021
@@ -255,6 +267,7 @@
       country: France
       region: "Southern Rhône"
       image: "chateauneuf-du-pape-the-whites/bottle_clos-des-papes.png"
+      url: "https://www.clos-des-papes.fr/"
     - name: "Châteauneuf-du-Pape Blanc"
       producer: "Famille Isabel Ferrando"
       vintage: 2021
@@ -264,6 +277,7 @@
       country: France
       region: "Southern Rhône"
       image: "chateauneuf-du-pape-the-whites/bottle_ferrando.png"
+      url: "https://www.familleferrando.com/#!/en/wines/chateauneuf-du-pape-blanc"
     - name: "Châteauneuf-du-Pape Blanc"
       producer: "Clos des Papes"
       vintage: 2014
@@ -273,6 +287,7 @@
       country: France
       region: "Southern Rhône"
       image: "chateauneuf-du-pape-the-whites/bottle_clos-des-papes.png"
+      url: "https://www.clos-des-papes.fr/"
 
 - slug: chateauneuf-du-pape-the-reds
   title: "Châteauneuf-du-Pape: The Reds"
@@ -308,6 +323,7 @@
       country: France
       region: "Southern Rhône"
       image: "chateauneuf-du-pape-the-reds/bottle_vieux-telegraphe.png"
+      url: "https://www.vieux-telegraphe.fr/"
     - name: "Châteauneuf-du-Pape"
       producer: "Clos des Papes"
       vintage: 2021
@@ -317,6 +333,7 @@
       country: France
       region: "Southern Rhône"
       image: "chateauneuf-du-pape-the-reds/bottle_clos-des-papes.png"
+      url: "https://www.clos-des-papes.fr/"
     - name: "Châteauneuf-du-Pape"
       producer: "Château de Beaucastel"
       vintage: 2017
@@ -326,6 +343,7 @@
       country: France
       region: "Southern Rhône"
       image: "chateauneuf-du-pape-the-reds/bottle_beaucastel.png"
+      url: "https://www.beaucastel.com/en/products/chateau-de-beaucastel-chateauneuf-du-pape-rouge-2023"
 
 - slug: muscadet
   title: "Muscadet"
@@ -356,6 +374,7 @@
       country: France
       region: "Loire"
       image: "muscadet/bottle_clisson.png"
+      url: "https://www.domainedelapepiere.com/clisson/"
     - name: "Château-Thébaud"
       producer: "Domaine de la Pépière"
       vintage: 2022
@@ -365,6 +384,7 @@
       country: France
       region: "Loire"
       image: "muscadet/bottle_chateau-thebaud.png"
+      url: "https://www.domainedelapepiere.com/chateau-thebaud/"
     - name: "Monnières-Saint Fiacre"
       producer: "Domaine de la Pépière"
       vintage: 2022
@@ -374,6 +394,7 @@
       country: France
       region: "Loire"
       image: "muscadet/bottle_monnieres-saint-fiacre.png"
+      url: "https://www.domainedelapepiere.com/monniere-saint-fiacre-sarl/"
     - name: "Gula Ana"
       producer: "Domaine Luneau-Papin"
       vintage: 2023
@@ -383,6 +404,7 @@
       country: France
       region: "Loire"
       image: "muscadet/bottle_gula-ana.png"
+      url: "https://domaineluneaupapin.com/nos-cuvees/gula-ana-2023/"
 
 - slug: savennieres-bonnezeaux
   title: "Savennières & Bonnezeaux"
@@ -416,6 +438,7 @@
       country: France
       region: "Loire"
       image: "savennieres-bonnezeaux/bottle_chamboureau.png"
+      url: "https://domainefl.com/en/products/chamboureau"
     - name: "Savennières-Roche-aux-Moines"
       producer: "Domaine aux Moines"
       vintage: 2024
@@ -425,6 +448,7 @@
       country: France
       region: "Loire"
       image: "savennieres-bonnezeaux/bottle_roche-aux-moines.png"
+      url: "https://www.domaine-aux-moines.com/nos-vins"
     - name: "Coulée de Serrant"
       producer: "Nicolas Joly"
       vintage: 2022
@@ -434,6 +458,7 @@
       country: France
       region: "Loire"
       image: "savennieres-bonnezeaux/bottle_coulee-de-serrant.png"
+      url: "https://coulee-de-serrant.com/en/presentation-wines/"
     - name: "Clos la Royauté"
       producer: "Domaine Laffourcade"
       vintage: 1995
@@ -443,6 +468,7 @@
       country: France
       region: "Loire"
       image: "savennieres-bonnezeaux/bottle_clos-la-royaute.png"
+      url: "http://www.vignobles-laffourcade.fr"
     - name: "Bonnezeaux"
       producer: "Domaine du Petit Val"
       vintage: 2025
@@ -452,6 +478,7 @@
       country: France
       region: "Loire"
       image: "savennieres-bonnezeaux/bottle_bonnezeaux.png"
+      url: "https://domainedupetitval.com/produit/bonnezeaux/"
 
 - slug: saumur-champigny
   title: "Saumur & Champigny"
@@ -485,6 +512,7 @@
       country: France
       region: "Loire"
       image: "saumur-champigny/bottle_saumur-brut.png"
+      url: "https://www.domaine-sanzay.com/fra/pages/saumur-brut"
     - name: "Blanc de Blancs"
       producer: "Domaine Ogereau"
       vintage: 2022
@@ -494,6 +522,7 @@
       country: France
       region: "Loire"
       image: "saumur-champigny/bottle_blanc-de-blancs.png"
+      url: "https://domaineogereau.com/"
     - name: "Clos de l'Echelier"
       producer: "Domaine des Roches Neuves"
       vintage: 2017
@@ -503,6 +532,7 @@
       country: France
       region: "Loire"
       image: "saumur-champigny/bottle_clos-de-l-echelier.png"
+      url: "https://rochesneuves.com/produit/clos-de-lechelier/"
     - name: "Le Clos"
       producer: "Clos Rougeard"
       vintage: 2020
@@ -512,6 +542,7 @@
       country: France
       region: "Loire"
       image: "saumur-champigny/bottle_le-clos.png"
+      url: "https://www.clos-rougeard.com/en/"
 
 - slug: vouvray-montlouis
   title: "Vouvray & Montlouis"
@@ -543,6 +574,7 @@
       country: France
       region: "Loire"
       image: "vouvray-montlouis/bottle_methode-traditionnelle-extra-brut.png"
+      url: "https://www.skurnik.com/producer/domaine-du-clos-naudin/"
     - name: "Clos du Bourg"
       producer: "Domaine Huet"
       vintage: 2023
@@ -552,6 +584,7 @@
       country: France
       region: "Loire"
       image: "vouvray-montlouis/bottle_clos-du-bourg-sec.png"
+      url: "https://www.domainehuet.com/"
     - name: "Les Hauts de Husseau"
       producer: "Domaine de la Taille aux Loups"
       vintage: 2023
@@ -561,6 +594,7 @@
       country: France
       region: "Loire"
       image: "vouvray-montlouis/bottle_les-hauts-de-husseau.png"
+      url: "https://jacky-blot.fr/"
     - name: "Les Tuffeaux"
       producer: "François Chidaine"
       vintage: 2020
@@ -570,6 +604,7 @@
       country: France
       region: "Loire"
       image: "vouvray-montlouis/bottle_les-tuffeaux.png"
+      url: "https://francois-chidaine.com/"
     - name: "Moelleux Réserve"
       producer: "Domaine du Clos Naudin"
       vintage: 2018
@@ -579,6 +614,7 @@
       country: France
       region: "Loire"
       image: "vouvray-montlouis/bottle_moelleux-reserve.png"
+      url: "https://www.skurnik.com/producer/domaine-du-clos-naudin/"
 
 - slug: chinon-bourgueil
   title: "Chinon & Bourgueil"
@@ -659,6 +695,7 @@
       country: France
       region: "Loire"
       image: "sancerre-pouilly-fume/bottle_silex.png"
+      url: "https://fr.wikipedia.org/wiki/Didier_Dagueneau"
     - name: "Le Pavé"
       producer: "Domaine Vacheron"
       vintage: 2017
@@ -668,6 +705,7 @@
       country: France
       region: "Loire"
       image: "sancerre-pouilly-fume/bottle_le-pave.png"
+      url: "https://fr.millesima.ch/domaine-vacheron-le-pave-2017.html"
     - name: "Étienne Henri"
       producer: "Famille Bourgeois"
       vintage: 2013
@@ -677,6 +715,7 @@
       country: France
       region: "Loire"
       image: "sancerre-pouilly-fume/bottle_etienne-henri.png"
+      url: "https://famillebourgeois-sancerre.com/en"
 
 - slug: cote-rotie-horizontal
   title: "Côte-Rôtie Horizontal"
@@ -707,6 +746,7 @@
       country: France
       region: "Northern Rhône"
       image: "cote-rotie-horizontal/bottle_rostaing.png.png"
+      url: "https://www.domainerostaing.com/"
     - name: "Blonde du Seigneur"
       producer: "Domaine Georges Vernay"
       vintage: 2022
@@ -716,6 +756,7 @@
       country: France
       region: "Northern Rhône"
       image: "cote-rotie-horizontal/bottle_vernay.png.png"
+      url: "https://domainevernay.com/wp-content/uploads/2022/11/CHRISTINE-VERNAY_Cote-Rotie_Blonde-du-Seigneur.pdf"
     - name: "La Viallière"
       producer: "Yves Cuilleron"
       vintage: 2022
@@ -725,6 +766,7 @@
       country: France
       region: "Northern Rhône"
       image: "cote-rotie-horizontal/bottle_cuilleron.png.png"
+      url: "https://www.cuilleron.com/fr/product/2/rouge/28/cote-rotie"
 
 - slug: northern-rhone-whites
   title: "Northern Rhône Whites"
@@ -759,6 +801,7 @@
       country: France
       region: "Northern Rhône"
       image: "northern-rhone-whites/bottle1.png.png"
+      url: "https://www.cuilleron.com/fr/product/1/blanc-sec/8/condrieu"
     - name: "Pur Blanc"
       producer: "Domaine du Tunnel"
       vintage: 2023
@@ -768,6 +811,7 @@
       country: France
       region: "Northern Rhône"
       image: "northern-rhone-whites/bottle2.png.png"
+      url: "https://www.domaine-du-tunnel.fr/les-vins/les-vins-blancs/"
     - name: "Chante-Alouette"
       producer: "M. Chapoutier"
       vintage: 2021
@@ -777,6 +821,7 @@
       country: France
       region: "Northern Rhône"
       image: "northern-rhone-whites/bottle3.png.png"
+      url: "https://www.chapoutier.com/en/shop/chante-alouette/2021/37"
 
 - slug: northern-rhone-syrahs
   title: "Northern Rhône Syrahs"
@@ -810,6 +855,7 @@
       country: France
       region: "Northern Rhône"
       image: "northern-rhone-syrahs/bottle1.png"
+      url: "https://www.vins-courbis-rhone.com/produit/cornas-les-eygats-2022/"
     - name: "Les Schistes"
       producer: "Clusel-Roch"
       vintage: 2020
@@ -819,6 +865,7 @@
       country: France
       region: "Northern Rhône"
       image: "northern-rhone-syrahs/bottle2.png"
+      url: "https://3c76988b-bebb-4c18-a494-669b2906d820.filesusr.com/ugd/ca3a7b_9bb6f37fd8904562b11f7d85fe8a9703.pdf"
     - name: "Le Vignon"
       producer: "J.M.B. Sorrel"
       vintage: 2019
@@ -828,6 +875,7 @@
       country: France
       region: "Northern Rhône"
       image: "northern-rhone-syrahs/bottle3.png"
+      url: "https://www.hermitage-sorrel.fr/#gamme1"
 
 - slug: syrah-rhone-cortona
   title: "Syrah, from the Rhône to Cortona"
@@ -866,6 +914,7 @@
       country: Italy
       region: "Tuscany"
       image: "syrah-rhone-cortona/bottle_amerighi.png.png"
+      url: "http://stefanoamerighi.it/en.html"
     - name: "Saint-Joseph Le Ponts"
       producer: "Domaine Les Alexandrins"
       vintage: 2022
@@ -875,6 +924,7 @@
       country: France
       region: "Northern Rhône"
       image: "syrah-rhone-cortona/bottle_alexandrins.png.png"
+      url: "https://m.lesalexandrins.com/AL120F"
     - name: "Châteauneuf-du-Pape"
       producer: "Le Vieux Donjon"
       vintage: 2022
@@ -884,6 +934,7 @@
       country: France
       region: "Southern Rhône"
       image: "syrah-rhone-cortona/bottle_vieux_donjon.png.png"
+      url: "https://www.levieuxdonjon.fr/"
 
 - slug: chardonnay-across-countries
   title: "Chardonnay across Countries"
@@ -917,6 +968,7 @@
       country: France
       region: "Burgundy"
       image: "chardonnay-across-countries/bottle_drouhin.png.png"
+      url: "https://www.drouhin.com/en_US/wine/montagny-premier-cru/2022"
     - name: "Sanct Valentin Chardonnay"
       producer: "Sanct Valentin"
       vintage: 2023
@@ -926,6 +978,7 @@
       country: Italy
       region: "Alto Adige"
       image: "chardonnay-across-countries/bottle_sanct_valentin.png.png"
+      url: "https://www.stmichael.it/en/the-wines/sanct-valentin/chardonnaysanct-valentin-2023/"
     - name: "Jurosa"
       producer: "Lis Neris"
       vintage: 2022
@@ -935,6 +988,7 @@
       country: Italy
       region: "Friuli"
       image: "chardonnay-across-countries/bottle_lis_neris.png.png"
+      url: "https://shop.lisneris.it/it/vini-premium-monovarietali/8-jurosa-lis-neris"
 
 - slug: fiano-horizontal
   title: "Fiano Horizontal"
@@ -968,6 +1022,7 @@
       country: Italy
       region: "Campania"
       image: "fiano-horizontal/picariello_bttle.jpg"
+      url: "https://ciropicariello.it/"
     - name: "La Congregazione"
       producer: "Villa Diamante"
       vintage: 2022
@@ -977,6 +1032,7 @@
       country: Italy
       region: "Campania"
       image: "fiano-horizontal/diamante_bttle.jpg"
+      url: "https://www.villadiamante.wine/"
     - name: "Clelia"
       producer: "Colli di Lapio"
       vintage: 2021
@@ -986,6 +1042,7 @@
       country: Italy
       region: "Campania"
       image: "fiano-horizontal/clelia_bttle.jpg"
+      url: "https://www.collidilapio.it/"
     - name: "Più Alto"
       producer: "i Satoli"
       vintage: 2021
@@ -995,6 +1052,7 @@
       country: Italy
       region: "Campania"
       image: "fiano-horizontal/isatoli.jpg"
+      url: "https://isatoli.it/il-vino/"
   slides: true
 
 - slug: pinot-noir-across-regions
@@ -1327,6 +1385,7 @@
       country: France
       region: "Jura"
       image: "jura-reds/bottle_en-barberon.png"
+      url: "https://www.stephane-tissot.com/"
     - name: "Petit Curoulet"
       producer: "Domaine de Saint-Pierre"
       appellation: "Arbois AOC"
@@ -1335,6 +1394,7 @@
       country: France
       region: "Jura"
       image: "jura-reds/bottle_petit-curoulet.png"
+      url: "https://closcachet.com.au/pages/domaine-de-saint-pierre"
     - name: "Poulsard Amphore"
       producer: "Bénédicte & Stéphane Tissot"
       appellation: "Arbois AOC"
@@ -1343,6 +1403,7 @@
       country: France
       region: "Jura"
       image: "jura-reds/bottle_poulsard-amphore.png"
+      url: "https://www.stephane-tissot.com/"
     - name: "Trousseau Les Gauthières"
       producer: "Domaine Pignier"
       vintage: 2023
@@ -1390,6 +1451,7 @@
       country: France
       region: "Jura"
       image: "jura-iii/bottle_indigene.png"
+      url: "https://www.stephane-tissot.com/"
     - name: "Savagnin Amphore"
       producer: "Bénédicte & Stéphane Tissot"
       appellation: "Arbois AOC"
@@ -1398,6 +1460,7 @@
       country: France
       region: "Jura"
       image: "jura-iii/bottle_savagnin-amphore.png"
+      url: "https://www.stephane-tissot.com/"
     - name: "Tradition"
       producer: "Domaine Macle"
       vintage: 2018
@@ -1453,6 +1516,7 @@
       country: France
       region: "Jura"
       image: "jura-iv/bottle_blanc-de-noirs.png"
+      url: "https://www.stephane-tissot.com/"
     - name: "Savagnin Le Chataignier"
       producer: "Pierre Girardin"
       vintage: 2023
@@ -1462,6 +1526,7 @@
       country: France
       region: "Jura"
       image: "jura-iv/bottle_le-chataignier.png"
+      url: "https://fr.millesima.ch/producteur-pierre-girardin.html"
     - name: "Chardonnay"
       producer: "Domaine Labet"
       vintage: 2022
@@ -1470,6 +1535,7 @@
       colour: white
       country: France
       region: "Jura"
+      url: "https://www.jura-tourism.com/produit-regional/domaine-labet/"
     - name: "Macvin Blanc"
       producer: "Domaine des Marnes Blanches"
       vintage: "NV"
@@ -1512,6 +1578,7 @@
       country: France
       region: "Beaujolais"
       image: "gamay-across-regions/bottle_beaujolais-blanc.png"
+      url: "https://www.bbr.com/producer-4175-jean-foillard"
     - name: "Fleurie"
       producer: "Jean Foillard"
       vintage: 2023
@@ -1521,6 +1588,7 @@
       country: France
       region: "Beaujolais"
       image: "gamay-across-regions/bottle_fleurie.png"
+      url: "https://www.bbr.com/producer-4175-jean-foillard"
     - name: "Côte du Py"
       producer: "Jean Foillard"
       vintage: 2024
@@ -1530,6 +1598,7 @@
       country: France
       region: "Beaujolais"
       image: "gamay-across-regions/bottle_cote-du-py.png"
+      url: "https://www.bbr.com/producer-4175-jean-foillard"
     - name: "Cuvée Camille"
       producer: "Marcel Lapierre"
       vintage: 2024
@@ -1539,6 +1608,7 @@
       country: France
       region: "Beaujolais"
       image: "gamay-across-regions/bottle_camille.png"
+      url: "https://www.marcel-lapierre.com/"
 
 - slug: sanremo-77
   title: "Sanremo 77"

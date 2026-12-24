@@ -35,11 +35,13 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             node scripts/sync-tasting-status.js
-            if git diff --quiet -- _data/tastings.yml; then
+            # an empty block and a hidden page for "The night after"
+            node scripts/night-after.js
+            git add _data/tastings.yml _data/night_after.yml _night_after
+            if git diff --cached --quiet; then
               echo "No change to commit."
               exit 0
             fi
-            git add _data/tastings.yml
             git commit -m "chore: sync tasting status [automated]"
             if git push origin HEAD:main; then
               exit 0

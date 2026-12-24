@@ -1,0 +1,106 @@
+---
+layout: default
+---
+{% comment %}
+  "The night after": one page per past evening, /tastings/<slug>/night-after/.
+  The five lines come from _data/night_after.yml, everything else from
+  _data/tastings.yml and the evening's deck. Until all five are written the page
+  says so and nothing else, asks search engines to stay away, and nothing on
+  the site links to it.
+{% endcomment %}
+{% assign slug = page.slug %}
+{% assign tasting = site.data.tastings | where: "slug", slug | first %}
+{% include night-after-ready.html slug=slug %}
+{% unless recap and tasting %}
+<section class="na-empty">
+  <div class="container">
+    <span class="section-label">The night after</span>
+    <h1>Not written yet.</h1>
+    <p><a class="btn btn--text" href="{{ '/tastings/' | relative_url }}">All tastings →</a></p>
+  </div>
+</section>
+{% else %}
+{% capture cover_prefix %}/assets/tastings/{{ slug }}/cover{% endcapture %}
+{% assign cover = site.static_files | where_exp: "f", "f.path contains cover_prefix" | first %}
+{% assign deck = site.tastings | where: "slug", slug | first %}
+{% assign credit_title = nil %}
+{% if deck.content contains 'class="cover-credit-title">' %}
+  {% assign credit_title = deck.content | split: 'class="cover-credit-title">' | last | split: '</div>' | first %}
+  {% assign credit_artist = deck.content | split: 'class="cover-credit-artist">' | last | split: '</div>' | first %}
+{% endif %}
+{% assign chapter = site.chapters | where: "slug", tasting.chapter | first %}
+{% assign bottle_at = recap.bottle | minus: 1 %}
+{% assign bottle = tasting.wines[bottle_at] %}
+{% assign next = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" | first %}
+
+<article class="na">
+  <div class="container">
+    <header class="na-head{% unless cover %} na-head--plain{% endunless %}">
+      {% if cover %}{% assign cover_key = cover.path | remove_first: "/assets/tastings/" %}{% assign sz = site.data.image_sizes[cover_key] %}
+      <figure class="na-art">
+        <img src="{% include small-image.html key=cover_key %}" alt="{% if credit_title %}{{ credit_title | strip_html | escape }}, {{ credit_artist | strip_html | escape }}{% endif %}"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}>
+        {% if credit_title %}<figcaption><em>{{ credit_title }}</em>, {{ credit_artist }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+      <div class="na-head__text">
+        <span class="section-label">The night after</span>
+        <h1>{{ tasting.title }}</h1>
+        <p class="na-date"><time datetime="{{ tasting.date }}">{{ tasting.date | date: "%A %-d %B %Y" }}</time></p>
+        {% include tasting-description.html tasting=tasting class="na-desc" %}
+      </div>
+    </header>
+
+    <div class="na-body">
+      <section>
+        <h2 class="na-label">Three things to remember</h2>
+        <ol class="na-list">
+          <li>{{ recap.remember_1 | escape }}</li>
+          <li>{{ recap.remember_2 | escape }}</li>
+          <li>{{ recap.remember_3 | escape }}</li>
+        </ol>
+      </section>
+      {% if bottle %}
+      <section class="na-bottle">
+        <h2 class="na-label">Bottle of the night</h2>
+        <div class="na-bottle__row">
+          {% if bottle.image %}{% assign sz = site.data.image_sizes[bottle.image] %}<img src="{% include small-image.html key=bottle.image %}" alt="" loading="lazy"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}>{% endif %}
+          <div>
+            <p class="na-bottle__name">{{ bottle.name }}</p>
+            <p class="na-bottle__producer">{{ bottle.producer }}{% if bottle.vintage %}, {{ bottle.vintage }}{% endif %}</p>
+            <p class="na-bottle__meta">{{ bottle.appellation }}</p>
+            {% if bottle.url %}<a class="btn btn--text" href="{{ bottle.url }}" target="_blank" rel="noopener">Read more ↗</a>{% endif %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
+    </div>
+
+    <section class="na-next">
+      <h2 class="na-label">What to try next</h2>
+      <p>{{ recap.try_next | escape }}</p>
+    </section>
+
+    <section class="na-wines">
+      <h2 class="na-label">What we poured</h2>
+      <ol class="wine-menu">
+        {% for wine in tasting.wines %}
+        <li class="wine-line">
+          <span class="wine-line__main">
+            <span class="wine-line__name">{{ wine.producer }} · <em>{{ wine.name }}</em></span>
+            <span class="wine-line__dots" aria-hidden="true"></span>
+            <span class="wine-line__vintage">{{ wine.vintage }}</span>
+          </span>
+          <span class="wine-line__detail">{{ wine.appellation }}{% if wine.blend %} &middot; {{ wine.blend }}{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <nav class="na-links" aria-label="From this evening">
+      {% if tasting.slides %}<a class="btn btn--text" href="{{ '/tastings/' | append: slug | append: '/' | relative_url }}">Presentation →</a>{% endif %}
+      {% if chapter %}<a class="btn btn--text" href="{{ chapter.url | relative_url }}">{{ chapter.title }} chapter →</a>{% endif %}
+      {% if next %}<a class="btn btn--text" href="{{ '/tastings/' | relative_url }}#join-{{ next.slug }}">Next evening: {{ next.title }}, {{ next.date | date: "%-d %B" }} →</a>{% endif %}
+    </nav>
+  </div>
+</article>
+{% endunless %}

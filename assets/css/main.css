@@ -2033,3 +2033,43 @@ a.th-stat:hover .th-stat__num { color: var(--warm-white); }
   .next-bar__btn { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; letter-spacing: 0.12em; }
 }
 @keyframes next-bar-in { from { transform: translateY(100%); } }
+
+/* ── The night after (_layouts/night-after.html) ──────────── */
+.na, .na-empty { padding: calc(3.5rem + 4rem) 0 var(--section-pad); }
+.na-empty h1 { margin: 0.5rem 0 1.5rem; }
+.na-head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
+.na-head--plain { display: block; max-width: 36rem; }
+.na-art img { width: 100%; height: auto; max-height: 24rem; object-fit: cover; }
+.na-art figcaption { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.04em; color: var(--ink-light); margin-top: 0.6rem; }
+.na-head h1 { margin-top: 0.75rem; text-wrap: balance; }
+.na-date { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin: 0.8rem 0 1rem; }
+.na-label { font-family: var(--font-mono); font-weight: 300; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); line-height: 1.5; }
+.na-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); align-items: start; }
+.na-list { list-style: none; counter-reset: na; margin-top: 0.75rem; }
+.na-list li { counter-increment: na; display: grid; grid-template-columns: 2.5rem 1fr; font-size: 1.45rem; line-height: 1.35; color: var(--ink); padding: 1.1rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.na-list li:last-child { border-bottom: 0; }
+.na-list li::before { content: counter(na); font-style: italic; color: var(--gold); }
+.na-bottle { background: var(--off-white); padding: 1.75rem; }
+.na-bottle__row { display: flex; gap: 1.75rem; align-items: center; margin-top: 1.25rem; }
+.na-bottle__row img { height: 15rem; width: auto; flex: 0 0 auto; }
+.na-bottle__name { font-size: 1.6rem; line-height: 1.15; color: var(--ink); }
+.na-bottle__producer { font-style: italic; color: var(--green); line-height: 1.35; margin-top: 0.3rem; }
+.na-bottle__meta { font-family: var(--font-mono); font-size: 0.66rem; line-height: 1.6; color: var(--ink-light); margin: 0.7rem 0; }
+.na-next { margin-top: 3rem; padding: 2.5rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.na-next p { font-size: 1.7rem; line-height: 1.35; font-style: italic; color: var(--green); margin-top: 0.75rem; max-width: 40rem; overflow-wrap: anywhere; }
+.na-wines { margin-top: 3rem; }
+.na-wines .wine-menu { margin-top: 1rem; }
+.na-links { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; margin-top: 3rem; }
+@media (max-width: 760px) {
+  .na { padding: 3.5rem 0 4rem; }
+  .na-head, .na-body { display: block; }
+  .na-art { margin: 0 calc(50% - 50vw); }
+  .na-art figcaption { padding: 0 1.75rem; }
+  .na-head__text { margin-top: 1.75rem; }
+  .na-body { margin-top: 2rem; padding-top: 2rem; }
+  .na-list li { grid-template-columns: 2rem 1fr; font-size: 1.3rem; }
+  .na-bottle { margin-top: 1.5rem; padding: 1.4rem; }
+  .na-bottle__row img { height: 12rem; }
+  .na-next p { font-size: 1.4rem; }
+  .na-links { flex-direction: column; align-items: flex-start; }
+}

@@ -59,6 +59,8 @@ layout: default
               {% else %}
                 <a href="{{ '/tastings/' | relative_url }}#join-{{ tasting.slug }}" class="btn btn--text">I'm coming →</a>
               {% endif %}
+              {% include night-after-ready.html slug=tasting.slug %}
+              {% if recap %}<a href="{{ '/tastings/' | append: tasting.slug | append: '/night-after/' | relative_url }}" class="btn btn--text">The night after →</a>{% endif %}
               <a href="{{ '/tastings/' | relative_url }}#{{ tasting.slug }}" class="btn btn--text">On the calendar →</a>
             </div>
           </div>

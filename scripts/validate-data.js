@@ -24,6 +24,7 @@
 //     without one gets a warning (the site then assumes 6)
 //   - start_time, end_time: "HH:MM" in quotes when present
 //   - force_fully_booked: true when present (a display override)
+//   - night_after.yml: slugs, line names and bottle numbers
 //   - Story pages: tasting_slug, tasting_slug_a and tasting_slug_b point
 //     to existing tastings
 //   - status: a dated tasting in the past still marked upcoming (the daily
@@ -97,6 +98,21 @@ for (const d of decks) {
   if (!unlisted && !slugs.has(d)) err(`_tastings/${d}.html: no tasting with slug "${d}" (deck filename and slug must match)`);
 }
 for (const k of Object.keys(availability)) if (!slugs.has(k)) err(`availability.yml: key "${k}" has no tasting`);
+
+// The night after: numbers and lines must be usable, and a half-written
+// block (its page stays hidden) is worth a warning
+const nights = load('_data/night_after.yml');
+for (const [slug, n] of Object.entries(nights)) {
+  const where = `night_after.yml ${slug}`;
+  const t = tastings.find((x) => x.slug === slug);
+  if (!t) { err(`${where}: no tasting with this slug`); continue; }
+  const keys = ['remember_1', 'remember_2', 'remember_3', 'bottle', 'try_next'];
+  for (const k of Object.keys(n || {})) if (!keys.includes(k)) err(`${where}: unknown line "${k}"`);
+  const empty = keys.filter((k) => !n || n[k] === null || n[k] === undefined || String(n[k]).trim() === '');
+  if (n && n.bottle && !(Number.isInteger(n.bottle) && n.bottle >= 1 && n.bottle <= (t.wines || []).length)) err(`${where}: bottle must be a number from 1 to ${(t.wines || []).length}`);
+  if (empty.length && empty.length < keys.length) warn(`${where}: ${empty.join(', ')} still empty, so the page stays hidden`);
+  if (!empty.length && t.status !== 'past') err(`${where}: written, but the evening has not been held yet`);
+}
 
 const storyDir = rel('assets/social/instagram/stories/src');
 if (fs.existsSync(storyDir)) {

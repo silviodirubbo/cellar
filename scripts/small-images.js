@@ -13,7 +13,7 @@
 //
 // For an original assets/tastings/<path> it writes WebP files:
 //   assets/small/<path>.webp        a bottle, or a cover for the schedule cards
-//                                   (evenings to come only: past ones show the thumb)
+//                                   and "The night after" pages
 //   assets/small/<path>.thumb.webp  a cover for the archive list
 // and lists the original in _data/small_images.yml with a fingerprint of its
 // contents, which --check compares and the pages add to the address (?v=).
@@ -47,12 +47,8 @@ function originals() {
   return [...keys].filter((k) => fs.existsSync(path.join(ASSETS, k))).sort();
 }
 
-const past = new Set(yaml.load(fs.readFileSync(path.join(REPO, '_data', 'tastings.yml'), 'utf8'))
-  .filter((t) => t.status === 'past').map((t) => t.slug));
 const isCover = (key) => path.basename(key).startsWith('cover');
-const needsCard = (key) => !past.has(key.split('/')[0]);
-const outputs = (key) => !isCover(key) ? [`${key}.webp`]
-  : needsCard(key) ? [`${key}.webp`, `${key}.thumb.webp`] : [`${key}.thumb.webp`];
+const outputs = (key) => isCover(key) ? [`${key}.webp`, `${key}.thumb.webp`] : [`${key}.webp`];
 const fingerprint = (key) =>
   crypto.createHash('sha256').update(fs.readFileSync(path.join(ASSETS, key))).digest('hex').slice(0, 8);
 
@@ -78,7 +74,7 @@ async function main() {
     const dest = (f) => path.join(SMALL, f);
     fs.mkdirSync(path.dirname(dest(key)), { recursive: true });
     if (isCover(key)) {
-      if (needsCard(key)) await sharp(src).rotate().resize({ ...COVER, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest(`${key}.webp`));
+      await sharp(src).rotate().resize({ ...COVER, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest(`${key}.webp`));
       await sharp(src).rotate().resize(THUMB).webp({ quality: 78 }).toFile(dest(`${key}.thumb.webp`));
     } else {
       await sharp(src).rotate().resize({ ...BOTTLE, withoutEnlargement: true }).webp({ quality: 84, alphaQuality: 95 }).toFile(dest(`${key}.webp`));

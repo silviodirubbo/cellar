@@ -36,6 +36,10 @@ collections:
   chapters:
     output: true
     permalink: /chapters/:name/
+  # "The night after" pages, one per past evening (scripts/night-after.js)
+  night_after:
+    output: true
+    permalink: /tastings/:name/night-after/
 # Defaults
 defaults:
   # Link preview image (og:image, twitter:image) of every page and deck. A
@@ -58,3 +62,10 @@ defaults:
       type: "chapters"
     values:
       layout: "chapter"
+  # out of the sitemap: most are not written yet, and the site links the others
+  - scope:
+      path: ""
+      type: "night_after"
+    values:
+      layout: "night-after"
+      sitemap: false

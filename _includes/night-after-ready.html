@@ -1,0 +1,10 @@
+{%- comment -%}
+  Sets `recap` to a tasting's five lines (_data/night_after.yml) once all five
+  are written, and to nil until then. The page of the night, and every link to
+  it, ask here, so a half-written recap shows nowhere.
+  Param: slug.
+{%- endcomment -%}
+{%- assign recap = site.data.night_after[include.slug] -%}
+{%- assign recap_ok = false -%}
+{%- if recap.remember_1 and recap.remember_1 != "" and recap.remember_2 and recap.remember_2 != "" and recap.remember_3 and recap.remember_3 != "" and recap.bottle and recap.bottle != "" and recap.try_next and recap.try_next != "" -%}{%- assign recap_ok = true -%}{%- endif -%}
+{%- unless recap_ok -%}{%- assign recap = nil -%}{%- endunless -%}

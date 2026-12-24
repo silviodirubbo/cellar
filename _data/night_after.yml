@@ -1,0 +1,250 @@
+# ============================================================
+#  THE NIGHT AFTER: five lines per evening, written here only
+# ============================================================
+#
+#  remember_1, remember_2, remember_3   three things to remember, a sentence each
+#  bottle                               the bottle of the night: its number in the
+#                                       list above the five lines
+#  try_next                             what to try next, a sentence or two
+#
+#  Example (made up):
+#
+#    remember_1: "The same grape can be dry, sweet or sparkling."
+#    remember_2: "Soil first, then the hand of the producer."
+#    remember_3: "Serve it less cold than you think."
+#    bottle: 2
+#    try_next: "The same producer's older vintages."
+#
+#  Keep the "double quotes". Inside a line, use 'single' ones.
+#
+#  The page of an evening, and every link to it, stay hidden until all five
+#  lines are filled in. Empty one line again to hide it. A new evening gets
+#  its empty block here by itself, the morning after.
+
+# ── The evenings, latest first ──
+
+# 11 December 2026 · Christmas Night 2026
+#   1  Triple Zéro, Domaine de la Taille aux Loups
+#   2  Crémant du Jura Réserve, Domaine des Marnes Blanches
+#   3  Graippeaux, Clos Durandière
+#   4  Bourgogne Chardonnay Vieilles Vignes, Domaine Pierre Labet
+#   5  Chassagne-Montrachet 1er Cru Les Vergers, Domaine Michel Niellon
+#   6  Beaune 1er Cru Clos des Mouches, Domaine Nicolas Rossignol
+#   7  Pintia, Bodegas y Viñedos Pintia
+#   8  Poliphemo Riserva Vecchie Vigne, Luigi Tecce
+#   9  Château de Fargues, Château de Fargues
+christmas-night-2026:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 5 December 2026 · Sancerre & Pouilly-Fumé
+#   1  Silex, Didier Dagueneau
+#   2  Le Pavé, Domaine Vacheron
+#   3  Étienne Henri, Famille Bourgeois
+sancerre-pouilly-fume:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 27 November 2026 · Vouvray & Montlouis
+#   1  Méthode Traditionnelle Extra Brut, Domaine du Clos Naudin
+#   2  Clos du Bourg, Domaine Huet
+#   3  Les Hauts de Husseau, Domaine de la Taille aux Loups
+#   4  Les Tuffeaux, François Chidaine
+#   5  Moelleux Réserve, Domaine du Clos Naudin
+vouvray-montlouis:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 20 November 2026 · Chinon & Bourgueil
+#   1  Coteau de Noiré, Domaine Philippe Alliet
+#   2  Perrières, Domaine de la Butte
+#   3  Le Vau Renou, Clos des Quarterons / Amirault
+chinon-bourgueil:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 14 November 2026 · Saumur & Champigny
+#   1  Saumur Brut, Domaine des Sanzay
+#   2  Blanc de Blancs, Domaine Ogereau
+#   3  Clos de l'Echelier, Domaine des Roches Neuves
+#   4  Le Clos, Clos Rougeard
+saumur-champigny:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 23 October 2026 · Savennières & Bonnezeaux
+#   1  Chamboureau, Domaine FL
+#   2  Savennières-Roche-aux-Moines, Domaine aux Moines
+#   3  Coulée de Serrant, Nicolas Joly
+#   4  Clos la Royauté, Domaine Laffourcade
+#   5  Bonnezeaux, Domaine du Petit Val
+savennieres-bonnezeaux:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 19 October 2026 · Pinot Noir Across Regions
+#   1  Pinot Noir, Domaine des Marnes Blanches
+#   2  Sancerre Rouge, Domaine Vacheron
+#   3  Le Pied du Clou, Domaine François Lumpp
+#   4  L'Enfer de la Passion, Histoire d'Enfer
+pinot-noir-across-regions:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 8 October 2026 · Muscadet
+#   1  Clisson, Domaine de la Pépière
+#   2  Château-Thébaud, Domaine de la Pépière
+#   3  Monnières-Saint Fiacre, Domaine de la Pépière
+#   4  Gula Ana, Domaine Luneau-Papin
+muscadet:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 23 September 2026 · Châteauneuf-du-Pape: The Reds
+#   1  La Crau, Domaine du Vieux Télégraphe
+#   2  Châteauneuf-du-Pape, Clos des Papes
+#   3  Châteauneuf-du-Pape, Château de Beaucastel
+chateauneuf-du-pape-the-reds:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 18 September 2026 · Châteauneuf-du-Pape: The Whites
+#   1  Clos La Roquète, Domaine du Vieux Télégraphe
+#   2  Châteauneuf-du-Pape Blanc, Clos des Papes
+#   3  Châteauneuf-du-Pape Blanc, Famille Isabel Ferrando
+#   4  Châteauneuf-du-Pape Blanc, Clos des Papes
+chateauneuf-du-pape-the-whites:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 23 August 2026 · Fiano Horizontal
+#   1  Ciro 906, Ciro Picariello
+#   2  La Congregazione, Villa Diamante
+#   3  Clelia, Colli di Lapio
+#   4  Più Alto, i Satoli
+fiano-horizontal:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 13 August 2026 · Chardonnay & Barolo
+#   1  Saint-Romain, Domaine AMI
+#   2  Meursault, Chanson Père et Fils
+#   3  Barolo La Morra, Agricola Brandini
+#   4  Cerrati Vigna Cucco Riserva, Tenuta Cucco
+bourgogne-chardonnay-brunello:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 30 July 2026 · Condrieu Horizontal
+#   1  Les Terrasses de l'Empire, Domaine Georges Vernay
+#   2  Les Chaillées de l'Enfer, Domaine Georges Vernay
+#   3  Villa Pontciana, François Villard
+condrieu-horizontal:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 18 July 2026 · Southern Rhône Overview
+#   1  La Plume du Peintre, Domaine de la Mordorée
+#   2  La Plume du Peintre, Domaine de la Mordorée
+#   3  Les Hautes Garrigues, Domaine Santa Duc
+#   4  IGP Vaucluse, Domaine Gourt de Mautens
+southern-rhone-overview:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 20 June 2026 · Côte-Rôtie Horizontal
+#   1  Ampodium, Domaine René Rostaing
+#   2  Blonde du Seigneur, Domaine Georges Vernay
+#   3  La Viallière, Yves Cuilleron
+cote-rotie-horizontal:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 29 May 2026 · Northern Rhône Whites
+#   1  Les Chaillets, Yves Cuilleron
+#   2  Pur Blanc, Domaine du Tunnel
+#   3  Chante-Alouette, M. Chapoutier
+northern-rhone-whites:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 23 May 2026 · Northern Rhône Syrahs
+#   1  Les Eygats Cornas, Domaine Courbis
+#   2  Les Schistes, Clusel-Roch
+#   3  Le Vignon, J.M.B. Sorrel
+northern-rhone-syrahs:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 11 April 2026 · Syrah, from the Rhône to Cortona
+#   1  Syrah, Stefano Amerighi
+#   2  Saint-Joseph Le Ponts, Domaine Les Alexandrins
+#   3  Châteauneuf-du-Pape, Le Vieux Donjon
+syrah-rhone-cortona:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
+# 7 March 2026 · Chardonnay across Countries
+#   1  Montagny Premier Cru, Joseph Drouhin
+#   2  Sanct Valentin Chardonnay, Sanct Valentin
+#   3  Jurosa, Lis Neris
+chardonnay-across-countries:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""

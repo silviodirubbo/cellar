@@ -7,6 +7,7 @@
   <!-- description, canonical, Open Graph and Twitter tags (jekyll-seo-tag;
        the title tag above stays ours, hence title=false) -->
   {% seo title=false %}
+  {% if page.collection == "night_after" %}{% include night-after-ready.html slug=page.slug %}{% unless recap %}<meta name="robots" content="noindex">{% endunless %}{% endif %}
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">

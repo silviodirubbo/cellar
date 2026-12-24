@@ -151,18 +151,33 @@
   </style>
   <!-- slide rules shared by every deck; each deck's own <style> follows in the page -->
   <link rel="stylesheet" href="{{ '/assets/css/deck.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <!-- phones only: the bar and bottle strip of every deck, and the layout of the standard ones -->
+  <link rel="stylesheet" href="{{ '/assets/css/deck-phone.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
+{% assign deck_tasting = site.data.tastings | where: "slug", page.slug | first %}
+{% assign deck_wines = deck_tasting.wines | default: page.wines %}
+<body{% if deck_wines.size > 0 %} class="has-strip"{% endif %}>
   <main id="viewport">
-    <div id="stage">
+    <div id="stage"{% unless content contains "deck-jura.css" %} class="std"{% endunless %}>
 
       {{ content }}
+
+      {% include deck/closing.html tasting=deck_tasting wines=deck_wines %}
+
+      {% if deck_wines.size > 0 %}
+      <!-- Phones: one button per wine, in the order of the data. It opens the
+           first slide whose counter ("02 / 05") carries that number -->
+      <div class="strip" id="strip" role="group" aria-label="Jump to a wine">
+        {% for w in deck_wines %}<button type="button" data-wine="{{ forloop.index }}"{% if w.url %} data-url="{{ w.url | escape }}"{% endif %} aria-label="Wine {{ forloop.index }}: {{ w.name | escape }}, {{ w.producer | escape }}">{% if w.image %}<img src="{% include small-image.html key=w.image %}" alt="">{% else %}<span>{{ forloop.index }}</span>{% endif %}</button>{% endfor %}
+      </div>
+      {% endif %}
 
       <!-- Chrome inside the stage → scales with it, always aligned -->
       <a href="{{ '/tastings/' | relative_url }}" class="chrome" id="btn-back">← Back to tastings</a>
       <div id="nav">
         <button type="button" class="chrome" id="btn-prev">← Prev</button>
         <span id="nav-count"></span>
+        <button type="button" class="chrome" id="btn-share">Share</button>
         <button type="button" class="chrome" id="btn-next">Next →</button>
       </div>
 
@@ -177,6 +192,7 @@
       var vw = (window.visualViewport ? window.visualViewport.width  : window.innerWidth);
       var vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
       stage.style.transform = 'scale(' + Math.min(vw / 1280, vh / 720) + ')';
+      document.documentElement.classList.toggle('zoomed', !!window.visualViewport && window.visualViewport.scale > 1.05);
     }
     fit();
     window.addEventListener('resize', fit);
@@ -189,11 +205,39 @@
     var total  = slides.length;
     var cur    = 0;
 
+    // Which wine a slide belongs to, from its counter ("02 / 05"); 0 for none
+    var strip = document.getElementById('strip');
+    var tabs  = strip ? Array.prototype.slice.call(strip.children) : [];
+    var wineOf = slides.map(function (s) {
+      var c = s.querySelector('.w-counter');
+      return c ? parseInt(c.textContent, 10) || 0 : 0;
+    });
+    tabs.forEach(function (b) {
+      var n = +b.dataset.wine;
+      b.addEventListener('click', function () { if (wineOf.indexOf(n) > -1) show(wineOf.indexOf(n)); });
+      // On a phone a plain link stands in for the QR code
+      if (b.dataset.url) slides.forEach(function (s, i) {
+        var info = wineOf[i] === n && s.querySelector('.wine-info');
+        if (!info) return;
+        var a = document.createElement('a');
+        a.className = 'deck-link'; a.href = b.dataset.url; a.textContent = 'Read more →';
+        info.appendChild(a); info.classList.add('has-link');
+      });
+    });
+
     function show(n) {
       if (!total) return;
       slides[cur].classList.remove('active');
       cur = Math.max(0, Math.min(total - 1, n));
       slides[cur].classList.add('active');
+      slides[cur].scrollTop = 0;
+
+      // Every slide has its own address: .../#5. The first one keeps the plain one
+      history.replaceState(null, '', cur ? '#' + (cur + 1) : location.pathname + location.search);
+      tabs.forEach(function (b) {
+        if (+b.dataset.wine === wineOf[cur]) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
 
       document.getElementById('nav-count').textContent = (cur + 1) + ' / ' + total;
       document.getElementById('btn-prev').disabled = (cur === 0);
@@ -228,7 +272,44 @@
       }
     });
 
-    show(0);
+    // Swipe left or right. Not while zoomed into a map, not with two fingers,
+    // and not on something that scrolls sideways itself
+    var touch = null;
+    function scrollsSideways(el) {
+      for (; el && el !== stage; el = el.parentElement) {
+        if (el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+      }
+      return false;
+    }
+    stage.addEventListener('touchstart', function (e) {
+      var zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
+      touch = e.touches.length === 1 && !zoomed && !scrollsSideways(e.target)
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    stage.addEventListener('touchcancel', function () { touch = null; });
+    stage.addEventListener('touchend', function (e) {
+      if (!touch || e.touches.length) return;
+      var dx = e.changedTouches[0].clientX - touch.x;
+      var dy = e.changedTouches[0].clientY - touch.y;
+      touch = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? cur + 1 : cur - 1);
+    });
+
+    // Share the address of the slide on screen
+    var share = document.getElementById('btn-share');
+    share.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (navigator.share) { navigator.share({ title: document.title, url: location.href }).catch(function () {}); return; }
+      if (!navigator.clipboard) { window.prompt('Link to this slide', location.href); return; }
+      navigator.clipboard.writeText(location.href).then(function () {
+        share.textContent = 'Copied';
+        setTimeout(function () { share.textContent = 'Share'; }, 1600);
+      }).catch(function () { window.prompt('Link to this slide', location.href); });
+    });
+
+    function fromAddress() { return (parseInt(location.hash.slice(1), 10) || 1) - 1; }
+    window.addEventListener('hashchange', function () { show(fromAddress()); });
+    show(fromAddress());
   })();
   </script>
 </body>
