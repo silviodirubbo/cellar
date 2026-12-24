@@ -1,0 +1,27 @@
+{% comment %}
+  Page left at an old address by redirect_from (jekyll-redirect-from). Same
+  as the plugin's own, plus the link preview tags, since apps that show a
+  preview read this page and do not follow the redirect.
+{% endcomment %}{% assign target = site.tastings | where_exp: "t", "page.redirect.to contains t.url" | first %}{% assign share = site.defaults.first.values.image %}{% capture share_title %}{% if target %}{{ target.title }} · {% endif %}{{ site.title }}{% endcapture %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ share_title }}</title>
+  <link rel="canonical" href="{{ page.redirect.to }}">
+  <meta http-equiv="refresh" content="0; url={{ page.redirect.to }}">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ share_title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ page.redirect.to }}">
+  <meta property="og:image" content="{{ share.path | absolute_url }}">
+  <meta property="og:image:width" content="{{ share.width }}">
+  <meta property="og:image:height" content="{{ share.height }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ share.path | absolute_url }}">
+  <script>location="{{ page.redirect.to }}"</script>
+</head>
+<body>
+  <p>This page has moved. <a href="{{ page.redirect.to }}">Click here if you are not redirected.</a></p>
+</body>
+</html>

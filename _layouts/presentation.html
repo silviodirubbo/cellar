@@ -6,13 +6,11 @@
   <title>{{ page.title }} · {{ site.title }}</title>
   {% comment %}
     Link previews for a deck, built from its _data/tastings.yml entry and
-    its existing cover. Written here rather than with {% seo %}: the plugin
+    the preview image set for every page in _config.yml. Written here rather than with {% seo %}: the plugin
     only reads a description from front matter, and copying each tasting's
     description into its deck would be a second copy to keep in step.
   {% endcomment %}
   {% assign seo_tasting = site.data.tastings | where: "slug", page.slug | first %}
-  {% capture seo_cover_prefix %}/assets/tastings/{{ page.slug }}/cover{% endcapture %}
-  {% assign seo_cover = site.static_files | where_exp: "f", "f.path contains seo_cover_prefix" | first %}
   {% assign seo_title = page.title | append: " · " | append: site.title | escape %}
   {% if seo_tasting.description.first %}{% assign seo_desc = seo_tasting.description | join: ". " | strip | escape %}{% else %}{% assign seo_desc = seo_tasting.description | default: site.description | strip_newlines | strip | escape %}{% endif %}
   <meta name="description" content="{{ seo_desc }}">{% if page.noindex %}
@@ -25,9 +23,13 @@
   <meta property="og:title" content="{{ seo_title }}">
   <meta property="og:description" content="{{ seo_desc }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% if seo_cover %}<meta property="og:image" content="{{ seo_cover.path | absolute_url }}">
+  <meta property="og:image" content="{{ page.image.path | absolute_url }}">
+  <meta property="og:image:width" content="{{ page.image.width }}">
+  <meta property="og:image:height" content="{{ page.image.height }}">
+  <meta property="og:image:alt" content="{{ page.image.alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{{ seo_cover.path | absolute_url }}">{% else %}<meta name="twitter:card" content="summary">{% endif %}
+  <meta name="twitter:image" content="{{ page.image.path | absolute_url }}">
+  <meta name="twitter:image:alt" content="{{ page.image.alt | escape }}">
   <meta name="twitter:title" content="{{ seo_title }}">
   <meta name="twitter:description" content="{{ seo_desc }}">
   <!-- Fonts, self-hosted (assets/css/fonts.css); the body face is preloaded -->

@@ -1,6 +1,8 @@
 ---
 slug: loire
-image: /assets/tastings/saumur-champigny/cover.jpg   # link preview
+image:   # link preview, in place of the default in _config.yml
+  path: /assets/share/loire.jpg
+  alt: "Watercolour of boats and market sellers by a city river"
 title: "Loire"
 numeral: "II"
 order: 2

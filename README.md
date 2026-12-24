@@ -52,7 +52,7 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - `slides: false` until the deck exists.
    - `wines`: `name`, `producer`, `vintage`, `appellation`, `blend`, `colour`, `country`, `region`, `image`, and optionally `url`.
 3. **Assets.** Create `assets/tastings/<slug>/`:
-   - the cover: a file whose name starts with `cover` (`cover.jpg` or `cover.png`). It is found by that prefix and used on the schedule card, the feature card and as the link preview image.
+   - the cover: a file whose name starts with `cover` (`cover.jpg` or `cover.png`). It is found by that prefix and used on the schedule card and the feature card. The link preview is separate (see below).
    - bottle pictures (`bottle_<name>.png`), maps and QR codes (`qr_<producer>.png`). Maps: `map_<appellation>_aop.png` for the topline appellation map (the first slide of a wine), `map_<appellation>_communes.png` or `map_<appellation>_vineyards.png` for a detailed commune or parcel map of the whole appellation, and `map_<lieu-dit>_lieudit.png` for a single site (outline from the French cadastre, only where a source ties the wine to that plot). A detailed map named as `map_detail` in the deck's `wine_notes` adds a second slide for that wine, right after the first, once the file exists. Shared maps (`map_loire.jpg`, `map_touraine.png`) are referenced, not copied. The Jura chapter's maps and QR codes sit together in `assets/tastings/jura/`. A deck outside the Loire sets `map_fallback` (and `map_fallback_tag`) in its front matter, the map shown for a wine that has none of its own. Each wine's `image` field points to its bottle, relative to `assets/tastings/`.
    - then run `node scripts/image-sizes.js`: it records the pixel size of the cover and bottles in `_data/image_sizes.yml`, which the pages use for the `width` and `height` of those images. The Check workflow fails when this file is out of date.
 4. **Deck.** Copy the most recent deck (for example `_tastings/sancerre-pouilly-fume.html`) to `_tastings/<slug>.html`:
@@ -91,13 +91,17 @@ A slot already assigned to a chapter, with its theme still open, carries `chapte
 
 It shows on the schedule as a dated upcoming evening with the usual sign-up. Its deck in `_tastings/<slug>.html` is a cover only, plus the shared wine-slide loop, so it grows as wines are added. To turn the slot into a tasting, rename the slug (see below), set the title, description, tags, chapter and wines, add the assets, and set `slides: true` once the deck is ready.
 
+## Link previews
+
+Every page and deck shares the same preview image, `assets/share/default.jpg`, set once under `defaults` in `_config.yml`, so a new page has it without doing anything. The Grape Studies, Rhône and Loire chapters set their own with `image:` (`path` and `alt`) in `_chapters/*.md`. These files are separate 1200x630 crops: changing a cover does not change them.
+
 ## Renaming a slug
 
 A slug appears in several places. Change all of them in one commit:
 
 1. `slug:` in `_data/tastings.yml`, and every wine `image:` path of that tasting.
 2. The deck file: `_tastings/<old>.html` becomes `_tastings/<new>.html`. The URL changes too: add `redirect_from: /tastings/<old>/` to the deck's front matter so links already shared keep working.
-3. The folder `assets/tastings/<old>/` becomes `assets/tastings/<new>/`, and every `/assets/tastings/<old>/` path inside the deck. Some covers are also the link preview (`image:` in the front matter of `index.html`, `tastings/`, `wines/`, `chapters/` and `_chapters/*.md`): change the path there too.
+3. The folder `assets/tastings/<old>/` becomes `assets/tastings/<new>/`, and every `/assets/tastings/<old>/` path inside the deck.
 4. The availability key: do not edit `_data/availability.yml` by hand. Run Update availability from the Actions tab with the old slug and `taken` set to `clear`, then run `forceResend` in the Apps Script editor (or wait for the next invite change) to write the count under the new key.
 5. Story front matter in `assets/social/instagram/stories/src/`: `tasting_slug`, `tasting_slug_a`, `tasting_slug_b`. The feed post builders in `assets/social/instagram/feed/*/src/` match wines by slug too.
 6. The link in the calendar invite description, so guests get the new URL (matching still works with the old one, since it uses the date and the link prefix).

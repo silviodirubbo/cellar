@@ -1,6 +1,8 @@
 ---
 slug: rhone
-image: /assets/tastings/cote-rotie-horizontal/cover.jpg   # link preview
+image:   # link preview, in place of the default in _config.yml
+  path: /assets/share/rhone.jpg
+  alt: "Miniature of a rider with a raised sword facing a lion"
 title: "Rhône"
 numeral: "I"
 order: 1

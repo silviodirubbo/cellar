@@ -1,6 +1,8 @@
 ---
 slug: grape-studies
-image: /assets/tastings/fiano-horizontal/cover.jpeg   # link preview
+image:   # link preview, in place of the default in _config.yml
+  path: /assets/share/grape-studies.jpg
+  alt: "Painting of a lakeside castle among autumn trees"
 title: "Grape Studies"
 numeral: "G"
 order: 0

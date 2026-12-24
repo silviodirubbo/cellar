@@ -34,6 +34,16 @@ collections:
     permalink: /chapters/:name/
 # Defaults
 defaults:
+  # Link preview image (og:image, twitter:image) of every page and deck. A
+  # page changes it with image: path and alt in its front matter. 1200x630.
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/share/default.jpg
+        width: 1200
+        height: 630
+        alt: "Painting of a woman with a basket on a snowy path through a forest"
   - scope:
       path: ""
       type: "tastings"
