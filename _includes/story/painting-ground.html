@@ -3,7 +3,8 @@
   mark (three circles, the middle one filled) as a watermark, shared by
   painting-word.html and upcoming-list.html so a set of stories matches.
   Reads painting, painting_position, tint, tint_blend and veil from the
-  page front matter (see painting-word.html).
+  page front matter (see painting-word.html). dots_chapter: "none" leaves
+  all three circles hollow.
 {% endcomment %}
 <style>
   .story-pword__art, .story-pword__tint { position: absolute; inset: 0; }
@@ -15,4 +16,4 @@
   <div class="story-pword__art" style="background-image: url('{{ '/assets/social/instagram/stories/src/' | append: page.painting | relative_url }}'); background-position: {{ page.painting_position | default: 'center' }};" aria-hidden="true"></div>
   {% if page.tint %}<div class="story-pword__tint" style="background: {{ page.tint }}; mix-blend-mode: {{ page.tint_blend | default: 'normal' }};" aria-hidden="true"></div>{% endif %}
   {% if page.veil %}<div class="story-pword__tint" style="background: {{ page.veil }};" aria-hidden="true"></div>{% endif %}
-  <div class="story-pword__circles" aria-hidden="true"><span></span><span class="is-full"></span><span></span></div>
+  <div class="story-pword__circles" aria-hidden="true"><span></span><span{% unless page.dots_chapter == "none" %} class="is-full"{% endunless %}></span><span></span></div>

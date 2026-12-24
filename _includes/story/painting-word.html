@@ -10,16 +10,47 @@
   tint_blend (CSS blend mode, default normal), veil (optional second flat
   layer, CSS colour), word, word_color, line, credit
   (optional). The painting, tint and mark come from painting-ground.html.
+  Optional, off by default:
+  link_bar: true adds the shared link bar at the foot, below the 340px
+  line, so that it stays under the figure in the painting.
+  headline (list of lines) replaces the word and its line with a centred
+  announcement: label (mono eyebrow), the headline, url_line (large) and note
+  (one italic line). credit_title and credit_artist then sit at the bottom
+  left, above the link bar, as on painting-cover.html.
 {% endcomment %}
 <style>
   .story-pword p { max-width: none; }
   .story-pword__word { position: absolute; left: 0; right: 0; top: 920px; transform: translate(7px, -50%); margin: 0; text-align: center; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 400px; line-height: 1; }
   .story-pword__line { position: absolute; left: 0; right: 0; top: 1170px; margin: 0; text-align: center; font-family: var(--font-mono); font-weight: 300; font-size: 27px; letter-spacing: .14em; text-transform: uppercase; color: rgba(253,252,250,.9); }
   .story-pword__credit { position: absolute; left: 0; right: 0; bottom: 344px; margin: 0; text-align: center; font-family: var(--font-mono); font-weight: 300; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: rgba(253,252,250,.9); }
+  {% if page.link_bar %}.story-pword .story-linkbar-wrap { position: absolute; left: 104px; right: 104px; bottom: 56px; }{% endif %}
+  {% if page.headline %}.story-pword__news { position: absolute; left: 104px; right: 104px; top: 340px; height: 880px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .story-pword__label { margin: 0 0 48px; font-family: var(--font-mono); font-weight: 300; font-size: 27px; line-height: 1.4; letter-spacing: .16em; text-indent: .16em; text-transform: uppercase; color: rgba(253,252,250,.88); }
+  .story-pword__headline { margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: 172px; line-height: .98; letter-spacing: -.01em; white-space: nowrap; color: var(--warm-white); }
+  .story-pword__headline em { font-style: italic; color: inherit; }
+  .story-pword__url { margin: 84px 0 0; font-family: var(--font-serif); font-weight: 300; font-size: 104px; line-height: 1.1; white-space: nowrap; color: var(--warm-white); }
+  .story-pword__note { margin: 28px 0 0; font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 40px; line-height: 1.5; white-space: nowrap; color: rgba(253,252,250,.9); }
+  .story-pword__source { position: absolute; left: 104px; bottom: 224px; font-family: var(--font-mono); font-weight: 300; }
+  .story-pword__source-title { font-style: italic; font-size: 22px; letter-spacing: .06em; color: rgba(253,252,250,.9); }
+  .story-pword__source-artist { margin-top: 6px; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: rgba(253,252,250,.9); }{% endif %}
 </style>
 <div class="story story--{{ page.story_bg }} story-pword">
   {% include story/painting-ground.html %}
+  {% if page.headline %}
+  <div class="story-pword__news">
+    <p class="story-pword__label">{{ page.label }}</p>
+    <h1 class="story-pword__headline">{{ page.headline | join: "<br>" }}</h1>
+    <p class="story-pword__url">{{ page.url_line }}</p>
+    <p class="story-pword__note">{{ page.note }}</p>
+  </div>
+  <div class="story-pword__source">
+    <div class="story-pword__source-title">{{ page.credit_title }}</div>
+    <div class="story-pword__source-artist">{{ page.credit_artist }}</div>
+  </div>
+  {% else %}
   <h1 class="story-pword__word" style="color: {{ page.word_color | default: 'var(--warm-white)' }};">{{ page.word }}</h1>
   <p class="story-pword__line">{{ page.line }}</p>
   {% if page.credit %}<p class="story-pword__credit">{{ page.credit }}</p>{% endif %}
+  {% endif %}
+  {% if page.link_bar %}{% include story/linkbar.html %}{% endif %}
 </div>
