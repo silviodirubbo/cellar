@@ -21,11 +21,18 @@
   tastings. The chapter tag, the same on every row, then gives way to the
   date, set as large as the title; the chapter dots show at the top and
   the content stays inside the safe zone (250px top, 340px bottom).
+  painting (with chapter_slug) puts the list on a painting, in place of
+  the flat colour and the chapter dots: see painting-ground.html.
   hide_places: true leaves out the place status on every row.
 {% endcomment %}
 {% if page.chapter_slug %}
 <style>
   .story-dates .story__inner--upcoming { padding: 254px 104px 340px; }
+  {% if page.painting %}.story-dates .story__inner--upcoming { padding-top: 360px; }
+  .story-dates .story-hook__em { color: var(--warm-white); }
+  .story-dates .story-rule { border-top-color: rgba(253,252,250,.4); }
+  .story-dates .story-list::before { background: rgba(253,252,250,.4); }
+  .story-dates .story-list__dot--hollow { border-color: rgba(253,252,250,.8); }{% endif %}
   .story-dates .story-dots { margin-bottom: 72px; }
   .story-dates .story-eyebrow { color: rgba(253,252,250,0.88); }
   .story-dates .story-italic { color: rgba(253,252,250,0.9); }
@@ -42,8 +49,9 @@
 {% assign upcoming = site.data.tastings | where: "status", "upcoming" | where_exp: "t", "t.date_tbd != true" | where_exp: "t", "t.date" | sort: "date" %}
 {% if page.chapter_slug %}{% assign upcoming = upcoming | where: "chapter", page.chapter_slug %}{% endif %}
 <div class="story story--{{ page.story_bg }}{% if page.chapter_slug %} story-dates{% endif %}">
+  {% if page.painting %}{% include story/painting-ground.html %}{% endif %}
   <div class="story__inner story__inner--upcoming">
-    {% if page.chapter_slug %}{% include story/dots.html chapter=page.chapter_slug %}{% endif %}
+    {% if page.chapter_slug and page.painting == nil %}{% include story/dots.html chapter=page.chapter_slug %}{% endif %}
     {% if page.label %}<p class="story-eyebrow">{{ page.label }}</p>{% endif %}
     <h1 class="story-title story-hook">{{ page.hook }}<span class="story-hook__em">{{ page.hook_em }}</span></h1>
     {% if page.intro %}<p class="story-italic story-upcoming__intro">{{ page.intro }}</p>{% endif %}
