@@ -1,6 +1,7 @@
 ---
 layout: presentation
-title: "Jura IV"
+title: "Jura III"
+redirect_from: /tastings/tbd-2027-01-23/   # address before the slug was renamed
 # Per wine: appellation map, then detailed map. Name, producer, vintage, appellation, blend and bottle
 # come from _data/tastings.yml; grape facts and map positions from
 # _data/jura.yml; the rest from wine_notes below, matched by wine name.
@@ -9,96 +10,93 @@ title: "Jura IV"
 # a village appellation; else the village of the domaine. stop_kind says which.
 # place and place_note: the same on the wine slides, with what is not known.
 art:
-  file: "tbd-2027-02-06/painting.jpg"
-  title: "Gorge dans le Jura"
-  band: "-34%"
+  file: "jura-iii/painting.jpg"
+  title: "The Black Rocks at Trouville"
+  band: "-63%"
 grapes:
-  - name: "Pinot Noir"
-    wines: ["Crémant Blanc de Noirs"]
   - name: "Savagnin"
-    wines: ["Le Chataignier"]
+    wines: ["Savagnin Amphore", "Château-Chalon", "Tradition, 20%"]
   - name: "Chardonnay"
-    wines: ["Domaine Labet"]
-grapes_note: "Macvin: grape must and marc, a fortified wine"
+    wines: ["Tradition, 80%", "Crémant Indigène"]
+grapes_note: "The crémant also has Pinot Noir, Poulsard and Trousseau"
 # map_fallback replaces the Loire overview for a wine without its own map.
 map_fallback: "pinot-noir-across-regions/map_jura.jpg"
 map_fallback_tag: "Jura"
 wine_notes:
-  - name: "Crémant Blanc de Noirs"
+  - name: "Crémant Indigène"
     stop: "Montigny-lès-Arsures"
     stop_kind: "Village of the domaine"
     map: "jura/map_cotes-du-jura_aop.png"
     map_tag: "Crémant du Jura · AOP Area"
     place: "Crémant du Jura"
     place_note: "Appellation only, no parcel given"
-    wine_note: "No dosage"
-    soil: "Limestone"
-    ageing: "Barrel, no added sulphur"
+    wine_note: "Indigenous yeasts, from straw wine"
     qr: "jura/qr_tissot.png"
     link: "https://www.stephane-tissot.com/"
-  - name: "Savagnin Le Chataignier"
-    stop: "Vincelles"
-    stop_kind: "Village of the vineyard"
-    map_detail: "jura/map_vincelles_commune.png"
-    map_detail_tag: "Vincelles · Commune"
-    place: "Vincelles"
-    place_note: "Village only, no parcel given"
-    soil: "Limestone over grey marl"
-    ageing: "On the lees, 456 L demi-muids"
-    qr: "jura/qr_girardin.png"
-    link: "https://fr.millesima.ch/producteur-pierre-girardin.html"
-  - name: "Chardonnay"
-    stop: "Rotalier"
+  - name: "Savagnin Amphore"
+    stop: "Arbois"
+    stop_kind: "The appellation's town"
+    map: "jura/map_arbois_aop.png"
+    map_tag: "Arbois · AOP Area"
+    map_detail: "jura/map_arbois_vineyards.png"
+    map_detail_tag: "Arbois · Classified land and vineyards"
+    place: "Arbois"
+    place_note: "Appellation only, no parcel given"
+    ageing: "About 4 months on skins in amphora"
+    qr: "jura/qr_tissot.png"
+    link: "https://www.stephane-tissot.com/"
+  - name: "Tradition"
+    stop: "Château-Chalon"
     stop_kind: "Village of the domaine"
     map: "jura/map_cotes-du-jura_aop.png"
     map_tag: "Côtes du Jura · AOP Area"
-    map_detail: "jura/map_rotalier_commune.png"
-    map_detail_tag: "Rotalier · Village of the domaine"
-    place: "Rotalier"
-    place_note: "Domaine village, no parcel given"
-    qr: "jura/qr_labet.png"
-    link: "https://www.jura-tourism.com/produit-regional/domaine-labet/"
-  - name: "Macvin Blanc"
-    stop: "Sainte-Agnès"
-    stop_kind: "Village of the domaine"
-    map: "jura/map_cotes-du-jura_aop.png"
-    map_tag: "Macvin du Jura · AOP Area"
-    map_detail: "jura/map_sainte-agnes_commune.png"
-    map_detail_tag: "Sainte-Agnès · Village of the domaine"
-    place: "Sainte-Agnès"
-    place_note: "Domaine village, no parcel given"
-    wine_note: "2/3 grape must, 1/3 old marc"
-    ageing: "36 months in barrel"
-    qr: "christmas-night-2026/qr_marnes-blanches.png"
-    link: "https://www.lacaveduchateau.com/domaines/domaine-des-marnes-blanches-0.html"
+    place: "Côtes du Jura"
+    place_note: "Appellation only, no parcel given"
+    soil: "Marl and limestone"
+    ageing: "3 years in oak barrels"
+    qr: "jura/qr_macle.png"
+    link: "https://www.domaine-macle.fr/"
+  - name: "Château-Chalon"
+    stop: "Château-Chalon"
+    stop_kind: "The appellation's village"
+    map: "jura/map_chateau-chalon_aop.png"
+    map_tag: "Château-Chalon · AOP Area"
+    map_detail: "jura/map_chateau-chalon_vineyards.png"
+    map_detail_tag: "Château-Chalon · Classified land and vineyards"
+    place: "Château-Chalon"
+    place_note: "Appellation only, no parcel given"
+    soil: "Blue marl under limestone scree"
+    ageing: "In oak 6 years 3 months or more"
+    qr: "jura/qr_macle.png"
+    link: "https://www.domaine-macle.fr/"
 ---
 <link rel="stylesheet" href="{{ '/assets/css/deck-jura.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <style>
 /* --art and --art-phone: the painting behind the cover on phones */
 .slide-cover {
-  --art: url('{{ site.baseurl }}/assets/tastings/tbd-2027-02-06/painting.jpg'); --art-phone: 40% center;
-  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/tbd-2027-02-06/cover.jpg') center/cover no-repeat;
+  --art: url('{{ site.baseurl }}/assets/tastings/jura-iii/painting.jpg'); --art-phone: 58% center;
+  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/jura-iii/cover.jpg') center/cover no-repeat;
 }
 </style>
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 1 · COVER
-     Image: assets/tastings/tbd-2027-02-06/cover.jpg
-     "Gorge dans le Jura", Gustave Courbet, 1873. Cincinnati Art Museum. Details supplied by the host.
+     Image: assets/tastings/jura-iii/cover.jpg
+     "The Black Rocks at Trouville", Gustave Courbet, 1865-66. Title and date supplied by the host.
      Cropped to 16:9 from the top, to keep the lower part and the signature.
      ───────────────────────────────────────────────────────── -->
 {% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <div class="slide slide-cover active">
   <div class="cover-content">
     <div class="eyebrow">Wine Tasting · {{ this_tasting.date | date: "%-d %B %Y" }}</div>
-    <h1 class="cover-title">Jura IV</h1>
+    <h1 class="cover-title">Jura III</h1>
     <div class="cover-rule"></div>
-    <div class="cover-meta">Four wines · One Vin de France</div>
-    <div class="cover-meta-gold">Tissot · Pierre Girardin · Labet · Marnes Blanches</div>
+    <div class="cover-meta">Four wines · Four appellations</div>
+    <div class="cover-meta-gold">Tissot · Macle</div>
   </div>
   <div class="cover-credit">
-    <div class="cover-credit-title">Gorge dans le Jura</div>
-    <div class="cover-credit-artist">Gustave Courbet, 1873</div>
+    <div class="cover-credit-title">The Black Rocks at Trouville</div>
+    <div class="cover-credit-artist">Gustave Courbet, 1865-66</div>
   </div>
 </div>
 
@@ -137,16 +135,18 @@ wine_notes:
      not as the parcels classified within them. Credit is in the image.
      Bottles: fr.millesima.ch and other merchants, cut out on transparent.
      QR: only for producers whose page could be checked.
-     Facts: Le Chataignier: fr.millesima.ch (soil, commune and ageing are given on
-     the page of the 2024) and Skurnik. Labet: cuvee not chosen yet, so only
-     the grape is given. Macvin: sources disagree on the grapes (Chardonnay
-     alone, or with Savagnin), so there is no blend. Vin de France has no
-     appellation map: the Jura overview (map_fallback) stands in.
-     Checked later: Blanc de Noirs ageing from its label; Macvin method and
-     ageing from closdesspiritueux.com. QR: Tissot's own site; Girardin at
-     Millesima; Labet at Jura Tourisme, no site of its own found.
-     Parcels: no plot called Chataignier exists in the cadastre at Vincelles,
-     so Le Chataignier stays at its village. The other three name none.
+     Facts: Tradition 2018: ventealapropriete.com (blend, three years in oak under a
+     veil). Cremant Indigene: decanter.com and retailers; the
+     listed percentages differ, so the grapes carry none. Savagnin Amphore:
+     bbr.com; vintage not confirmed, so left out. Chateau-Chalon: soils and
+     veil ageing from the appellation (fr.wikipedia.org) and Hachette.
+     Checked later: the Indigene label reads extra brut. Yeasts, Tradition
+     soil, Chateau-Chalon soil and ageing: lespassionnesduvin.com. Savagnin
+     Amphore: closdesspiritueux.com. QR: Tissot's own site.
+     Vin jaune ageing: INAO rules for Chateau-Chalon (cahier des charges):
+     in oak, not topped up, to 15 December of the sixth year after the
+     harvest, at least 60 months of it under the veil.
+     Parcels: none of the four wines names one.
      An outline is the whole named plot, not the grower's own rows in it.
      Sources: cadastre (Etalab, September 2026 edition); classified land:
      INAO parcel areas, through IGN (data.geopf.fr).

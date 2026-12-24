@@ -11,6 +11,7 @@ markdown: kramdown
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from   # redirect_from in a deck keeps its old address working
 highlighter: rouge
 permalink: pretty
 future: true

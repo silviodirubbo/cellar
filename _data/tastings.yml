@@ -1226,7 +1226,7 @@
       url: "https://www.chateaudefargues.com/"
       image: "christmas-night-2026/bottle_fargues.png"
 
-- slug: tbd-2027-01-09
+- slug: ouille-sous-voile
   title: "Ouillé & Sous Voile"
   date: 2027-01-09
   date_tbd: false
@@ -1260,7 +1260,7 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-01-09/bottle_au-rettin.png"
+      image: "ouille-sous-voile/bottle_au-rettin.png"
     - name: "Chardonnay Les Bernardines"
       producer: "Domaine des Marnes Blanches"
       vintage: 2022
@@ -1270,7 +1270,7 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-01-09/bottle_les-bernardines.png"
+      image: "ouille-sous-voile/bottle_les-bernardines.png"
     - name: "Chardonnay Empreinte"
       producer: "Domaine des Marnes Blanches"
       vintage: 2022
@@ -1280,7 +1280,7 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-01-09/bottle_empreinte.png"
+      image: "ouille-sous-voile/bottle_empreinte.png"
     - name: "Savagnin"
       producer: "Domaine Pignier"
       vintage: 2019
@@ -1290,9 +1290,9 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-01-09/bottle_savagnin.png"
+      image: "ouille-sous-voile/bottle_savagnin.png"
 
-- slug: tbd-2027-01-16
+- slug: jura-reds
   title: "Jura Reds"
   date: 2027-01-16
   date_tbd: false
@@ -1323,7 +1323,7 @@
       colour: red
       country: France
       region: "Jura"
-      image: "tbd-2027-01-16/bottle_en-barberon.png"
+      image: "jura-reds/bottle_en-barberon.png"
     - name: "Petit Curoulet"
       producer: "Domaine de Saint-Pierre"
       appellation: "Arbois AOC"
@@ -1331,7 +1331,7 @@
       colour: red
       country: France
       region: "Jura"
-      image: "tbd-2027-01-16/bottle_petit-curoulet.png"
+      image: "jura-reds/bottle_petit-curoulet.png"
     - name: "Poulsard Amphore"
       producer: "Bénédicte & Stéphane Tissot"
       appellation: "Arbois AOC"
@@ -1339,7 +1339,7 @@
       colour: red
       country: France
       region: "Jura"
-      image: "tbd-2027-01-16/bottle_poulsard-amphore.png"
+      image: "jura-reds/bottle_poulsard-amphore.png"
     - name: "Trousseau Les Gauthières"
       producer: "Domaine Pignier"
       vintage: 2023
@@ -1349,9 +1349,9 @@
       colour: red
       country: France
       region: "Jura"
-      image: "tbd-2027-01-16/bottle_les-gauthieres.png"
+      image: "jura-reds/bottle_les-gauthieres.png"
 
-- slug: tbd-2027-01-23
+- slug: jura-iii
   title: "Jura III"
   date: 2027-01-23
   date_tbd: false
@@ -1386,7 +1386,7 @@
       colour: sparkling
       country: France
       region: "Jura"
-      image: "tbd-2027-01-23/bottle_indigene.png"
+      image: "jura-iii/bottle_indigene.png"
     - name: "Savagnin Amphore"
       producer: "Bénédicte & Stéphane Tissot"
       appellation: "Arbois AOC"
@@ -1394,7 +1394,7 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-01-23/bottle_savagnin-amphore.png"
+      image: "jura-iii/bottle_savagnin-amphore.png"
     - name: "Tradition"
       producer: "Domaine Macle"
       vintage: 2018
@@ -1404,7 +1404,7 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-01-23/bottle_tradition.png"
+      image: "jura-iii/bottle_tradition.png"
     - name: "Château-Chalon"
       producer: "Domaine Macle"
       vintage: 2017
@@ -1414,9 +1414,9 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-01-23/bottle_chateau-chalon.png"
+      image: "jura-iii/bottle_chateau-chalon.png"
 
-- slug: tbd-2027-02-06
+- slug: jura-iv
   title: "Jura IV"
   date: 2027-02-06
   date_tbd: false
@@ -1449,7 +1449,7 @@
       colour: sparkling
       country: France
       region: "Jura"
-      image: "tbd-2027-02-06/bottle_blanc-de-noirs.png"
+      image: "jura-iv/bottle_blanc-de-noirs.png"
     - name: "Savagnin Le Chataignier"
       producer: "Pierre Girardin"
       vintage: 2023
@@ -1458,7 +1458,7 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-02-06/bottle_le-chataignier.png"
+      image: "jura-iv/bottle_le-chataignier.png"
     - name: "Chardonnay"
       producer: "Domaine Labet"
       vintage: 2022
@@ -1475,7 +1475,7 @@
       colour: white
       country: France
       region: "Jura"
-      image: "tbd-2027-02-06/bottle_macvin.png"
+      image: "jura-iv/bottle_macvin.png"
 
 - slug: gamay-across-regions
   title: "Beaujolais"

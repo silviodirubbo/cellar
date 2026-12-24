@@ -1,6 +1,6 @@
 ---
 slug: jura
-image: /assets/tastings/tbd-2027-02-06/cover.jpg   # link preview
+image: /assets/tastings/jura-iv/cover.jpg   # link preview
 title: "Jura"
 numeral: "III"
 order: 3

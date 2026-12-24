@@ -96,7 +96,7 @@ It shows on the schedule as a dated upcoming evening with the usual sign-up. Its
 A slug appears in several places. Change all of them in one commit:
 
 1. `slug:` in `_data/tastings.yml`, and every wine `image:` path of that tasting.
-2. The deck file: `_tastings/<old>.html` becomes `_tastings/<new>.html`. The URL changes too, and GitHub Pages has no redirects, so links already shared to the old URL will break.
+2. The deck file: `_tastings/<old>.html` becomes `_tastings/<new>.html`. The URL changes too: add `redirect_from: /tastings/<old>/` to the deck's front matter so links already shared keep working.
 3. The folder `assets/tastings/<old>/` becomes `assets/tastings/<new>/`, and every `/assets/tastings/<old>/` path inside the deck. Some covers are also the link preview (`image:` in the front matter of `index.html`, `tastings/`, `wines/`, `chapters/` and `_chapters/*.md`): change the path there too.
 4. The availability key: do not edit `_data/availability.yml` by hand. Run Update availability from the Actions tab with the old slug and `taken` set to `clear`, then run `forceResend` in the Apps Script editor (or wait for the next invite change) to write the count under the new key.
 5. Story front matter in `assets/social/instagram/stories/src/`: `tasting_slug`, `tasting_slug_a`, `tasting_slug_b`. The feed post builders in `assets/social/instagram/feed/*/src/` match wines by slug too.
