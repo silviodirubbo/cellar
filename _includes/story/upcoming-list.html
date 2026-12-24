@@ -17,11 +17,30 @@
   Page front matter: story_bg, label (eyebrow), hook (plain first line),
   hook_em (italic gold second line), intro, skip_slugs (list of slugs to
   leave out), venue.
+  Optional, off by default: chapter_slug lists only that chapter's
+  tastings. The chapter tag, the same on every row, then gives way to the
+  date, set as large as the title; the chapter dots show at the top and
+  the content stays inside the safe zone (250px top, 340px bottom).
 {% endcomment %}
+{% if page.chapter_slug %}
+<style>
+  .story-dates .story__inner--upcoming { padding: 254px 104px 340px; }
+  .story-dates .story-dots { margin-bottom: 72px; }
+  .story-dates .story-eyebrow { color: rgba(253,252,250,0.88); }
+  .story-dates .story-italic { color: rgba(253,252,250,0.9); }
+  .story-dates .story-upcoming__intro { margin-bottom: 40px; }
+  .story-dates .story-upcoming__rule { margin-bottom: 48px; }
+  .story-dates .story-upcoming { gap: 30px; margin-bottom: 40px; }
+  .story-dates .story-upcoming__date { font-family: var(--font-serif); font-weight: 400; font-size: 46px; line-height: 52px; letter-spacing: 0; text-transform: none; color: var(--warm-white); font-variant-numeric: lining-nums; }
+  .story-dates .story-upcoming__status { grid-column: 2; font-size: 25px; }
+</style>
+{% endif %}
 {% assign today = site.time | date: "%Y-%m-%d" %}
 {% assign upcoming = site.data.tastings | where: "status", "upcoming" | where_exp: "t", "t.date_tbd != true" | where_exp: "t", "t.date" | sort: "date" %}
-<div class="story story--{{ page.story_bg }}">
+{% if page.chapter_slug %}{% assign upcoming = upcoming | where: "chapter", page.chapter_slug %}{% endif %}
+<div class="story story--{{ page.story_bg }}{% if page.chapter_slug %} story-dates{% endif %}">
   <div class="story__inner story__inner--upcoming">
+    {% if page.chapter_slug %}{% include story/dots.html chapter=page.chapter_slug %}{% endif %}
     {% if page.label %}<p class="story-eyebrow">{{ page.label }}</p>{% endif %}
     <h1 class="story-title story-hook">{{ page.hook }}<span class="story-hook__em">{{ page.hook_em }}</span></h1>
     {% if page.intro %}<p class="story-italic story-upcoming__intro">{{ page.intro }}</p>{% endif %}
@@ -38,9 +57,9 @@
             <span class="story-list__dot story-list__dot--hollow"></span>
           </div>
           <div class="story-upcoming__body">
-            <div class="story-upcoming__tag">{% if t_chapter %}{{ t_chapter.title }}{% endif %}</div>
+            {% if page.chapter_slug %}<div class="story-upcoming__date">{{ t.date | date: "%a %-d %b" }}</div>{% else %}<div class="story-upcoming__tag">{% if t_chapter %}{{ t_chapter.title }}{% endif %}</div>{% endif %}
             <div class="story-list__title story-upcoming__title">{{ t.title }}</div>
-            <div class="story-upcoming__date">{{ t.date | date: "%a %-d %b" }}</div>
+            {% unless page.chapter_slug %}<div class="story-upcoming__date">{{ t.date | date: "%a %-d %b" }}</div>{% endunless %}
             <div class="story-upcoming__status">
               {%- if avail_left == nil -%}
                 {{ avail_capacity }} places
