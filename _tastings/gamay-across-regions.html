@@ -11,6 +11,7 @@ wine_notes:
   - name: "Beaujolais Blanc"
     map: "gamay-across-regions/map_beaujolais_aop.png"
     map_tag: "Beaujolais · AOP Area"
+    qr: "gamay-across-regions/qr_foillard.png"
   - name: "Fleurie"
     soil: "Granite"
     rows:
@@ -20,6 +21,7 @@ wine_notes:
     map_tag: "Fleurie · AOP Area"
     map_detail: "gamay-across-regions/map_fleurie_communes.png"
     map_detail_tag: "Fleurie · Vineyards"
+    qr: "gamay-across-regions/qr_foillard.png"
   - name: "Côte du Py"
     lieu_dit: "Côte du Py"
     soil: "Schist, granite and manganese"
@@ -30,16 +32,18 @@ wine_notes:
     map_tag: "Morgon · AOP Area"
     map_detail: "gamay-across-regions/map_cote-du-py_lieudit.png"
     map_detail_tag: "Côte du Py · Lieu-dit"
+    qr: "gamay-across-regions/qr_foillard.png"
   - name: "Cuvée Camille"
     lieu_dit: "Côte du Py"
-    soil: "Blue slate"
+    soil: "Poor, acidic granite sand"
     rows:
       - label: "Élevage"
-        value: "Used 216 L oak barrels"
+        value: "9 months in used 216 L barrels"
     map: "gamay-across-regions/map_morgon_aop.png"
     map_tag: "Morgon · AOP Area"
     map_detail: "gamay-across-regions/map_cote-du-py_lieudit.png"
     map_detail_tag: "Côte du Py · Lieu-dit"
+    qr: "gamay-across-regions/qr_lapierre.png"
 ---
 <style>
 
@@ -203,13 +207,16 @@ wine_notes:
      SLIDES 5 ON · THE FOUR WINES, generated from tastings.yml
      Per wine: the appellation map, then the detailed map where there is one.
      Maps: as slide 4.
-     Bottles: fr.millesima.ch, where there is one.
+     Bottles: fr.millesima.ch and other merchants, cut out on transparent.
      QR: only for producers whose page could be checked.
      Facts: Fleurie 2023: fr.millesima.ch. Cote du Py 2024: Kermit Lynch (importer) for
      the soil, ventealapropriete.com for the ageing.
-     Cuvee Camille: ventealapropriete.com, Vinous and retailers. Beaujolais
+     Beaujolais
      Blanc: sources disagree on soil and vessel, so both are left out. The
      Cote du Py marker is the hilltop, about 350 m on the elevation data.
+     Checked later: Cuvee Camille soil and ageing from the domaine's technical
+     sheet, which replaces the blue slate of the retailers. QR: Lapierre's own
+     site; Foillard at Berry Bros, no site of its own found.
      ───────────────────────────────────────────────────────── -->
 {% for wine in this_tasting.wines %}
 {% include deck/wine-slide.html wine=wine index=forloop.index total=forloop.length %}
