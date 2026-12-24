@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', async () => {
       const slug   = btn.dataset.slug;
       const slides = btn.dataset.slides === 'true';
-      const base   = 'https://silviodirubbo.github.io/cellar';
+      const base   = 'https://cellargeneve.com';
       const date   = btn.dataset.date;
       const upcoming = 'upcoming' in btn.dataset && (!date || date >= isoToday());
       const url    = upcoming ? `${base}/tastings/#${slug}`

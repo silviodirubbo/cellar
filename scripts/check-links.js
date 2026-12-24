@@ -8,15 +8,14 @@
 //
 //   node scripts/check-links.js _site
 //
-// The site lives under /cellar (baseurl), so root-relative paths are
-// resolved against that.
+// The site lives at the root of its own domain (baseurl is empty), so
+// root-relative paths are resolved against the build folder.
 
 const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(process.argv[2] || '_site');
-const BASE = '/cellar';
-const SITE = 'https://silviodirubbo.github.io';
+const SITE = 'https://cellargeneve.com';
 // fragments handled by JavaScript (forms.js), not by an element id
 const SCRIPT_ANCHORS = /^(join-|propose$)/;
 
@@ -34,15 +33,14 @@ const anchors = [];
 function resolve(from, url) {
   url = url.trim();
   if (!url || /^(mailto:|tel:|data:|javascript:|#)/.test(url)) return null;
-  if (url.startsWith(SITE + BASE)) url = url.slice(SITE.length);
+  if (url === SITE || url.startsWith(SITE + '/')) url = url.slice(SITE.length) || '/';
   if (/^(https?:)?\/\//.test(url)) return null; // external
   const [p, hash] = url.split('#');
   const clean = decodeURIComponent(p.split('?')[0]);
   if (!clean) return null;
   let abs;
   if (clean.startsWith('/')) {
-    if (clean !== BASE && !clean.startsWith(BASE + '/')) return { error: 'outside the site baseurl' };
-    abs = path.join(root, clean.slice(BASE.length));
+    abs = path.join(root, clean);
   } else {
     abs = path.join(path.dirname(from), clean);
   }
@@ -54,7 +52,6 @@ function check(from, url) {
   const r = resolve(from, url);
   if (!r) return;
   const page = path.relative(root, from);
-  if (r.error) { problems.push(`${page}: ${url} (${r.error})`); return; }
   if (!fs.existsSync(r.abs)) { problems.push(`${page}: ${url} (not found)`); return; }
   if (r.hash && r.abs.endsWith('.html') && !SCRIPT_ANCHORS.test(r.hash)) anchors.push([page, url, r.abs, r.hash]);
 }

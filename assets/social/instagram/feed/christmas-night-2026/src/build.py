@@ -66,7 +66,7 @@ XMAS_BODY=('Nineteen tastings and twenty-eight different people around the table
            'and for laying the foundation for an even stronger year ahead.')
 CLOSE_EYEBROW='Grape Studies · Christmas Night 2026'
 CLOSE_TITLE='Nine bottles, one table.'
-CLOSE_URL='silviodirubbo.github.io/cellar'
+CLOSE_URL='cellargeneve.com'
 NEXT_DATE='2027-01-09'      # kept only while this date is in _data/tastings.yml
 NEXT_LINE='Back on 9 January 2027.'
 ZOOM_WINE=6                 # slide 7: the wine whose deck maps go country to vineyard

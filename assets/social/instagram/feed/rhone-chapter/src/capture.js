@@ -5,13 +5,13 @@
 // 76px side margins, the page's own eyebrow and title set in ink at the top,
 // the live section below, and a caption plus underlined URL at the bottom.
 // Everything between header and footer is the site's own rendered markup.
-// Usage: build the site (bundle exec jekyll build -d <dir>/cellar), serve
+// Usage: build the site (bundle exec jekyll build -d <dir>), serve
 // <dir> on 127.0.0.1:8123, then run with VENUES set to the JSON list of
 // tastings.yml locations and OUT_DIR set to this folder's parent.
 const { chromium } = require('playwright');
 const path = require('path');
 const { setup } = require('./shots_common');
-const BASE = process.env.SITE_BASE || 'http://127.0.0.1:8123/cellar';
+const BASE = process.env.SITE_BASE || 'http://127.0.0.1:8123';
 const OUT = process.env.OUT_DIR || '.';
 // Venue names are stripped from the archive's "region · venue · N wines"
 // lines, since the post must not name a venue. Read from tastings.yml.
@@ -47,7 +47,7 @@ async function frame(page, { eyebrow, title, caption, insertBefore }) {
     anchor.parentNode.insertBefore(head, anchor);
     const foot = document.createElement('div');
     foot.className = 'frame-foot';
-    foot.innerHTML = `<span class="cap"></span><span class="url">silviodirubbo.github.io/cellar</span>`;
+    foot.innerHTML = `<span class="cap"></span><span class="url">cellargeneve.com</span>`;
     foot.querySelector('.cap').textContent = caption;
     document.body.appendChild(foot);
     window.scrollTo(0, 0);

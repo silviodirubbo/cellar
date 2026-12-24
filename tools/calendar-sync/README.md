@@ -6,8 +6,8 @@ A Google Apps Script that keeps the "places left" count on the Cellar site in st
 
 1. A guest accepts, declines or is added to a tasting invite in the Cellar calendar.
 2. The script (`Code.gs`) recounts the places taken for every upcoming tasting:
-   - an event belongs to the tasting its description links to, `https://silviodirubbo.github.io/cellar/tastings/<slug>/` (for example `https://silviodirubbo.github.io/cellar/tastings/sancerre-pouilly-fume/`), whatever date the event sits on. A reschedule therefore never moves guests between tastings, even before the invite itself is moved. The event title does not matter then. A link naming a slug that is not an upcoming tasting is skipped and logged;
-   - an event without a tasting-specific link goes to the one tasting its title clearly names, whatever the date; only when the title names none does the date decide (Geneva time): a bare `https://silviodirubbo.github.io/cellar/tastings/` link counts for the single tasting on that date, or, when two share it, for the one whose title matches;
+   - an event belongs to the tasting its description links to, `https://cellargeneve.com/tastings/<slug>/` (for example `https://cellargeneve.com/tastings/sancerre-pouilly-fume/`), whatever date the event sits on. A reschedule therefore never moves guests between tastings, even before the invite itself is moved. The event title does not matter then. A link naming a slug that is not an upcoming tasting is skipped and logged;
+   - an event without a tasting-specific link goes to the one tasting its title clearly names, whatever the date; only when the title names none does the date decide (Geneva time): a bare `https://cellargeneve.com/tastings/` link counts for the single tasting on that date, or, when two share it, for the one whose title matches;
    - for an event whose description lacks the link, the title is the fallback: at least half of the tasting title's significant words must appear in the event title, so "Cellar: Sancerre & Pouilly-Fumé" matches "Sancerre & Pouilly-Fumé", and "Sancerre night" does not;
    - any other event on a tasting date (a birthday, a dinner) is skipped and logged. If two events match the same tasting, the first one counts and a warning is logged;
    - places taken = guests whose status is not "no" (yes, maybe and awaiting all count), leaving out only the organiser account. The host counts like any other guest. A guest's "+1" (additional guests) takes places too, so a guest with +1 counts as 2. The organiser's own seat is not counted, but +1s added on the organiser row are. The count never goes below 0.
@@ -15,6 +15,8 @@ A Google Apps Script that keeps the "places left" count on the Cellar site in st
 4. The GitHub Action `.github/workflows/update-availability.yml` writes the count to `_data/availability.yml` and commits to `main`. GitHub Pages redeploys a minute or two later.
 
 The script runs on every calendar change and once an hour as a safety net. It only calls GitHub when a count has changed, and resends each count at most once a day. Repeats are harmless: the Action makes no commit when nothing changed.
+
+Invites sent before the site moved to cellargeneve.com carry the old link, `https://silviodirubbo.github.io/cellar/tastings/<slug>/`. The script accepts both, so they need no change.
 
 **Every tasting invite needs the Cellar tastings link in its description.** The title fallback only exists for older invites; with the link, a tasting is never missed because of its event title, and a private event on the same date is never counted by mistake.
 
@@ -74,7 +76,7 @@ Click **Save script properties**. The token stays in the script project and neve
 
 ## Day to day
 
-- When you create a tasting invite, paste the tasting's page link (for example `https://silviodirubbo.github.io/cellar/tastings/muscadet/`) into its description. Then invite guests as usual: their replies update the site within a few minutes.
+- When you create a tasting invite, paste the tasting's page link (for example `https://cellargeneve.com/tastings/muscadet/`) into its description. Then invite guests as usual: their replies update the site within a few minutes.
 - To change a tasting's capacity, set `capacity:` on that tasting in `_data/tastings.yml` (the default is 6). The site uses it straight away; the next sync records it in `_data/availability.yml`.
 - To remove a tasting's count from the site, run the **Update availability** workflow from the Actions tab with `taken` set to `clear`. A later calendar change for that tasting brings it back.
 - To push all counts again (for example after a GitHub outage), run `forceResend` in the Apps Script editor.

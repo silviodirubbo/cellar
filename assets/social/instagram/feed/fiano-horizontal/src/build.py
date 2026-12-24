@@ -109,7 +109,7 @@ B_BODY=f"""<div class="slide">
   <div class="eyebrow">Grape Studies · Standing aside the curriculum</div>
   <h2>One of the one-offs that run alongside the main chapters.</h2>
   <div class="rule"></div>
-  <a>silviodirubbo.github.io/cellar</a>
+  <a>cellargeneve.com</a>
 </div>
 </div>"""
 
