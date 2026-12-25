@@ -104,6 +104,15 @@ The drawings in `_includes/maps/` and `_data/maps.yml` come from `scripts/base-m
 The shapes in `assets/atlas/` (one JSON per region, `base.json` for the wide map, `relief/` for the shading) were made once from public data and are only redrawn to add an appellation:
 
 - Appellations: INAO, "Délimitation parcellaire des AOC viticoles de l'INAO", from data.gouv.fr (updated 30 November 2026). Communes: IGN ADMIN EXPRESS. Lakes and rivers: IGN BD CARTO. The licence (Licence Ouverte) asks for the credit on the page, with producer and date (`credit` in `_data/atlas.yml`), and nothing may suggest that INAO or IGN approved the map.
+- Regions not poured yet: `pale.json`, one whole outline per region, joined from every INAO plot that carries one of its names (plots less than 2.4 km apart are joined, small crumbs dropped). `areas` lists what we have there, `in` means the region already has its name on a circle, `p` is only where the name sits. The groups:
+  - Bordeaux: Bordeaux and every appellation inside it.
+  - Sud-Ouest: Bergerac and its neighbours, Duras, Marmandais, Buzet, Brulhois, Cahors, Coteaux du Quercy, Gaillac, Fronton, Saint-Sardos, Marcillac, Estaing, Entraygues, Millau, Madiran, Saint-Mont, Tursan, Béarn, Jurançon, Irouléguy.
+  - Languedoc: Languedoc and its crus, Corbières, Minervois, Fitou, Limoux, Cabardès, Malepère, Saint-Chinian, Faugères, the Muscats of the Hérault.
+  - Roussillon: Côtes du Roussillon, Collioure, Banyuls, Maury, Rivesaltes.
+  - Provence: Côtes de Provence, Aix, Varois, Baux, Bandol, Palette, Pierrevert, Cassis, Bellet.
+  - Corsica: Corse, Ajaccio, Patrimonio, Muscat du Cap Corse. Savoie: Savoie, Seyssel, Bugey. Lorraine: Moselle, Côtes de Toul.
+  - Champagne, Cassis and Bellet are not in the plot data. They are drawn from the communes in INAO's "Aires géographiques des AOC/AOP" (9 October 2025), so they are wider than the vineyards.
+- Tints: a region counts as poured once one of its wines is in a past evening, as coming while all its wines are ahead. The Atlas works it out by itself.
 - Relief: Terrain Tiles, whose Europe data come from EU-DEM (Copernicus). Coasts: Natural Earth. Rivers on the wide map: World Data Bank II.
 - Coordinates are flat: x = longitude x 68.8, y = -latitude x 100, stored x 1000 in the paths.
 

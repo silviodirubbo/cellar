@@ -9,6 +9,7 @@ permalink: /atlas/
   changes comes from the data files at build time; the shapes are in
   assets/atlas/. Addresses:
     #<region>, #<region>/<appellation>   a place         #painting/<slug>  its place
+    #not-poured/<region>                 a region we have not poured
     #grape/<grape>                       its places lit  #wines/<slug>     an evening's
 {% endcomment %}
 {% include cellar-wines.html %}
@@ -17,7 +18,7 @@ permalink: /atlas/
 <h1 class="vh">Atlas</h1>
 <section class="ah" id="atlas">
   <div class="ah__b"><nav class="cr" aria-label="Where you are on the map"></nav><div class="ly" role="group" aria-label="Layers"><button type="button" data-l="w" aria-pressed="true"><i class="lw"></i>Wines</button><button type="button" data-l="p" aria-pressed="true"><i class="lp"></i>Paintings</button></div></div>
-  <div class="ah__m"><div class="stage" id="amap" role="group" aria-label="Map of our wines and paintings"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g class="geo"></g><g class="m"></g></svg><div class="ov"></div></div><div class="zz"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button></div><p class="key" hidden><i></i>A pin is a village, not the vineyard</p></div>
+  <div class="ah__m"><div class="stage" id="amap" role="group" aria-label="Map of our wines and paintings"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g class="geo"></g><g class="m"></g></svg><div class="ov"></div></div><div class="zz"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button></div><p class="key" hidden><i></i>A pin is a village, not the vineyard</p><p class="lgd" style="--k:{% for c in site.chapters %}{% if c.slug == 'grape-studies' %}{{ c.color }}{% endif %}{% endfor %}" hidden><span><i></i>Poured</span><span><i class="up"></i>Coming</span><span><i class="no"></i>Not poured yet</span></p></div>
   <aside class="ah__p" aria-live="polite">
     <h2>Where it all comes from</h2>
     {% for pl in site.data.places.regions %}{% assign rw = every | where: "region", pl[0] %}{% if rw.size == 0 and pl[0] != "Alsace" %}{% continue %}{% endif %}

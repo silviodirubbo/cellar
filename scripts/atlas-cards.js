@@ -9,7 +9,10 @@
 //
 //   node scripts/atlas-cards.js
 //
-// Run it only when the shapes change.
+// A region with no wine poured yet also gets <region>--coming.webp, in the
+// lighter tint the Atlas uses for it; index.html picks the right one.
+//
+// Run it only when the shapes change, or when a new region gets its first wines.
 
 const fs = require('fs');
 const path = require('path');
@@ -23,6 +26,8 @@ const base = JSON.parse(fs.readFileSync(path.join(DIR, 'base.json')));
 const chapters = yaml.load(read('_data/atlas.yml')).chapters;
 const colour = (r) => read(`_chapters/${chapters[r] || 'grape-studies'}.md`).match(/^color: "(#\w+)"/m)[1];
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const nights = yaml.load(read('_data/tastings.yml'));
+const poured = (r) => nights.some((t) => t.status === 'past' && (t.wines || []).some((w) => w.region === r));
 const W = 1400, H = 900;
 
 (async () => {
@@ -38,11 +43,13 @@ const W = 1400, H = 900;
     const [ra, rb, rc, rd] = f.relief[''];
     const png = (await sharp(rel).png().toBuffer()).toString('base64');
     const areas = Object.values(f.areas).map((z) => `<path d="${z.d}"/>`).join('');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="${x} ${y} ${w} ${h}">
+    const draw = (tint) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="${x} ${y} ${w} ${h}">
 <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#D7E0E3"/><path d="${base.land}${base.france}" fill="#ECE8DF"/>
 <image xlink:href="data:image/png;base64,${png}" x="${ra * 68.8}" y="${-rd * 100}" width="${(rb - ra) * 68.8}" height="${(rd - rc) * 100}" preserveAspectRatio="none" opacity=".55"/>
-<g transform="scale(${k})"><path d="${f.water}" fill="#A9BFCA" stroke="#A9BFCA" stroke-width="${w / W * 1500}"/><g fill="${colour(name)}" fill-opacity=".55" stroke="${colour(name)}" stroke-width="${w / W * 900}">${areas}</g></g></svg>`;
-    await sharp(Buffer.from(svg), { unlimited: true }).webp({ quality: 74 }).toFile(path.join(DIR, 'cards', `${s}.webp`));
+<g transform="scale(${k})"><path d="${f.water}" fill="#A9BFCA" stroke="#A9BFCA" stroke-width="${w / W * 1500}"/><g fill="${colour(name)}" fill-opacity="${tint}" stroke="${colour(name)}" stroke-width="${w / W * 900}">${areas}</g></g></svg>`;
+    const save = (tint, file) => sharp(Buffer.from(draw(tint)), { unlimited: true }).webp({ quality: 74 }).toFile(path.join(DIR, 'cards', `${file}.webp`));
+    await save(0.55, s);
+    if (!poured(name)) await save(0.3, `${s}--coming`);
     out += `"${name}": { slug: ${s}, x: ${x.toFixed(2)}, y: ${y.toFixed(2)}, w: ${w.toFixed(2)}, h: ${h.toFixed(2)} }\n`;
   }
   fs.writeFileSync(path.join(REPO, '_data', 'atlas_cards.yml'), out);

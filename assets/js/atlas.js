@@ -2,10 +2,11 @@
    atlas.js: the map on /atlas/. One drawing; the viewBox moves and the names
    keep their size. The page (atlas/index.html) carries the wines, evenings and
    paintings; the shapes come from assets/atlas/: base.json first, then one file
-   per region when it is opened.
+   per region when it is opened. pale.json holds the French regions not poured
+   yet: whole outlines, no villages, drawn under everything else.
 
    A state of the map: r region, a appellation, then c village, v pinned village
-   or pl named vineyard; or pt painting. g grape and e evening keep only the
+   or pl named vineyard; or pt painting; or q a region not poured yet. g grape and e evening keep only the
    wines of that grape or evening lit. The state is in the address.
    ============================================================ */
 (async () => {
@@ -23,6 +24,8 @@
   if (location.hash && !Popup.back) { scrollTo(0, 0); addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }), { once: true }); }
   let B;
   try { B = await get('base.json'); } catch (e) { return; }      // the list of regions stays on the page
+  let PALE = {};
+  const pale = get('pale.json').then(p => { PALE = p; }, () => {});      // the map works without it
   const K = 68.8, X = l => l * K, Y = l => -l * 100;
 
   /* ---- the data ---- */
@@ -52,7 +55,7 @@
   const REG = Object.entries(D.places).map(([k, r]) => {
     const ch = D.cfg.chapters[k], deep = !!B.regions[k], l = W.filter(w => w.r === k);
     const ev = Object.keys(D.ev).filter(s => (ch && ch !== 'rhone' && D.ev[s].c === ch) || l.some(w => w.ev.includes(s)));
-    return { k, s: slug(k), ...r, deep, col: D.col[ch || 'grape-studies'], b: deep ? B.regions[k].b : VIEW[k], n: l.length, ev };
+    return { k, s: slug(k), ...r, deep, col: D.col[ch || 'grape-studies'], b: deep ? B.regions[k].b : VIEW[k], n: l.length, un: !l.some(w => !w.u), ev };
   }).filter(r => r.n || r.ev.length);
   const Rg = Object.fromEntries(REG.map(r => [r.k, r]));
   const RD = {}, load = r => RD[r] ? Promise.resolve() : get(Rg[r].s + '.json').then(d => { RD[r] = d; });
@@ -67,6 +70,7 @@
   /* ---- the address ---- */
   const toHash = s => {
     if (s.pt) return 'painting/' + s.pt;
+    if (s.q) return 'not-poured/' + slug(s.q);
     const h = s.g ? ['grape', s.g] : s.e ? ['wines', s.e] : [];
     if (s.r) h.push(Rg[s.r].s);
     if (s.a) h.push(s.a);
@@ -77,6 +81,7 @@
   const fromHash = async () => {
     let p; try { p = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean); } catch (e) { return {}; }
     if (p[0] === 'painting') return D.art[p[1]] && D.art[p[1]].pin ? { pt: p[1] } : {};
+    if (p[0] === 'not-poured') { await pale; const q = Object.keys(PALE).find(n => slug(n) === p[1]); return q ? { q } : {}; }
     const s = {};
     if (p[0] === 'grape' && D.grapes[p[1]]) { s.g = p[1]; p = p.slice(2); }
     else if (p[0] === 'wines' && D.ev[p[1]]) { if (W.some(w => w.ev.includes(p[1]))) s.e = p[1]; p = p.slice(2); }
@@ -138,7 +143,7 @@
       this.items.forEach((i, n) => {
         if (/\bpt\b/.test(i.c)) return;
         const pin = /\bpin\b/.test(i.c);      // a village pin always keeps its name
-        const [x, y] = i.q, [w, h] = size[n], r = (/pin/.test(i.c) ? 13 : i.r) + 5, all = { r: [x + r, y - h / 2], l: [x - r - w, y - h / 2], u: [x - w / 2, y - r - h + 2], b: [x - w / 2, y + r - 2] };
+        const [x, y] = i.q, [w, h] = size[n], r = (/pin/.test(i.c) ? 13 : i.r) + 5, all = { c: [x - w / 2, y - h / 2], r: [x + r, y - h / 2], l: [x - r - w, y - h / 2], u: [x - w / 2, y - r - h + 2], b: [x - w / 2, y + r - 2] };
         let ok = null;
         for (const s of [...new Set([i.side || 'r', 'r', 'l', 'u', 'b'])]) {
           const [a, b] = all[s], q = [a - 2, b, a + w + 2, b + h];
@@ -146,6 +151,7 @@
           ok = [a - x, b - y]; box.push([...q, i]); break;
         }
         if (!ok && pin) ok = [r, -h / 2];
+        if (!ok && /qt on/.test(i.c)) { ok = [Math.max(4 - x, Math.min(W - 4 - w - x, -w / 2)), -h / 2]; box.push([x + ok[0], y - h / 2, x + ok[0] + w, y + h / 2, i]); }
         i.e.classList.toggle('n', !ok);
         if (ok) { i.t.style.left = ok[0] + 'px'; i.t.style.top = ok[1] + 'px'; }
         if (!i.on && !/pin|gva/.test(i.c)) i.e.style.visibility = ok ? '' : 'hidden';
@@ -162,10 +168,13 @@
   }
   const S = (t, a, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
   const geo = $('.geo', stage);
-  S('path', { class: 'ld', d: B.land }, geo); S('path', { class: 'fr', d: B.france }, geo); S('path', { class: 'rv rough', d: B.rivers }, geo);
+  S('path', { class: 'ld', d: B.land }, geo); S('path', { class: 'fr', d: B.france }, geo); const under = S('g', { class: 'pale', transform: 'scale(.001)' }, geo); S('path', { class: 'rv rough', d: B.rivers }, geo);
   const relief = (g, file, b) => S('image', { href: `${D.at}relief/${file}.webp?v=${D.v}`, x: X(b[0]), y: Y(b[3]), width: X(b[1]) - X(b[0]), height: Y(b[2]) - Y(b[3]), preserveAspectRatio: 'none' }, g);
   const am = new Stage(stage);
+  // stays on the screen where it is: the tap only names the region
+  const quiet = q => go({ q }, true, am.run ? am.want : am.edges());
   const paint = s => {
+    stage.classList.toggle('in', !!s.r || !lay.w); $$('path', under).forEach(p => p.classList.toggle('on', p._q === s.q)); $('.lgd').hidden = !!s.r || !!s.pt || !lay.w;
     const R = s.r && Rg[s.r].deep && RD[s.r], l = lit(s), on = l && new Set(W.filter(l).map(w => w.a));
     am.m.textContent = ''; stage.classList.toggle('deep', !!R); stage.classList.toggle('sel', !!s.a);
     if (R) { relief(am.m, Rg[s.r].s, R.relief['']); if (s.a) relief(am.m, `${Rg[s.r].s}--${s.a}`, R.relief[s.a]); }
@@ -175,12 +184,12 @@
     for (const r of REG.filter(r => r.deep)) {
       if (R && r.k === s.r) continue;
       if (s.r && !(r.k === s.r)) continue;
-      const p = S('path', { class: 'ao' + (r.n ? '' : ' new') + (l ? ws(s, w => w.r === r.k).length ? ' hi' : ' dim' : ''), d: B.regions[r.k].d, style: '--k:' + r.col }, g);
+      const p = S('path', { class: 'ao' + (r.un ? ' new' : '') + (l ? ws(s, w => w.r === r.k).length ? ' hi' : ' dim' : ''), d: B.regions[r.k].d, style: '--k:' + r.col }, g);
       p.onclick = () => { if (!am.moved) go({ ...keep(st), r: r.k }); };
     }
     if (!R) return;
     for (const a of B.areas.filter(a => a.r === s.r).sort((a, b) => b.ha - a.ha)) {
-      const p = S('path', { class: 'ao' + (a.ha > 11000 ? ' big' : '') + (s.a === a.k ? ' on' : '') + (Rg[s.r].n ? '' : ' new') + (on ? on.has(a.k) ? ' hi' : ' dim' : ''), d: R.areas[a.k].d, style: '--k:' + Rg[s.r].col }, g);
+      const p = S('path', { class: 'ao' + (a.ha > 11000 ? ' big' : '') + (s.a === a.k ? ' on' : '') + (Rg[s.r].un ? ' new' : '') + (on ? on.has(a.k) ? ' hi' : ' dim' : ''), d: R.areas[a.k].d, style: '--k:' + Rg[s.r].col }, g);
       p._a = a.k; p.onclick = () => { if (!am.moved) go({ ...keep(st), r: s.r, a: a.k }); };
     }
     if (s.a) for (const c of R.areas[s.a].v) { const p = S('path', { class: 'co' + (s.c === c ? ' on' : ''), d: R.villages[c].d }, g); p._c = c; p.onclick = () => { if (!am.moved) go({ ...keep(st), r: s.r, a: s.a, c }); }; }
@@ -189,7 +198,7 @@
 
   /* ---- names and pins ---- */
   const inV = (p, b) => p[0] > b[0] && p[0] < b[1] && p[1] > b[2] && p[1] < b[3];
-  const FR = () => phone() ? [-4.4, 8.9, 42.4, 50] : [-6.6, 16.2, 40.4, 49.9];
+  const FR = () => phone() ? [-4.6, 9.7, 41.2, 50.2] : [-6.6, 16.2, 40.4, 49.9];
   const P = k => { const p = D.art[k].pin; return [p.lon, p.lat]; };
   const view = s => {
     if (s.pt) { const p = P(s.pt); return pad([p[0] - .9, p[0] + .9, p[1] - .62, p[1] + .62], 0); }
@@ -215,7 +224,11 @@
     if (s.pt) { o.push({ p: P(s.pt), n: D.art[s.pt].pin.name, c: 'ap', s: 9, dy: 34, soft: 1 }); o.push(GVA); return o; }
     if (!s.r) {
       if (lay.w) REG.map(r => ({ r, l: ws(s, w => w.r === r.k) })).filter(x => x.l.length || !lit(s)).sort((a, b) => b.l.length - a.l.length).forEach(({ r, l }) => o.push({ p: [r.lon, r.lat], n: r.k, side: r.side, c: 'reg' + (l.some(w => !w.u) ? '' : ' un'), k: r.col, s: Math.round(9 + (phone() ? 2.6 : 3.8) * Math.sqrt(l.filter(w => !w.u).length || 3)), on: () => go({ ...k0, r: r.k }), al: `${r.k}, ${count(l) || 'to come'}` }));
-      o.push(GVA); return o;
+      o.push(GVA);
+      // a region that already has its name on a circle does not get it twice
+      if (lay.w) for (const q in PALE) if (s.q === q || !PALE[q].in) o.push({ p: PALE[q].p, n: Rg[q] ? 'Not poured yet' : q, side: 'c', c: 'qt' + (s.q === q ? ' on' : ''), h: '<b></b>', sub: s.q === q && !Rg[q] ? 'Not poured yet' : '', soft: 1, s: 2, on: () => quiet(q), al: `${q}, not poured yet` });
+      if (s.q) o.sort((a, b) => / on$/.test(b.c) - / on$/.test(a.c));
+      return o;
     }
     const r = Rg[s.r];
     if (!r.deep) { o.push({ p: [r.lon, r.lat], n: r.at, sub: 'town', c: 'ap', k: r.col, s: 14 }); return o; }
@@ -242,12 +255,15 @@
     if (s.pt) {
       const x = D.art[s.pt], r = [...new Set(W.filter(w => w.ev.includes(s.pt)).map(w => w.r))];
       h = `<h2 tabindex="-1">${esc(x.pin.name)}</h2>${x.place ? `<p>${esc(x.place)}</p>` : ''}${picture(s.pt)}<h3>The evening it was for</h3>${evenings([s.pt])}<p>${r.map(r => `<button type="button" class="lnk" ${at({ e: s.pt, r })}>Its wines: ${esc(r)}</button>`).join(' ')}</p>`;
+    } else if (s.q) {
+      const p = PALE[s.q], as = (p.areas || []).map(k => ({ a: Ao[k], l: W.filter(w => w.a === k) })).filter(x => x.l.length), old = as.filter(x => x.l.some(w => !w.u)), n = l => esc(l.map(x => x.a.n).join(' and '));
+      h = `<h2 tabindex="-1">${esc(s.q)}</h2><p>Not poured yet${old.length ? `, apart from ${n(old)}` : ''}.</p>${as.length ? `<ul class="ls">${as.map(x => line(x.a.n, { r: x.a.r, a: x.a.k }, count(x.l), Rg[x.a.r].col)).join('')}</ul>` : ''}`;
     } else if (!s.r && lit(s)) {
       const l = ws(s, () => true);
       h = `<h2 tabindex="-1">${s.g ? esc(D.grapes[s.g]) : esc(D.ev[s.e].t)}</h2><p>${count(l)}. ${s.g ? 'The places lit on the map are where our bottles come from.' : 'The places lit on the map are where its wines come from.'}</p>${only(s)}${regions(s).map(({ r, l }) => { const as = B.areas.filter(a => a.r === r.k && l.some(w => w.a === a.k)); return `<ul class="ls">${line(r.k, { ...k0, r: r.k }, count(l), r.col)}</ul>${as.length ? `<div class="cs">${as.map(a => `<button type="button" ${at({ ...k0, r: r.k, a: a.k })}>${esc(a.n)}</button>`).join('')}</div>` : ''}`; }).join('')}<p>${s.g ? `<a class="lnk" href="${D.home}wines/grapes/${s.g}/">All our ${esc(D.grapes[s.g])}</a>` : `<a class="lnk" href="${D.home}tastings/#${s.e}">The full evening</a>`}</p>`;
     } else if (!s.r) {
       const a = Object.keys(D.art), pinned = a.filter(k => D.art[k].pin);
-      h = `<h2 tabindex="-1">Where it all comes from</h2><p>${lay.w && lay.p ? 'Circles are wines, pictures are paintings. ' : ''}Choose a place to go closer.<span class="touch"> Two fingers move and zoom the map.</span></p>${lay.w ? `<h3>Wines</h3><ul class="ls">${regions(s).map(({ r, l }) => line(r.k, { r: r.k }, count(l) || 'Evenings to come', r.col)).join('')}</ul><p class="cap">Each circle sits on one town at the heart of our bottles from that region.</p>` : ''}${lay.p ? `<h3>Paintings</h3><ul class="ls">${pinned.map(k => line(D.art[k].t, { pt: k }, esc(D.art[k].pin.name))).join('')}</ul><p class="cap"><a class="lnk" href="${D.home}paintings/">See all ${a.length} paintings</a></p>` : ''}`;
+      h = `<h2 tabindex="-1">Where it all comes from</h2><p>${lay.w && lay.p ? 'Circles are wines, pictures are paintings. ' : ''}Choose a place to go closer.<span class="touch"> Two fingers move and zoom the map.</span></p>${lay.w ? `<h3>Wines</h3><ul class="ls">${regions(s).map(({ r, l }) => line(r.k, { r: r.k }, count(l) || 'Evenings to come', r.col)).join('')}</ul><p class="cap">Each circle sits on one town at the heart of our bottles from that region.</p>${Object.keys(PALE).length ? `<h3>Not poured yet</h3><div class="cs">${Object.keys(PALE).sort((a, b) => a.localeCompare(b)).map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}` : ''}${lay.p ? `<h3>Paintings</h3><ul class="ls">${pinned.map(k => line(D.art[k].t, { pt: k }, esc(D.art[k].pin.name))).join('')}</ul><p class="cap"><a class="lnk" href="${D.home}paintings/">See all ${a.length} paintings</a></p>` : ''}`;
     } else if (!s.a) {
       const r = Rg[s.r], l = ws(s, w => w.r === s.r), o = l.filter(w => !w.a), as = B.areas.filter(a => a.r === s.r).map(a => ({ a, l: l.filter(w => w.a === a.k) })).filter(x => x.l.length || !lit(s)).sort((x, y) => y.l.length - x.l.length);
       const pic = lay.p && !lit(s) && r.ev.filter(e => D.art[e]).sort((a, b) => (D.ev[a].c === D.cfg.chapters[s.r] ? 0 : 1) - (D.ev[b].c === D.cfg.chapters[s.r] ? 0 : 1) || D.art[b].ok - D.art[a].ok)[0];
@@ -264,7 +280,7 @@
   const crumbs = s => {
     const k0 = keep(s), c = [['Whole map', {}]];
     if (s.g) c.push([D.grapes[s.g], k0]); if (s.e) c.push([D.ev[s.e].t, k0]);
-    if (s.pt) c.push([D.art[s.pt].pin.name, s]); if (s.r) c.push([s.r, { ...k0, r: s.r }]); if (s.a) c.push([Ao[s.a].n, { ...k0, r: s.r, a: s.a }]);
+    if (s.q) c.push([s.q, s]); if (s.pt) c.push([D.art[s.pt].pin.name, s]); if (s.r) c.push([s.r, { ...k0, r: s.r }]); if (s.a) c.push([Ao[s.a].n, { ...k0, r: s.r, a: s.a }]);
     if (s.c || s.v || s.pl) c.push([s.pl || (s.v ? s.v.n : RD[s.r].villages[s.c].n), s]);
     $('.cr').innerHTML = c.map(([n, f], i) => `<button type="button" ${at(f)}${i === c.length - 1 ? ' aria-current="true"' : ''}>${esc(n)}</button>`).join('');
     $('.cr').scrollLeft = 9999;
@@ -324,8 +340,9 @@
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-go],[data-l],[data-z],[data-shut]'); if (!t) return; const d = t.dataset;
+    const t = e.target.closest('[data-go],[data-q],[data-l],[data-z],[data-shut]'); if (!t) return; const d = t.dataset;
     if ('shut' in d) return back();
+    if (d.q) return void quiet(d.q).then(() => { const h = $('h2', pan); if (h) h.focus({ preventScroll: true }); });
     if (d.go) {
       const s = JSON.parse(d.go), key = document.activeElement === t && t.closest('.ah__p');
       go(s).then(() => { if (key) { const h = $('h2', pan); if (h) h.focus({ preventScroll: true }); } });
@@ -340,7 +357,7 @@
   });
   const shut = () => { if (toHash(st) && !Popup.now) back(); };
   addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
-  stage.addEventListener('click', e => { if (!am.moved && !e.target.closest('button,.ao,.co')) shut(); });
+  stage.addEventListener('click', e => { if (!am.moved && !e.target.closest('button,.ao,.co,.pa')) shut(); });
 
   let touched = false;
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { passive: true }));
@@ -363,6 +380,10 @@
     history.replaceState({ visit }, '', location.pathname);
     history.pushState({ visit, step: true }, '', u);
   }
+  pale.then(() => {
+    for (const q in PALE) { const p = S('path', { class: 'pa', d: PALE[q].d, style: '--k:' + D.col['grape-studies'] }, under); p._q = q; p.onclick = () => { if (!am.moved && !stage.classList.contains('in')) quiet(q); }; }
+    if (am.cur && !st.r && !st.pt) { const y = pan.scrollTop, f = pan.contains(document.activeElement); paint(st); am.set(items(st)); am.tidy(am.run ? am.fit(am.want) : am.cur); if (!f && !lit(st)) { panel(st); pan.scrollTop = y; } }
+  });
   await arrive();
   document.documentElement.classList.add('atlas-ready');
   window.CellarAtlas = { get state() { return st; }, get view() { return am.cur; }, wines: W };
