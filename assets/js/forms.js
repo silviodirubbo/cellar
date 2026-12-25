@@ -23,28 +23,21 @@
   const overlays = [signupOverlay, availOverlay, proposeOverlay].filter(Boolean);
   if (!overlays.length) return;
 
-  // ── Dialog helpers: focus, Escape, scroll lock ─────────────
-  let lastTrigger = null;
+  // ── Dialog helpers: focus and scroll lock. popup.js opens and closes ──
+  let trigger = null;       // what the visitor pressed, to give the focus back
 
-  function openModal(overlay, trigger) {
-    lastTrigger = trigger || null;
+  function showModal(overlay) {
     overlay.hidden = false;
     document.body.classList.add('modal-open');
     const target = overlay.querySelector('[data-autofocus]') || overlay.querySelector('.form-input') || overlay.querySelector('.avail-close');
-    if (target) target.focus();
+    if (target) target.focus({ preventScroll: true });
   }
 
-  function closeModal(overlay) {
-    if (!overlay || overlay.hidden) return;
+  function hideModal(overlay) {
     overlay.hidden = true;
     document.body.classList.remove('modal-open');
-    if (lastTrigger && document.contains(lastTrigger)) {
-      // opened from an evening's window, which has closed: back to its tile
-      const room = lastTrigger.closest('dialog');
-      const tile = room && document.querySelector('[data-open="' + room.dataset.for + '"]');
-      (tile || lastTrigger).focus();
-    }
-    lastTrigger = null;
+    if (trigger && !Popup.now && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
+    trigger = null;
   }
 
   // Focus trap: while a dialog is open, Tab and Shift+Tab cycle through
@@ -68,15 +61,13 @@
 
   document.addEventListener('keydown', e => {
     const open = overlays.find(o => !o.hidden);
-    if (!open) return;
-    if (e.key === 'Escape') closeModal(open);
-    else if (e.key === 'Tab') trapTab(e, open);
+    if (open && e.key === 'Tab') trapTab(e, open);
   });
 
   overlays.forEach(o => {
-    o.addEventListener('click', e => { if (e.target === o) closeModal(o); });
+    o.addEventListener('click', e => { if (Popup.outside(e, o)) Popup.close(); });
     const close = o.querySelector('.avail-close');
-    if (close) close.addEventListener('click', () => closeModal(o));
+    if (close) close.addEventListener('click', Popup.close);
   });
 
   // ── Form submit: shows a clear error on a failed or offline
@@ -146,7 +137,7 @@
     byId('signup-next').hidden = !sent;
   }
 
-  function openSignup(btn, trigger) {
+  function openSignup(btn) {
     evening = btn;
     const { title, when, location, cost } = btn.dataset;
     const avail = signupAvail(btn);
@@ -167,7 +158,7 @@
     document.getElementById('signup-tasting-name').textContent = title;
     document.getElementById('signup-tasting-field').value = title;
     setBottleChoice('bring' in btn.dataset);
-    openModal(signupOverlay, trigger);
+    showModal(signupOverlay);
   }
 
   function signupAvail(btn) {
@@ -202,30 +193,51 @@
     byId('signup-share').addEventListener('click', e => Cellar.share(Cellar.link(Cellar.evening(evening)), e.currentTarget));
   }
 
-  function openAvail(slug, title, trigger) {
+  function openAvail(title) {
     document.getElementById('avail-success').hidden = true;
     document.getElementById('avail-tasting-name').textContent = title + ' · availability';
     document.getElementById('avail-tasting-field').value = title;
-    openModal(availOverlay, trigger);
+    showModal(availOverlay);
   }
 
-  function openPropose(trigger) {
+  function openPropose() {
     document.getElementById('propose-success').hidden = true;
-    openModal(proposeOverlay, trigger);
+    showModal(proposeOverlay);
   }
 
-  document.querySelectorAll('.signup-btn').forEach(btn => {
-    btn.addEventListener('click', () => openSignup(btn, btn));
+  const button = (cls, slug) => [...document.querySelectorAll(cls)].find(b => b.dataset.slug === slug);
+  if (signupOverlay) Popup.on('signup', {
+    show(slug) { const b = button('.signup-btn', slug); if (!b) return false; openSignup(b); },
+    hide() { hideModal(signupOverlay); }
   });
-  document.querySelectorAll('.avail-btn').forEach(btn => {
-    btn.addEventListener('click', () => openAvail(btn.dataset.slug, btn.dataset.title, btn));
+  if (availOverlay) Popup.on('avail', {
+    show(slug) { const b = button('.avail-btn', slug); if (!b) return false; openAvail(b.dataset.title); },
+    hide() { hideModal(availOverlay); }
   });
-  document.querySelectorAll('.js-open-propose').forEach(btn => {
-    btn.addEventListener('click', e => {
-      if (btn.tagName === 'A') e.preventDefault();   // stay on this page
-      openPropose(btn);
-    });
+  if (proposeOverlay) Popup.on('propose', {
+    hash: h => h === 'propose' && 'propose:',
+    show: openPropose,
+    hide() { hideModal(proposeOverlay); }
   });
+  Popup.on('join', {        // the address only: it opens one of the others
+    hash(h) {
+      if (h.indexOf('join-') !== 0) return null;
+      const slug = h.slice(5);
+      if (button('.signup-btn', slug)) return 'signup:' + slug;
+      if (button('.avail-btn', slug)) return 'avail:' + slug;
+      // it has already happened: open its details
+      return document.querySelector('dialog[data-for="' + CSS.escape(slug) + '"]') ? 'room:' + slug : null;
+    }
+  });
+
+  const press = (b, key) => b.addEventListener('click', e => {
+    if (b.tagName === 'A') e.preventDefault();   // stay on this page
+    trigger = b;
+    Popup.open(key);
+  });
+  document.querySelectorAll('.signup-btn').forEach(b => press(b, 'signup:' + b.dataset.slug));
+  document.querySelectorAll('.avail-btn').forEach(b => press(b, 'avail:' + b.dataset.slug));
+  document.querySelectorAll('.js-open-propose').forEach(b => press(b, 'propose:'));
 
   // ── Submits ────────────────────────────────────────────────
   const signupForm = document.getElementById('signup-form');
@@ -238,7 +250,7 @@
   if (availForm) availForm.addEventListener('submit', e => {
     e.preventDefault();
     submitForm(e.target, 'avail-success', 'avail-error', () => {
-      setTimeout(() => closeModal(availOverlay), 2500);
+      setTimeout(() => { if (!availOverlay.hidden) Popup.close(); }, 2500);
     });
   });
 
@@ -248,23 +260,4 @@
     submitForm(e.target, 'propose-success', 'propose-error');
   });
 
-  // ── Deep links ─────────────────────────────────────────────
-  function handleHash() {
-    const hash = decodeURIComponent(location.hash.slice(1));
-    if (hash === 'propose') { openPropose(null); return; }
-    if (hash.indexOf('join-') !== 0) return;
-
-    const slug = hash.slice(5);
-    const cssSlug = window.CSS && CSS.escape ? CSS.escape(slug) : slug;
-    const signup = document.querySelector('.signup-btn[data-slug="' + cssSlug + '"]');
-    const avail  = document.querySelector('.avail-btn[data-slug="' + cssSlug + '"]');
-    if (signup) { openSignup(signup, null); return; }
-    if (avail)  { openAvail(slug, avail.dataset.title, null); return; }
-
-    // No dialog for this one (it has already happened): open its details.
-    if (document.getElementById(slug)) location.replace('#' + slug);
-  }
-
-  handleHash();
-  window.addEventListener('hashchange', handleHash);
 })();

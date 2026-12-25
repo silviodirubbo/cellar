@@ -1,6 +1,7 @@
 /* ============================================================
-   site.css: Home, Tastings, Chapters, Paintings and the Atlas. Loaded after
-   main.css, which keeps the base (type, menu, forms) and the other pages.
+   site.css: the look of the site. Loaded after main.css, which keeps the base
+   (type, menu, forms) and the layout of the inner pages; "Inner pages" at the
+   end gives those the same type, buttons, links and colours as the rest.
    A chapter's colour comes in as --c (its `color` in _chapters/).
    ============================================================ */
 body{padding-top:0;overflow-x:clip}
@@ -13,7 +14,7 @@ body{padding-top:0;overflow-x:clip}
 :where(.dir) h1,:where(.dir) h2,:where(.dir) h3,:where(dialog.rd) h2,:where(dialog.rd) h3{font-family:var(--font-serif);font-weight:300;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:0;text-transform:none}
 :where(.dir) p,:where(dialog.rd) p{line-height:1.5}
 .lnk,.src a,.hf a{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
-.dir .btn,.d-tast .btn,dialog.rd .btn{display:inline-block;font:400 1.1rem var(--font-serif);letter-spacing:0;text-transform:none;padding:.7rem 1.6rem;cursor:pointer;border:0;transition:background .2s,color .2s}
+.dir .btn,.d-tast .btn,dialog.rd .btn,:is(.gp,.wines,.filter-panel,.na,.na-empty) .btn{display:inline-block;font:400 1.1rem var(--font-serif);letter-spacing:0;text-transform:none;padding:.7rem 1.6rem;cursor:pointer;border:0;transition:background .2s,color .2s}
 .b1{background:var(--green)!important;color:#fff!important}
 .b1:hover{background:var(--ink)!important}
 .b2{background:#fff!important;color:var(--ink)!important}
@@ -410,7 +411,6 @@ dialog.rd h2:focus{outline:0}
 .only{background:#F0E6CF;padding:.5rem .8rem;color:var(--ink)!important}.note{border-left:4px solid var(--gold);padding-left:.8rem}
 .touch{display:none}
 .ah__p section{border-top:1px solid var(--rule)}
-.gp .b1{font:400 1.1rem var(--font-serif);letter-spacing:0;text-transform:none;padding:.7rem 1.6rem}
 @media(pointer:coarse){.touch{display:inline}}
 
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles--up{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -434,3 +434,124 @@ dialog.rd h2:focus{outline:0}
 .pth .pdots{flex-wrap:nowrap;gap:3px}
 .o.pin>span{background:#FDFCFAeb;padding:.1rem .4rem .15rem;text-shadow:none}
 .o.pin{z-index:2}
+
+/* ── A bottle's details, kept open by a tap (wines.js) ────── */
+.wine.is-shut:not(.is-open) .wine__more{opacity:0!important;visibility:hidden!important}
+.wine__more .wine__x{display:none!important}
+.wine.is-open .wine__more .wine__x{display:block!important;position:static;align-self:flex-end;margin:0!important;font:400 1rem var(--font-serif);color:var(--ink)}
+.ah__p>.x{color:var(--ink);position:sticky;top:0;margin:0 0 -2.6rem auto!important}
+.ah__p>.x~h2{padding-right:5.5rem}
+
+/* ============================================================
+   INNER PAGES: Wines, Grapes, one grape, one chapter, the night after
+   Shared rules first; what one page needs for itself comes last.
+   ============================================================ */
+:root{--container:1180px}
+.container{padding:0 clamp(1.1rem,3vw,2rem)}
+main .container p{font-weight:400}
+
+/* small text: the serif at reading size, never small capitals */
+main :is(.back,.section-label,.map-note,.wine-count,.wine__prod,.wine__vint,.wine__label-colour,.wine__more-where,.wine__more-label,.wine__more-date,.wine__more-tastings time,.wine-filter__label,.wine-filter__more,.wine-active__tok,.chip,.chip-group__label,.filter-toggle,.filter-toggle__label,.ways small,.gi small,.gl small,.gr__h span,.nl time,.nl span,.nextp small,.st__l small,.ep small,.ep small time,.go small,.go i,.lr__b small,.art figcaption,.art__l,.na-label,.na-date,.na-art figcaption,.na-bottle__meta,.wine-line__detail,.wine-line__vintage){font-family:var(--font-serif);font-weight:400;font-size:1rem;line-height:1.35;letter-spacing:0;text-transform:none}
+main :is(.map-note,.wine-count,.wine__prod,.wine__vint,.gi small,.gl small,.gr__h span,.nl time,.nl span,.nextp small,.st__l small,.ep small,.ep small time,.go small,.go i,.art figcaption,.na-label,.na-date,.na-art figcaption,.na-bottle__meta){color:var(--ink-mid)}
+main :is(.section-label,.na-label){font-size:1.1rem}
+main .section-label::after{display:none}
+
+/* headings */
+main :is(.sub,.ep h2,.gr__h h3,.gi__t b,.nextp){font-weight:300;letter-spacing:0;line-height:1.1}
+main :is(.sub,.ep h2){font-size:2.2rem}
+main :is(.gr__h h3,.gi__t b,.nextp){font-size:1.9rem}
+
+/* links: ink, underlined; the back link too */
+div.lnk{text-decoration:none!important;padding:0;gap:.6rem 1.6rem;margin:1rem 0 0}
+main :is(.back,.lnk a,.gl a,.gr__h a,.go a,.wine__more-link,.wine__more-tastings a,.na-links a){font-family:var(--font-serif);font-weight:400;font-size:1.08rem;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--ink);border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;background:none}
+main :is(.back,.lnk a,.gl a,.gr__h a,.go a):hover{color:var(--ink);text-decoration-thickness:2px}
+main .back{padding:.5rem 0;margin:0 0 .6rem}
+main .wine__more :is(a,.wine__more-link){color:var(--warm-white)}
+
+/* buttons and filters: square, as on Paintings and Tastings */
+main :is(.filter-toggle,.wine-shuffle.filter-toggle){border:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font-size:1.08rem;padding:.45rem 1.1rem}
+main :is(.filter-toggle,.wine-shuffle.filter-toggle):hover{background:#F0E6CF;color:var(--ink);border-color:var(--ink)}
+main .wine-shuffle.filter-toggle{background:var(--green);border-color:var(--green);color:#fff}
+main .filter-toggle__label{font-size:1.08rem}
+main :is(.chip,.wine-active__tok){border:1px solid #cfc8bb;border-radius:0;background:#fff;color:var(--ink);font-size:1.02rem;padding:.35rem .75rem}
+main :is(.chip,.wine-active__tok):hover{border-color:var(--ink);background:#F0E6CF;color:var(--ink)}
+main :is(.chip--active,.chip--active:hover){background:var(--ink);border-color:var(--ink);color:#fff}
+main .wine-active__tok::after{font-size:1rem;color:inherit}
+main .chip__n{color:inherit;opacity:.75}
+main :is(.wine-filter__label,.chip-group__label){color:var(--ink);font-size:1.08rem}
+main .chip-group__count{color:var(--ink-mid)}
+main .filter-panel__title{font-style:normal;font-size:1.9rem}
+
+/* maps in the colour of their chapter */
+.map .map-n,.map .map-e text,.map .map-tw{font-family:var(--font-serif);font-weight:600}
+.map .map-n,.map .map-e text{font-variant-numeric:lining-nums}
+.map .map-tw{fill:var(--ink-mid)}
+.st :is(.map-num,.map-dot,.map-p){fill:var(--c);fill-opacity:1}
+.st .map-lead{stroke:var(--c)}
+.st .map-e--next .map-num{fill:var(--warm-white);stroke:var(--c)}
+.st .map-e--next text{fill:var(--c)}
+
+/* lists of evenings */
+main :is(.st__l a,.nl b){font-size:1.12rem;font-weight:400;color:var(--ink)}
+main :is(.st__l a,.nl a:hover b):hover,.nl a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--ink)}
+.st__l li::before,.st__l .un::before{font-family:var(--font-serif);font-size:1.12rem;color:var(--c)}
+
+/* Wines */
+.ways .on{border-color:var(--ink)}
+.wine-search{font-size:1.15rem}
+:is(.wine__label-colour,.wine__more-where)::first-letter{text-transform:uppercase}
+main .wine__name{font-size:1.25rem;line-height:1.2}
+main .wine__more-app{font-size:1.2rem}
+main .wine__more-blend{font-size:1rem;color:#F7F5F0}
+main :is(.wine__more-where,.wine__more-label,.wine__more-date,.wine__more-tastings time){color:#cfcac2}
+.wine-active-row .btn{padding:.35rem .75rem;background:none;text-decoration:underline;text-underline-offset:4px;border:0}
+
+/* Grapes */
+.gi__n{color:var(--ink)}
+.gi__r:hover b{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.gp{padding-top:0}
+.gp>.ph{padding-top:calc(var(--nh) + 1.2rem);padding-bottom:2.4rem;margin-bottom:2.6rem}
+.gp .gp__h{margin:0}
+.gp h1{font-size:clamp(2.8rem,6vw,4.4rem);line-height:1.05}
+.gp h1 em{font-style:normal;font-size:.45em;color:var(--ink-mid)}
+.gp__m{border:0}
+.gp__w{color:var(--ink)}
+.gl b{font-weight:600}
+.gl em{font-size:1.08rem;color:var(--ink)}
+.gl i,.gl em,.st em{font-style:normal}
+
+/* One chapter: its colour, as on the Chapters page */
+.st{padding-top:calc(var(--nh) + 1rem)}
+.st__p{max-width:none}
+.st__p .art{position:relative}
+.st__p .art img{height:min(62svh,600px)}
+.st__p figcaption{max-width:1180px;margin:0 auto;padding:.6rem clamp(1.1rem,3vw,2rem) .8rem}
+main .art__l{padding:.7rem 1.6rem;font-size:1.1rem;color:var(--ink)}
+.art__a:hover .art__l{background:#F0E6CF;color:var(--ink)}
+.st__h{max-width:none;margin:0;padding:2.2rem 0;background:var(--c);color:#fff;text-align:left}
+.st__h .section-label{color:#fff;justify-content:flex-start;margin:0 0 .4rem}
+.st__h h1{font-size:clamp(2.8rem,6vw,4.4rem);line-height:1.05;letter-spacing:0;color:#fff}
+.st__h .st__o{color:#fff;font-size:1.2rem;margin:.7rem 0 1.1rem;max-width:44rem}
+.st__h .pdots i{width:14px;height:14px}
+.st__h .cb__n{color:#fff;font-size:1.15rem;margin:.4rem 0 0}
+.st__m{margin:2.8rem 0}
+.st__map .map{border:0}
+.ep{border-top:4px solid var(--c)}
+.ep__n{font-style:normal;color:var(--c)}
+.go{background:#E8D9B5;border:0;padding:1.4rem 1.6rem 1.6rem;margin-top:1rem}
+.go a{width:fit-content}
+
+@media(max-width:768px){
+  main :is(.back,.lnk a,.gl a,.gr__h a,.go a){padding:.4rem 0}
+  main .wine-active__tok{padding:0 1rem}
+}
+@media(max-width:700px){
+  main :is(.sub,.ep h2){font-size:1.9rem}
+  main :is(.gr__h h3,.gi__t b,.nextp){font-size:1.6rem}
+  .gp h1 em{display:block;margin-top:.3rem}
+  .st__p .art img{height:40svh}
+  .gp__m,.st__map .map,.st__map svg{margin:0 calc(50% - 50vw);width:100vw}
+  .st__h{padding:1.5rem 0 1.7rem}
+  .st__h .st__o{font-size:1.15rem}
+  .go{margin-left:-.4rem;margin-right:-.4rem}
+}

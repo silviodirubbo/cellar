@@ -111,8 +111,8 @@ permalink: /wines/
               </li>
               {% endfor %}
             </ul>
-            <a class="wine__more-link" href="{{ '/atlas/' | relative_url }}#{{ w.region | slugify: 'latin' }}/{{ w.appellation | slugify: 'latin' }}" aria-label="{{ w.producer | escape }}, {{ w.name | escape }} on the Atlas">On the Atlas →</a>
-            {% if w.url %}<a class="wine__more-link" href="{{ w.url }}" target="_blank" rel="noopener" aria-label="Read more about {{ w.producer | escape }} (opens another site)">Read more ↗</a>{% endif %}
+            <a class="wine__more-link" href="{{ '/atlas/' | relative_url }}#{{ w.region | slugify: 'latin' }}/{{ w.appellation | slugify: 'latin' }}" aria-label="{{ w.producer | escape }}, {{ w.name | escape }} on the Atlas">On the Atlas</a>
+            {% if w.url %}<a class="wine__more-link" href="{{ w.url }}" target="_blank" rel="noopener" aria-label="Read more about {{ w.producer | escape }} (opens another site)">Read more</a>{% endif %}
           </div>
         </div>
 

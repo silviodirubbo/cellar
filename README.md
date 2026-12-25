@@ -40,7 +40,7 @@ _layouts/               - chapter, default, presentation, and story layouts
 _includes/              - nav, footer, chapter progress, story/ slide partials
 assets/css/main.css     - full site styles (fonts.css: the self-hosted @font-face rules)
 assets/fonts/           - Cormorant Garamond and DM Mono, woff2, latin and latin-ext
-assets/js/              - main.js (site-wide), forms.js (dialogs), wines.js (Wines page), supabase.js (reserved)
+assets/js/              - popup.js (opens and closes every popup, through the browser history), main.js (site-wide), rooms.js (evening and painting windows), forms.js (dialogs), wines.js (Wines page), supabase.js (reserved)
 scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, map drawings, night-after blocks and pages, Story renderer
 tools/calendar-sync/    - Google Apps Script that sends invite counts to GitHub (not built into the site; setup in its README)
 wines/                  - wine grid with filters (`/wines/?region=Loire` arrives filtered), the grapes (grapes.html) and the old map address (map.html), which forwards to the Atlas
@@ -111,7 +111,7 @@ A wine lands on its appellation by the name in `appellation`. A pin marks a vill
 
 ### Colours and styles
 
-`assets/css/main.css` holds the base, the menu, the forms and the older pages; `assets/css/site.css`, loaded after it, holds Home, Tastings, Chapters, Paintings and the Atlas. Each chapter's colour is the `color` in its `_chapters/` file.
+`assets/css/main.css` holds the base, the menu, the forms and the older pages; `assets/css/site.css`, loaded after it, holds the look of every page: Home, Tastings, Chapters, Paintings, the Atlas, and the shared type, buttons, links and colours of the inner pages (Wines, Grapes, one chapter). Each chapter's colour is the `color` in its `_chapters/` file.
 
 ### Going back to the site of 25 December 2026
 

@@ -34,8 +34,11 @@
   if (!grid) return;
 
   // Random order on load (Fisher-Yates over every card), moved in one go
-  let cards = Array.from(grid.querySelectorAll('.wine'));
-  for (let i = cards.length - 1; i > 0; i--) {
+  // Coming back to the page, the visitor finds the order they left.
+  const dealt = Array.from(grid.querySelectorAll('.wine'));
+  const held = Popup.back && Popup.back.wines && Popup.back.wines.order.length === dealt.length ? Popup.back.wines : null;
+  let cards = held ? held.order.map(i => dealt[i]) : dealt.slice();
+  if (!held) for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [cards[i], cards[j]] = [cards[j], cards[i]];
   }
@@ -240,9 +243,6 @@
     toggleLbl.textContent = active.length ? 'Filter · ' + active.length : 'Filter';
     toggleEl.classList.toggle('filter-toggle--active', active.length > 0);
     doneEl.textContent = shown === 1 ? 'Show 1 wine' : 'Show ' + shown + ' wines';
-
-    // A card that got filtered out must not stay open on touch screens.
-    cards.forEach(c => { if (c.hidden) c.classList.remove('is-open'); });
   }
 
   // ── Events ──────────────────────────────────────────────────
@@ -281,35 +281,46 @@
     toggleEl.classList.toggle('filter-toggle--open', open);
     document.body.classList.toggle('filter-open', open);
   }
-  toggleEl.addEventListener('click', e => {
-    e.stopPropagation();
-    setPanel(panelEl.hidden);
+  toggleEl.addEventListener('click', () => { if (panelEl.hidden) Popup.open('filter:'); else Popup.close(); });
+  Popup.on('filter', {
+    light: true,
+    inside: t => panelEl.contains(t) || toggleEl.contains(t),
+    show() { setPanel(true); },
+    hide() { setPanel(false); if (!Popup.now) toggleEl.focus({ preventScroll: true }); }
   });
-  closeEl.addEventListener('click', () => { setPanel(false); toggleEl.focus(); });
-  doneEl.addEventListener('click', () => { setPanel(false); toggleEl.focus(); });
-  document.addEventListener('click', e => {
-    if (panelEl.hidden) return;
-    if (!panelEl.contains(e.target) && !toggleEl.contains(e.target)) setPanel(false);
-  });
+  closeEl.addEventListener('click', Popup.close);
+  doneEl.addEventListener('click', Popup.close);
 
-  // Touch screens have no hover: a tap opens a bottle's details, a tap
-  // elsewhere closes them. Links inside the details work as usual.
-  const canHover = window.matchMedia('(hover: hover)').matches;
-  if (!canHover) {
-    grid.addEventListener('click', e => {
-      if (e.target.closest('.wine__more a')) return;
-      const card = e.target.closest('.wine');
-      cards.forEach(c => { if (c !== card) c.classList.remove('is-open'); });
-      if (card) card.classList.toggle('is-open');
+  // A bottle's details show on hover; a tap or a click keeps them open, with
+  // a button to close them. Links inside work as usual.
+  Popup.on('wine', {
+    light: true,
+    inside: t => !!t.closest('.wine.is-open'),
+    show(i) {
+      const card = dealt[i];
+      if (!card || card.hidden) return false;
+      card.classList.remove('is-shut');
+      card.classList.add('is-open');
+    },
+    hide(i) {
+      const card = dealt[i];
+      card.classList.remove('is-open');
+      card.classList.add('is-shut');        // even with the pointer still on it
+    }
+  });
+  dealt.forEach((card, i) => {
+    const tile = card.querySelector('.wine__tile'), x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'x wine__x';
+    x.textContent = 'Close';
+    x.addEventListener('click', e => { e.stopPropagation(); tile.focus({ preventScroll: true }); Popup.close(); });
+    card.querySelector('.wine__more').prepend(x);
+    tile.addEventListener('click', e => { if (!e.target.closest('a')) Popup.open('wine:' + i); });
+    tile.addEventListener('keydown', e => {
+      if (e.target === tile && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); Popup.open('wine:' + i); }
     });
-    document.addEventListener('click', e => {
-      if (!e.target.closest('.wine')) cards.forEach(c => c.classList.remove('is-open'));
-    });
-  }
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    cards.forEach(c => c.classList.remove('is-open'));
-    if (!panelEl.hidden) { setPanel(false); toggleEl.focus(); }
+    tile.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') card.classList.remove('is-shut'); });
+    tile.addEventListener('focusout', () => card.classList.remove('is-shut'));
   });
 
   // ── Shuffle ─────────────────────────────────────────────────
@@ -369,7 +380,6 @@
     const id = ++run;
     // an interrupted cross-fade still applies its order, so no click is lost
     if (pending) { const p = pending; pending = null; p(); }
-    cards.forEach(c => c.classList.remove('is-open'));
     const animate = canAnimate;
     const gentle = reduceMotion.matches;
 
@@ -470,5 +480,11 @@
   new URLSearchParams(location.search).forEach((v, k) => {
     if (labels[k] && v in labels[k]) state[k] = v;
   });
+  if (held) {
+    GROUPS.forEach(g => { state[g.key] = held.state[g.key] in (labels[g.key] || {}) ? held.state[g.key] : null; });
+    searchEl.value = held.text;
+    state.q = fold(held.text.trim());
+  }
   apply();
+  Popup.keep(() => ({ wines: { order: cards.map(c => dealt.indexOf(c)), state, text: searchEl.value } }));
 })();

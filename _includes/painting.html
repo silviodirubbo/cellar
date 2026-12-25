@@ -6,6 +6,6 @@
 <figure class="art {{ include.class }}">
   {% if paint %}<a class="art__a" href="{{ '/paintings/' | relative_url }}#{{ include.slug }}">{% endif %}
   <img src="{{ cover_src }}" alt="{% if paint %}{{ paint.title | escape }}, {{ paint.artist | escape }}{% endif %}" width="{{ cover_w }}" height="{{ cover_h }}"{% unless include.eager %} loading="lazy"{% endunless %}>
-  {% if paint %}<span class="art__l">Look closer →</span></a>
+  {% if paint %}<span class="art__l">Look closer</span></a>
   <figcaption><em>{{ paint.title }}</em>, {{ paint.artist }}</figcaption>{% endif %}
 </figure>

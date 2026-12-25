@@ -14,16 +14,16 @@ layout: default
 {% for t in items %}{% if t.status == "past" %}{% assign ch_poured = ch_poured | concat: t.wines %}{% elsif t.wines %}{% assign ch_coming = ch_coming | concat: t.wines %}{% endif %}{% endfor %}
 {% assign ch_wines = ch_poured | concat: ch_coming %}
 
-<article class="st" style="--chapter-accent: {{ chapter.color }};">
+<article class="st" style="--chapter-accent: {{ chapter.color }}; --c: {{ chapter.color }};">
   <div class="container"><a class="back" href="{{ '/chapters/' | relative_url }}">← Chapters</a></div>
   {% if chapter.painting %}<div class="st__p">{% include painting.html slug=chapter.painting eager=true %}</div>{% endif %}
-  <div class="container">
-    <header class="st__h{% unless chapter.painting %} st__h--plain{% endunless %}">
+  <header class="st__h"><div class="container">
       <span class="section-label">{% if chapter.state == "ongoing" %}Alongside the chapters{% else %}Chapter {{ chapter.numeral }}{% endif %} · {{ chapter.state | capitalize }}</span>
       <h1>{{ chapter.title }}</h1>
       <p class="st__o">{{ chapter.blurb }}</p>
-      {% include chapter-progress.html held=held total=total %}
-    </header>
+      {% include dots.html chapter=chapter %}<p class="cb__n">{{ held }} of {{ total }} poured</p>
+  </div></header>
+  <div class="container">
 
     <section class="st__m{% if chapter.slug == 'loire' %} st__m--wide{% endif %}">
       <div class="st__map">
@@ -53,12 +53,12 @@ layout: default
         <h2>{{ t.title }}</h2>
         {% include tasting-description.html tasting=t class="ep__d" %}
         <div class="lnk">
-          {% unless t.status == "past" %}<a href="{{ '/tastings/' | relative_url }}#join-{{ t.slug }}">{% if t.date_tbd %}My availability{% else %}I'm coming{% endif %} →</a>{% endunless %}
-          {% if t.slides %}<a href="{{ '/tastings/' | append: t.slug | append: '/' | relative_url }}">Presentation →</a>{% endif %}
-          {% if paint %}<a href="{{ '/paintings/' | relative_url }}#{{ t.slug }}">Look closer →</a>{% endif %}
+          {% unless t.status == "past" %}<a href="{{ '/tastings/' | relative_url }}#join-{{ t.slug }}">{% if t.date_tbd %}My availability{% else %}I'm coming{% endif %}</a>{% endunless %}
+          {% if t.slides %}<a href="{{ '/tastings/' | append: t.slug | append: '/' | relative_url }}">Presentation</a>{% endif %}
+          {% if paint %}<a href="{{ '/paintings/' | relative_url }}#{{ t.slug }}">Look closer</a>{% endif %}
           {% include night-after-ready.html slug=t.slug %}
-          {% if recap %}<a href="{{ '/tastings/' | append: t.slug | append: '/night-after/' | relative_url }}">The night after →</a>{% endif %}
-          <a href="{{ '/tastings/' | relative_url }}#{{ t.slug }}">On the calendar →</a>
+          {% if recap %}<a href="{{ '/tastings/' | append: t.slug | append: '/night-after/' | relative_url }}">The night after</a>{% endif %}
+          <a href="{{ '/tastings/' | relative_url }}#{{ t.slug }}">On the calendar</a>
         </div>
       </div>
       {% if cover_src or bottles.size > 0 %}
@@ -90,7 +90,7 @@ layout: default
       {% capture gg %}{% assign grapes = site.grapes | sort: "order" %}{% for g in grapes %}{% include grape-wines.html wines=ch_wines grape=g.title %}{% if gw.size > 0 %}<a href="{{ g.url | relative_url }}">{{ g.title }} <i>{{ gw.size }}</i></a>{% endif %}{% endfor %}{% endcapture %}
       {% if gg contains "<a" %}<div><small>Grapes in this chapter</small>{{ gg }}</div>{% endif %}
       <div><small>On the map</small>{% if chapter.slug == "alsace" %}<a href="{{ '/atlas/' | relative_url }}#alsace">Alsace</a>{% elsif regions.size > 0 and regions.size < 4 %}{% for r in regions %}<a href="{{ '/atlas/' | relative_url }}#{{ r | slugify: 'latin' }}">{{ r }}</a>{% endfor %}{% else %}<a href="{{ '/atlas/' | relative_url }}">All regions</a>{% endif %}</div>
-      <div><small>Next chapter</small><a href="{{ nx.url | relative_url }}">{{ nx.title }} →</a></div>
+      <div><small>Next chapter</small><a href="{{ nx.url | relative_url }}">{{ nx.title }}</a></div>
     </nav>
   </div>
 </article>

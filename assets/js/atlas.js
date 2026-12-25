@@ -20,7 +20,7 @@
   const get = async f => { const r = await fetch(`${D.at}${f}?v=${D.v}`); if (!r.ok) throw new Error(f); return r.json(); };
   // the list of regions is for browsers without JavaScript: its ids would pull the page down
   $$('section', pan).forEach(s => s.removeAttribute('id'));
-  if (location.hash) { scrollTo(0, 0); addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }), { once: true }); }
+  if (location.hash && !Popup.back) { scrollTo(0, 0); addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }), { once: true }); }
   let B;
   try { B = await get('base.json'); } catch (e) { return; }      // the list of regions stays on the page
   const K = 68.8, X = l => l * K, Y = l => -l * 100;
@@ -97,7 +97,16 @@
     const c = RD[r.k].areas[a].v.find(c => slug(RD[r.k].villages[c].n) === p[2]);
     return c ? { ...s, c } : s;
   };
-  const write = push => { const h = toHash(st), u = h ? '#' + h : location.pathname; if (location.hash.slice(1) !== h) history[push ? 'pushState' : 'replaceState'](null, '', u); };
+  /* Each step of the map is a step in the browser history, and each step keeps
+     exactly what was on the screen: the zoom, the layers, the scroll. Close, Esc,
+     a tap on the empty map and Back are the same: one step back. */
+  const mark = () => { if (am.cur) history.replaceState({ ...history.state, at: am.run ? am.want : am.edges(), lay: { ...lay }, y: Math.round(scrollY) }, ''); };
+  const write = push => {
+    const h = toHash(st), u = h ? '#' + h : location.pathname;
+    if (location.hash.slice(1) !== h) history[push ? 'pushState' : 'replaceState']({ visit: history.state.visit, step: push || history.state.step }, '', u);
+    mark();
+  };
+  const back = () => { if (history.state && history.state.step) history.back(); else go({}); };
 
   /* ---- drawing ---- */
   const pad = (b, f, min = .035) => { const [x0, x1, y0, y1] = b, w = Math.max(x1 - x0, min / .688) * (1 + f), h = Math.max(y1 - y0, min) * (1 + f), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; return [cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2]; };
@@ -105,6 +114,7 @@
     constructor(el) { this.el = el; this.svg = $('svg', el); this.m = $('.m', el); this.ov = $('.ov', el); this.items = []; new ResizeObserver(() => { if (this.want) { this.draw(this.fit(this.want)); this.tidy(); } }).observe(el); }
     fit([a, b, c, d]) { const w = this.el.clientWidth || 1, h = this.el.clientHeight || 1, x0 = X(a), x1 = X(b), y0 = Y(d), y1 = Y(c), k = Math.max((x1 - x0) / w, (y1 - y0) / h), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; return [cx - w * k / 2, cy - h * k / 2, w * k, h * k]; }
     draw(v) { this.cur = v; this.svg.setAttribute('viewBox', v.map(n => n.toFixed(4)).join(' ')); const k = this.el.clientWidth / v[2]; for (const i of this.items) i.e.style.transform = `translate(${((i.x - v[0]) * k + (i.dx || 0)).toFixed(1)}px,${((i.y - v[1]) * k + (i.dy || 0)).toFixed(1)}px)`; }
+    edges() { const v = this.cur; return [v[0] / K, (v[0] + v[2]) / K, -(v[1] + v[3]) / 100, -v[1] / 100]; }
     set(items) {
       this.ov.textContent = '';
       this.items = items.map(o => {
@@ -142,10 +152,11 @@
       });
     }
     go(view) {
-      this.want = view; const to = this.fit(view); this.tidy(to); cancelAnimationFrame(this.f);
+      this.want = view; const to = this.fit(view); this.tidy(to); cancelAnimationFrame(this.f); this.run = false;
       if (!this.cur || still() || this.cur.every((n, i) => Math.abs(n - to[i]) < 1e-4)) return this.draw(to);
       const from = this.cur, ms = phone() ? 850 : 1400, t0 = performance.now(), z0 = Math.log(from[2]), z1 = Math.log(to[2]), c = v => [v[0] + v[2] / 2, v[1] + v[3] / 2], [ax, ay] = c(from), [bx, by] = c(to), ar = to[3] / to[2];
-      const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / ms)), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, w = Math.exp(z0 + (z1 - z0) * e), m = Math.abs(from[2] - to[2]) < from[2] * .02 ? e : (w - from[2]) / (to[2] - from[2]), x = ax + (bx - ax) * m, y = ay + (by - ay) * m; this.draw(p < 1 ? [x - w / 2, y - w * ar / 2, w, w * ar] : to); if (p < 1) this.f = requestAnimationFrame(step); };
+      this.run = true;
+      const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / ms)), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, w = Math.exp(z0 + (z1 - z0) * e), m = Math.abs(from[2] - to[2]) < from[2] * .02 ? e : (w - from[2]) / (to[2] - from[2]), x = ax + (bx - ax) * m, y = ay + (by - ay) * m; this.draw(p < 1 ? [x - w / 2, y - w * ar / 2, w, w * ar] : to); if (p < 1) this.f = requestAnimationFrame(step); else this.run = false; };
       this.f = requestAnimationFrame(step);
     }
   }
@@ -248,7 +259,7 @@
         h = `<h2 tabindex="-1">${esc(n)}</h2><p>${s.pl ? 'A place with its own outline in' : 'A village in'} ${esc(a.n)}</p>${here.length || lone ? `${here.length && !s.pl ? `<p class="note">The pin is the village, not the vineyard. ${esc([...new Set(here.map(w => w.at.k))].join('. '))}.</p>` : ''}<h3>${(lone ? l : here).length > 1 ? 'Bottles' : 'Bottle'}</h3>${bottles(lone ? l : here)}` : `${l.length ? `<p>None of our bottles names this village. These come from the same appellation.</p>${bottles(l)}` : ''}`}<p><button type="button" class="lnk" ${at({ ...k0, r: s.r, a: s.a })}>Back to ${esc(a.n)}</button></p>`;
       } else h = `<h2 tabindex="-1">${esc(a.n)}</h2><p>${esc(s.r)}. ${count(l) || 'Not poured yet'}</p>${only(s)}${l.length ? `<h3>${l.length > 1 ? 'Bottles' : 'Bottle'}</h3>${bottles(l)}` : ''}${pl.length || Q.length ? `<h3>Closer still</h3><div class="cs">${pl.map(p => `<button type="button" ${at({ ...k0, r: s.r, a: s.a, pl: p })}>${esc(p)}, outline</button>`).join('')}${Q.map(p => `<button type="button" ${at({ ...k0, r: s.r, a: s.a, v: p.at })}>${esc(p.at.n)}, village, ${n_(p.l)}</button>`).join('')}</div>` : ''}<h3>${vs.length > 1 ? 'Villages' : 'Village'}</h3><div class="cs">${vs.slice(0, 14).map(c => `<button type="button" ${at({ ...k0, r: s.r, a: s.a, c })}>${esc(V[c].n)}</button>`).join('')}</div>${vs.length > 14 ? `<p class="cap">And ${vs.length - 14} more on the map.</p>` : ''}${l.length ? `<h3>Evenings</h3>${evenings([...new Set(l.flatMap(w => w.ev))])}` : ''}`;
     }
-    pan.innerHTML = h; pan.style.setProperty('--c', s.r ? Rg[s.r].col : s.pt ? D.col[D.ev[s.pt].c] : 'var(--ink)'); pan.scrollTop = 0;
+    pan.innerHTML = (toHash(s) ? '<button type="button" class="x" data-shut>Close</button>' : '') + h; pan.style.setProperty('--c', s.r ? Rg[s.r].col : s.pt ? D.col[D.ev[s.pt].c] : 'var(--ink)'); pan.scrollTop = 0;
   };
   const crumbs = s => {
     const k0 = keep(s), c = [['Whole map', {}]];
@@ -261,19 +272,20 @@
   };
 
   /* ---- moving ---- */
-  const show = (s, move) => { st = s; paint(s); am.set(items(s)); crumbs(s); panel(s); if (move) am.go(view(s)); else am.tidy(); };
+  const show = (s, move, exact) => { st = s; paint(s); am.set(items(s)); crumbs(s); panel(s); if (move) am.go(exact || view(s)); else am.tidy(); };
   let turn = 0;
-  const go = async (s, push = true) => {
+  const go = async (s, push = true, exact) => {
+    if (push) mark();
     const mine = ++turn, r = s.r && Rg[s.r].deep && !RD[s.r] && s.r;
     for (const k in s) if (s[k] === undefined) delete s[k];
-    if (r) { if (!s.a) show(s, 1); try { await load(r); } catch (e) { if (s.a) s = { ...keep(s), r }; } if (mine !== turn) return; if (!RD[r]) { show(s, 1); return; } if (s.a) show(s, 1); else { st = s; paint(s); } }
-    else show(s, 1);
+    if (r) { if (!s.a) show(s, 1, exact); try { await load(r); } catch (e) { if (s.a) s = { ...keep(s), r }; } if (mine !== turn) return; if (!RD[r]) { show(s, 1); return; } if (s.a) show(s, 1, exact); else { st = s; paint(s); } }
+    else show(s, 1, exact);
     write(push);
     if (phone() && s.r && push) { const y = $('.ah').getBoundingClientRect().top + scrollY - $('.nav').offsetHeight; if (scrollY > y + 60) scrollTo({ top: y, behavior: still() ? 'auto' : 'smooth' }); }
   };
   /* free zoom: the wheel, two fingers, a drag or the buttons. Where you land sets the level */
   const settle = () => {
-    const v = am.cur; am.want = [v[0] / K, (v[0] + v[2]) / K, -(v[1] + v[3]) / 100, -v[1] / 100];
+    const v = am.cur; am.want = am.edges(); am.run = false; mark();
     const cx = v[0] + v[2] / 2, cy = v[1] + v[3] / 2, pt = new DOMPoint(cx * 1000, cy * 1000), wide = (s, f) => v[2] > am.fit(view(s))[2] * f, k0 = keep(st);
     let s = { ...st };
     if (s.pt && wide(s, 1.6)) s = {};
@@ -290,7 +302,7 @@
     const land = () => { if (mine === turn) { show(s, 0); write(false); } };
     if (s.r && Rg[s.r].deep && !RD[s.r]) load(s.r).then(land, () => {}); else land();
   };
-  const zoomAt = (f, px, py) => { cancelAnimationFrame(am.f); const v = am.cur, w = Math.min(3400, Math.max(1.1, v[2] * f)), k = w / v[2]; am.draw([v[0] + v[2] * (px / stage.clientWidth) * (1 - k), v[1] + v[3] * (py / stage.clientHeight) * (1 - k), w, v[3] * k]); };
+  const zoomAt = (f, px, py) => { cancelAnimationFrame(am.f); am.run = false; const v = am.cur, w = Math.min(3400, Math.max(1.1, v[2] * f)), k = w / v[2]; am.draw([v[0] + v[2] * (px / stage.clientWidth) * (1 - k), v[1] + v[3] * (py / stage.clientHeight) * (1 - k), w, v[3] * k]); };
   let tm; const later = () => { clearTimeout(tm); tm = setTimeout(settle, 220); };
   stage.addEventListener('wheel', e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .004), e.clientX - r.left, e.clientY - r.top); later(); }, { passive: false });
   // two fingers belong to the map, one finger scrolls the page
@@ -304,7 +316,7 @@
     if (e.pointerType === 'touch' && F.size < 2) return;
     const m = mid(), r = stage.getBoundingClientRect(); sx += Math.abs(m[0] - last[0]) + Math.abs(m[1] - last[1]) + Math.abs(m[2] - last[2]);
     if (sx < 5) return;
-    am.moved = true; stage.classList.add('drag'); cancelAnimationFrame(am.f);
+    am.moved = true; stage.classList.add('drag'); cancelAnimationFrame(am.f); am.run = false;
     const v = am.cur, k = v[2] / stage.clientWidth; am.draw([v[0] - (m[0] - last[0]) * k, v[1] - (m[1] - last[1]) * k, v[2], v[3]]);
     if (m[2] && last[2]) zoomAt(last[2] / m[2], m[0] - r.left, m[1] - r.top); last = m;
   });
@@ -312,21 +324,45 @@
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-go],[data-l],[data-z]'); if (!t) return; const d = t.dataset;
+    const t = e.target.closest('[data-go],[data-l],[data-z],[data-shut]'); if (!t) return; const d = t.dataset;
+    if ('shut' in d) return back();
     if (d.go) {
       const s = JSON.parse(d.go), key = document.activeElement === t && t.closest('.ah__p');
       go(s).then(() => { if (key) { const h = $('h2', pan); if (h) h.focus({ preventScroll: true }); } });
     } else if (d.l) {
       lay[d.l] = !lay[d.l]; if (!lay.w && !lay.p) lay[d.l === 'w' ? 'p' : 'w'] = true;
       $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', lay[b.dataset.l]));
-      if (!lay.w && (st.r || lit(st))) go({}); else show(st, 0);
+      if (!lay.w && (st.r || lit(st))) go({}); else { show(st, 0); mark(); }
     } else {
       const f = d.z > 0 ? .55 : 1.8, w = stage.clientWidth / 2, h = stage.clientHeight / 2;
       if (still()) { zoomAt(f, w, h); settle(); } else { let i = 0; const step = () => { zoomAt(Math.pow(f, 1 / 12), w, h); if (++i < 12) requestAnimationFrame(step); else settle(); }; step(); }
     }
   });
-  const arrive = async () => { const s = await fromHash(); if (s.pt) lay.p = true; else if (s.r || lit(s)) lay.w = true; $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', lay[b.dataset.l])); await go(s, false); };
-  addEventListener('popstate', arrive); addEventListener('hashchange', arrive);
+  const shut = () => { if (toHash(st) && !Popup.now) back(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  stage.addEventListener('click', e => { if (!am.moved && !e.target.closest('button,.ao,.co')) shut(); });
+
+  let touched = false;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { passive: true }));
+  const arrive = async () => {
+    const h = history.state || {}, s = await fromHash();
+    if (h.lay) Object.assign(lay, h.lay); else if (s.pt) lay.p = true; else if (s.r || lit(s)) lay.w = true;
+    $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', lay[b.dataset.l]));
+    await go(s, false, h.at);
+    history.scrollRestoration = 'manual';      // the panel's height differs from step to step
+    if (h.y == null) return;
+    const mine = turn, y = () => { if (mine === turn && !touched) scrollTo({ top: h.y, behavior: 'instant' }); };
+    touched = false; y();
+    $$('img', pan).filter(i => !i.complete).forEach(i => i.addEventListener('load', y, { once: true }));
+  };
+  addEventListener('popstate', arrive);
+  addEventListener('pagehide', mark);
+  // a direct link to a place or a painting: the whole map goes underneath
+  if (!history.state.at && location.hash && !Popup.followed) {
+    const u = location.hash, visit = history.state.visit;
+    history.replaceState({ visit }, '', location.pathname);
+    history.pushState({ visit, step: true }, '', u);
+  }
   await arrive();
   document.documentElement.classList.add('atlas-ready');
   window.CellarAtlas = { get state() { return st; }, get view() { return am.cur; }, wines: W };

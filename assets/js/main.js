@@ -95,16 +95,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const burger   = document.getElementById('nav-burger');
   const navLinks = document.getElementById('nav-links');
   if (burger && navLinks) {
-    burger.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('nav__links--open');
+    const setMenu = open => {
+      navLinks.classList.toggle('nav__links--open', open);
       burger.setAttribute('aria-expanded', open);
       burger.classList.toggle('nav__burger--open', open);
+    };
+    Popup.on('menu', {
+      light: true,
+      inside: t => navLinks.contains(t) || burger.contains(t),
+      show() { setMenu(true); },
+      hide() { setMenu(false); }
     });
+    burger.addEventListener('click', () => { if (Popup.now === 'menu:') Popup.close(); else Popup.open('menu:'); });
+    // the page chosen takes the place of the menu, so Back skips it
     navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('nav__links--open');
-        burger.classList.remove('nav__burger--open');
-        burger.setAttribute('aria-expanded', false);
+      a.addEventListener('click', e => {
+        if (Popup.now !== 'menu:' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        location.replace(a.href);
       });
     });
   }
@@ -241,6 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (ep) ep.hidden = anyPast;
       });
     });
+    Popup.keep(() => ({ chip: [...chipbar.querySelectorAll('.chip')].findIndex(c => c.classList.contains('chip--active')) }));
   }
 
   // ── Tastings: filter panel toggle ─────────────────────────
@@ -250,34 +259,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const labelEl  = filterToggle.querySelector('.filter-toggle__label');
     const closeBtn = document.getElementById('filterClose');
 
-    const openPanel = () => {
-      filterPanel.hidden = false;
-      filterToggle.setAttribute('aria-expanded', 'true');
-      filterToggle.classList.add('filter-toggle--open');
-      document.body.classList.add('filter-open');
+    const setPanel = open => {
+      filterPanel.hidden = !open;
+      filterToggle.setAttribute('aria-expanded', open);
+      filterToggle.classList.toggle('filter-toggle--open', open);
+      document.body.classList.toggle('filter-open', open);
     };
-    const closePanel = () => {
-      filterPanel.hidden = true;
-      filterToggle.setAttribute('aria-expanded', 'false');
-      filterToggle.classList.remove('filter-toggle--open');
-      document.body.classList.remove('filter-open');
-    };
-
-    filterToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      filterPanel.hidden ? openPanel() : closePanel();
+    Popup.on('filter', {
+      light: true,
+      inside: t => filterPanel.contains(t) || filterToggle.contains(t),
+      show() { setPanel(true); },
+      hide() { setPanel(false); if (!Popup.now) filterToggle.focus({ preventScroll: true }); }
     });
-    if (closeBtn) closeBtn.addEventListener('click', closePanel);
-
-    // click outside the panel closes it (desktop dropdown)
-    document.addEventListener('click', (e) => {
-      if (filterPanel.hidden) return;
-      if (!filterPanel.contains(e.target) && !filterToggle.contains(e.target)) closePanel();
-    });
-    // Esc closes it
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !filterPanel.hidden) closePanel();
-    });
+    filterToggle.addEventListener('click', () => { if (filterPanel.hidden) Popup.open('filter:'); else Popup.close(); });
+    if (closeBtn) closeBtn.addEventListener('click', Popup.close);
 
     // reflect the active filter on the button, so it reads even when closed
     filterPanel.addEventListener('click', (e) => {
@@ -287,6 +282,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (labelEl) labelEl.textContent = tag ? 'Filter · ' + tag : 'Filter';
       filterToggle.classList.toggle('filter-toggle--active', !!tag);
     });
+    // back on the page: the filter the visitor left
+    const chip = Popup.back && Popup.back.chip > 0 && filterPanel.querySelectorAll('.chip')[Popup.back.chip];
+    if (chip) chip.click();
   }
 
 });

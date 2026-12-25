@@ -25,6 +25,7 @@
   {% if page.supabase %}
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   {% endif %}
+  <script src="{{ '/assets/js/popup.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <noscript><style>dialog.rd{display:block;position:static;margin:2rem auto;max-height:none}.x,.zz,.ly{display:none!important}</style></noscript>
 </head>
 <body class="{% if page.body_class %}{{ page.body_class }}{% endif %}">
