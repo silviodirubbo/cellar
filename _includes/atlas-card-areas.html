@@ -1,0 +1,25 @@
+{%- comment -%}
+  The appellations on the small map of the home page, coloured as on the Atlas:
+  poured in full, coming (all its wines still ahead) in the lighter tint, on a
+  clean ground where it lies on a poured one.
+  In: region, card (its box). Needs cellar-wines.html. Shapes: _data/atlas_shapes.json.
+  A wine finds its appellation as in assets/js/atlas.js.
+{%- endcomment -%}
+{%- assign ac_cfg = site.data.atlas -%}
+{%- assign ac_ch = ac_cfg.chapters[include.region] | default: "grape-studies" -%}
+{%- assign ac_c = site.chapters | where: "slug", ac_ch | first -%}
+{%- assign ac_col = ac_cfg.region_colours[include.region] | default: ac_c.color -%}
+{%- assign ac_old = wines_poured | where: "region", include.region -%}
+{%- assign ac_low = "" -%}{%- assign ac_top = "" -%}
+{%- for ac in site.data.atlas_shapes[include.region] -%}
+  {%- assign ac_in = false -%}
+  {%- for w in ac_old -%}
+    {%- assign ac_x = nil -%}
+    {%- for q in ac_cfg.areas -%}{%- capture ac_t -%}{{ w.name }} {{ w.appellation }}{%- endcapture -%}{%- if ac_x == nil and ac_t contains q.has -%}{%- assign ac_x = q.area -%}{%- endif -%}{%- endfor -%}
+    {%- assign ac_n = w.appellation | split: " AOC" | first | downcase | replace: "premier cru", "1er cru" | strip -%}
+    {%- if ac_x == ac.k -%}{%- assign ac_in = true -%}{%- elsif ac_x == nil and ac_n == ac.n -%}{%- assign ac_in = true -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if ac_in -%}{%- capture ac_low -%}{{ ac_low }}<path d="{{ ac.d }}"/>{%- endcapture -%}
+  {%- else -%}{%- capture ac_top -%}{{ ac_top }}{% if ac_old.size > 0 %}<path class="gr" d="{{ ac.d }}"/>{% endif %}<path class="up" d="{{ ac.d }}"/>{%- endcapture -%}{%- endif -%}
+{%- endfor -%}
+<svg viewBox="{{ include.card.x }} {{ include.card.y }} {{ include.card.w }} {{ include.card.h }}" preserveAspectRatio="none" style="--k:{{ ac_col }}"><g transform="scale(.001)">{{ ac_low }}{{ ac_top }}</g></svg>

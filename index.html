@@ -52,10 +52,10 @@ permalink: /
     {% unless map_t %}{% assign map_t = past.first %}{% endunless %}
     {% assign map_r = map_t.wines[0].region %}{% assign card = site.data.atlas_cards[map_r] %}
     {% unless card %}{% assign map_r = "Loire" %}{% assign card = site.data.atlas_cards["Loire"] %}{% endunless %}
-    {% assign map_p = wines_poured | where: "region", map_r %}
     {% assign map_deck = site.tastings | where: "slug", map_t.slug | first %}
     <li class="t4"><a href="{{ '/atlas/' | relative_url }}#{{ card.slug }}">
-      <span class="t4m" aria-hidden="true"><span class="t4c"><img src="{{ '/assets/atlas/cards/' | append: card.slug | relative_url }}{% if map_p.size == 0 %}--coming{% endif %}.webp" alt="" width="1400" height="900" loading="lazy">
+      <span class="t4m" aria-hidden="true"><span class="t4c"><img src="{{ '/assets/atlas/cards/' | append: card.slug | relative_url }}.webp" alt="" width="1400" height="900" loading="lazy">
+      {% include atlas-card-areas.html region=map_r card=card %}
       {%- assign pinned = "" -%}{%- assign n_pins = 0 -%}
       {%- for n in map_deck.wine_notes -%}{%- assign pj = site.data.jura.places[n.stop] -%}{%- capture pk %}[{{ n.stop }}]{% endcapture -%}
         {%- if pj -%}{%- unless pinned contains pk -%}{%- assign pinned = pinned | append: pk -%}{%- assign n_pins = n_pins | plus: 1 -%}

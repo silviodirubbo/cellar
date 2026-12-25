@@ -555,22 +555,31 @@ main .art__l{padding:.7rem 1.6rem;font-size:1.1rem;color:var(--ink)}
   .st__h .st__o{font-size:1.15rem}
   .go{margin-left:-.4rem;margin-right:-.4rem}
 }
-/* Atlas: French regions not poured yet, and the legend */
-.pa{fill:var(--k);fill-opacity:.13;stroke:var(--k);stroke-width:.8px;stroke-opacity:.3;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .35s}
-.pa:hover,.pa.on{fill-opacity:.24}
-/* coming: the lighter tint, with a lighter line too */
-.ao.new{stroke-opacity:.4;stroke-width:1px}
-.ao.new.hi{fill-opacity:.5!important}
+/* Atlas: the grey outline of every French wine region, and the legend.
+   Colour is only for appellations: poured in full, coming in a lighter tint. */
+.pa{fill:var(--o);fill-opacity:.15;stroke:var(--o);stroke-width:1px;stroke-opacity:.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .35s}
+.pa:hover,.pa.on{fill-opacity:.28}
+.pa.own{pointer-events:none}
+.ao.new{fill-opacity:.26;stroke-opacity:.45;stroke-width:1px}
+.ao.new.hi,.sel .ao.new.on{fill-opacity:.42!important}
+.sel .ao.new.on{stroke-width:1px}
+.ground{fill:#E4E0D9;fill-opacity:.88;pointer-events:none}
+.sel .ground{display:none}
 .pale{transition:opacity .6s}
 .in .pale{opacity:0;pointer-events:none}
 .rv,.wa{pointer-events:none}
 .o.qt>span{font-weight:500;font-size:1rem;color:#5b5348;text-align:center}
 .o.qt.on>span{font-weight:600;font-size:1.14rem;color:var(--ink)}
 .o.qt small{display:block;font-size:1rem;font-weight:500}
-.lgd{position:absolute;left:10px;bottom:8px;margin:0;background:#FDFCFAee;padding:.2rem .7rem .2rem .55rem;font-size:1rem!important;color:var(--ink);display:flex;gap:.2rem 1rem}
-.lgd{pointer-events:none}.lgd[hidden]{display:none}
-@media(max-width:360px){.lgd{font-size:.9rem!important;gap:.2rem .6rem;padding:.15rem .4rem}.o.qt>span{font-size:.92rem}}
+.lgd{position:absolute;left:10px;bottom:8px;margin:0;background:#FDFCFAee;padding:.2rem .7rem .2rem .55rem;font-size:1rem!important;color:var(--ink);display:flex;gap:.2rem 1rem;pointer-events:none}
+.lgd[hidden]{display:none}
 .lgd span{display:flex;align-items:center;gap:.4rem;white-space:nowrap}
-.lgd i{width:15px;height:12px;flex:none;background:color-mix(in srgb,var(--k) 62%,#ECE8DF);border:1px solid var(--k)}
-.lgd .up{background:color-mix(in srgb,var(--k) 35%,#ECE8DF);border-color:color-mix(in srgb,var(--k) 60%,#ECE8DF)}
-.lgd .no{background:color-mix(in srgb,var(--k) 13%,#ECE8DF);border-color:color-mix(in srgb,var(--k) 35%,#ECE8DF)}
+.lgd i{width:24px;height:12px;flex:none;background:linear-gradient(90deg,var(--loire) 33.3%,var(--rhone) 0 66.6%,var(--jura) 0);opacity:.75}
+.lgd .up{opacity:.32}
+.lgd .no{width:16px;opacity:1;background:color-mix(in srgb,var(--o) 15%,#ECE8DF);border:1px solid color-mix(in srgb,var(--o) 55%,#ECE8DF)}
+@media(max-width:360px){.lgd{font-size:.9rem!important;gap:.2rem .6rem;padding:.15rem .4rem}.o.qt>span{font-size:.92rem}}
+/* home: the same tints on the small map */
+.t4c svg{position:absolute;inset:0;width:100%;height:100%}
+.t4c path{fill:var(--k);fill-opacity:.55;stroke:var(--k);stroke-width:1px;vector-effect:non-scaling-stroke}
+.t4c .up{fill-opacity:.26;stroke-opacity:.45}
+.t4c .gr{fill:#E4E0D9;fill-opacity:.88;stroke:none}

@@ -2,8 +2,9 @@
    atlas.js: the map on /atlas/. One drawing; the viewBox moves and the names
    keep their size. The page (atlas/index.html) carries the wines, evenings and
    paintings; the shapes come from assets/atlas/: base.json first, then one file
-   per region when it is opened. pale.json holds the French regions not poured
-   yet: whole outlines, no villages, drawn under everything else.
+   per region when it is opened. outlines.json holds the whole outline of every
+   French wine region, drawn in grey under everything else: colour is only for
+   the appellations of our bottles.
 
    A state of the map: r region, a appellation, then c village, v pinned village
    or pl named vineyard; or pt painting; or q a region not poured yet. g grape and e evening keep only the
@@ -24,8 +25,8 @@
   if (location.hash && !Popup.back) { scrollTo(0, 0); addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }), { once: true }); }
   let B;
   try { B = await get('base.json'); } catch (e) { return; }      // the list of regions stays on the page
-  let PALE = {};
-  const pale = get('pale.json').then(p => { PALE = p; }, () => {});      // the map works without it
+  let OUT = {}, PALE = {};      // PALE: the ones a tap answers with "Not poured yet"
+  const outlines = get('outlines.json').then(o => { OUT = o; PALE = Object.fromEntries(Object.entries(o).filter(([, x]) => x.p)); }, () => {});      // the map works without it
   const K = 68.8, X = l => l * K, Y = l => -l * 100;
 
   /* ---- the data ---- */
@@ -55,9 +56,12 @@
   const REG = Object.entries(D.places).map(([k, r]) => {
     const ch = D.cfg.chapters[k], deep = !!B.regions[k], l = W.filter(w => w.r === k);
     const ev = Object.keys(D.ev).filter(s => (ch && ch !== 'rhone' && D.ev[s].c === ch) || l.some(w => w.ev.includes(s)));
-    return { k, s: slug(k), ...r, deep, col: D.col[ch || 'grape-studies'], b: deep ? B.regions[k].b : VIEW[k], n: l.length, un: !l.some(w => !w.u), ev };
+    return { k, s: slug(k), ...r, deep, col: D.cfg.region_colours[k] || D.col[ch || 'grape-studies'], b: deep ? B.regions[k].b : VIEW[k], n: l.length, un: !l.some(w => !w.u), ev };
   }).filter(r => r.n || r.ev.length);
   const Rg = Object.fromEntries(REG.map(r => [r.k, r]));
+  const grey = k => D.cfg.region_outlines[k] || D.cfg.outline;
+  // an appellation is coming while all its wines are ahead of us, and so is a region without any poured
+  const coming = a => { const l = W.filter(w => w.a === a.k); return l.length ? l.every(w => w.u) : Rg[a.r].un; };
   const RD = {}, load = r => RD[r] ? Promise.resolve() : get(Rg[r].s + '.json').then(d => { RD[r] = d; });
   const LAB = { 'cotes-du-jura': [5.42, 46.47], beaujolais: [4.53, 45.93], saumur: [-.2, 47.06] };
 
@@ -81,7 +85,7 @@
   const fromHash = async () => {
     let p; try { p = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean); } catch (e) { return {}; }
     if (p[0] === 'painting') return D.art[p[1]] && D.art[p[1]].pin ? { pt: p[1] } : {};
-    if (p[0] === 'not-poured') { await pale; const q = Object.keys(PALE).find(n => slug(n) === p[1]); return q ? { q } : {}; }
+    if (p[0] === 'not-poured') { await outlines; const q = Object.keys(PALE).find(n => slug(n) === p[1]); return q ? { q } : {}; }
     const s = {};
     if (p[0] === 'grape' && D.grapes[p[1]]) { s.g = p[1]; p = p.slice(2); }
     else if (p[0] === 'wines' && D.ev[p[1]]) { if (W.some(w => w.ev.includes(p[1]))) s.e = p[1]; p = p.slice(2); }
@@ -174,22 +178,29 @@
   // stays on the screen where it is: the tap only names the region
   const quiet = q => go({ q }, true, am.run ? am.want : am.edges());
   const paint = s => {
-    stage.classList.toggle('in', !!s.r || !lay.w); $$('path', under).forEach(p => p.classList.toggle('on', p._q === s.q)); $('.lgd').hidden = !!s.r || !!s.pt || !lay.w;
-    const R = s.r && Rg[s.r].deep && RD[s.r], l = lit(s), on = l && new Set(W.filter(l).map(w => w.a));
+    const R = s.r && Rg[s.r].deep && RD[s.r];
+    stage.classList.toggle('in', !!R || !lay.w); $$('path', under).forEach(p => p.classList.toggle('on', p._q === s.q)); $('.lgd').hidden = !!s.a || !!s.pt || !lay.w || (!!s.r && !Rg[s.r].deep);
+    const l = lit(s), on = l && new Set(W.filter(l).map(w => w.a));
     am.m.textContent = ''; stage.classList.toggle('deep', !!R); stage.classList.toggle('sel', !!s.a);
     if (R) { relief(am.m, Rg[s.r].s, R.relief['']); if (s.a) relief(am.m, `${Rg[s.r].s}--${s.a}`, R.relief[s.a]); }
     const g = S('g', { transform: 'scale(.001)' }, am.m);
+    if (R && lay.w) for (const k in R.outline) S('path', { class: 'pa own', d: R.outline[k], style: '--o:' + grey(k) }, g);
     if (R) S('path', { class: 'wa', d: R.water }, g);
     if (!lay.w) return;
     for (const r of REG.filter(r => r.deep)) {
       if (R && r.k === s.r) continue;
       if (s.r && !(r.k === s.r)) continue;
       const p = S('path', { class: 'ao' + (r.un ? ' new' : '') + (l ? ws(s, w => w.r === r.k).length ? ' hi' : ' dim' : ''), d: B.regions[r.k].d, style: '--k:' + r.col }, g);
-      p.onclick = () => { if (!am.moved) go({ ...keep(st), r: r.k }); };
+      const open = p.onclick = () => { if (!am.moved) go({ ...keep(st), r: r.k }); };
+      // some of its appellations still to come: the lighter tint, on a clean ground
+      if (!r.un) for (const a of B.areas.filter(a => a.r === r.k && coming(a))) { S('path', { class: 'ground', d: a.d }, g); S('path', { class: 'ao new' + (l ? on.has(a.k) ? ' hi' : ' dim' : ''), d: a.d, style: '--k:' + r.col }, g).onclick = open; }
     }
     if (!R) return;
+    const mixed = !Rg[s.r].un && B.areas.some(a => a.r === s.r && coming(a));      // then full colour means poured, whatever the size
     for (const a of B.areas.filter(a => a.r === s.r).sort((a, b) => b.ha - a.ha)) {
-      const p = S('path', { class: 'ao' + (a.ha > 11000 ? ' big' : '') + (s.a === a.k ? ' on' : '') + (Rg[s.r].un ? ' new' : '') + (on ? on.has(a.k) ? ' hi' : ' dim' : ''), d: R.areas[a.k].d, style: '--k:' + Rg[s.r].col }, g);
+      const up = coming(a);
+      if (up && !Rg[s.r].un) S('path', { class: 'ground', d: R.areas[a.k].d }, g);
+      const p = S('path', { class: 'ao' + (a.ha > 11000 && !mixed ? ' big' : '') + (s.a === a.k ? ' on' : '') + (up ? ' new' : '') + (on ? on.has(a.k) ? ' hi' : ' dim' : ''), d: R.areas[a.k].d, style: '--k:' + Rg[s.r].col }, g);
       p._a = a.k; p.onclick = () => { if (!am.moved) go({ ...keep(st), r: s.r, a: a.k }); };
     }
     if (s.a) for (const c of R.areas[s.a].v) { const p = S('path', { class: 'co' + (s.c === c ? ' on' : ''), d: R.villages[c].d }, g); p._c = c; p.onclick = () => { if (!am.moved) go({ ...keep(st), r: s.r, a: s.a, c }); }; }
@@ -380,8 +391,8 @@
     history.replaceState({ visit }, '', location.pathname);
     history.pushState({ visit, step: true }, '', u);
   }
-  pale.then(() => {
-    for (const q in PALE) { const p = S('path', { class: 'pa', d: PALE[q].d, style: '--k:' + D.col['grape-studies'] }, under); p._q = q; p.onclick = () => { if (!am.moved && !stage.classList.contains('in')) quiet(q); }; }
+  outlines.then(() => {
+    for (const q in OUT) { const p = S('path', { class: 'pa', d: OUT[q].d, style: '--o:' + grey(q) }, under); p._q = q; p.onclick = () => { if (!am.moved && !stage.classList.contains('in')) { if (PALE[q]) quiet(q); else go({ ...keep(st), r: q }); } }; }
     if (am.cur && !st.r && !st.pt) { const y = pan.scrollTop, f = pan.contains(document.activeElement); paint(st); am.set(items(st)); am.tidy(am.run ? am.fit(am.want) : am.cur); if (!f && !lit(st)) { panel(st); pan.scrollTop = y; } }
   });
   await arrive();

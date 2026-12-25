@@ -13,6 +13,16 @@ chapters:
   Jura: jura
   Alsace: alsace
 
+# the grey of the whole outline under every French wine region (drawn see-through)
+outline: "#857D73"
+
+# Later, one line per region gives it its own colour, for example  Burgundy: "#7A2E3A"
+#   region_colours    its appellations, circle, panel and home map
+#                     (names as in tastings.yml; without a line: its chapter's colour)
+#   region_outlines   its outline (names as in assets/atlas/outlines.json; without a line: the grey)
+region_colours: {}
+region_outlines: {}
+
 # wines whose appellation line is not the name of a shape: a word in the wine's
 # name or appellation, and the shape's key
 areas:
