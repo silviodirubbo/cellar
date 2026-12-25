@@ -14,6 +14,7 @@
 // For an original assets/tastings/<path> it writes WebP files:
 //   assets/small/<path>.webp        a bottle, or a cover for the schedule cards
 //                                   and "The night after" pages
+//   assets/small/<path>.mid.webp    a cover for tiles and phones, without side bands
 //   assets/small/<path>.thumb.webp  a cover for the archive list
 //   assets/small/<slug>/look-1.webp  the details of a painting, cut out as
 //                                   _data/paintings.yml says (look-0: the whole
@@ -35,6 +36,7 @@ const OUT = path.join(REPO, '_data', 'small_images.yml');
 
 // longest sides in real pixels: about twice the size on the page, for sharp screens
 const COVER = { width: 1400 };
+const MID = { width: 700 };
 const THUMB = { width: 160, height: 160, fit: 'cover' };
 const BOTTLE = { width: 600, height: 700, fit: 'inside' };
 
@@ -75,7 +77,7 @@ async function writeLook(sharp, key, dest) {
 }
 
 const isCover = (key) => path.basename(key).startsWith('cover');
-const outputs = (key) => isLook(key) ? (paintings[path.dirname(key)] ? [...(paintings[path.dirname(key)].trim ? [0] : []), 1, 2, 3].map((n) => `${key}-${n}.webp`) : [0, 1, 2, 3].map((n) => `${key}-${n}.webp`)) : isCover(key) ? [`${key}.webp`, `${key}.thumb.webp`] : [`${key}.webp`];
+const outputs = (key) => isLook(key) ? (paintings[path.dirname(key)] ? [...(paintings[path.dirname(key)].trim ? [0] : []), 1, 2, 3].map((n) => `${key}-${n}.webp`) : [0, 1, 2, 3].map((n) => `${key}-${n}.webp`)) : isCover(key) ? [`${key}.webp`, `${key}.mid.webp`, `${key}.thumb.webp`] : [`${key}.webp`];
 const fingerprint = (key) =>
   isLook(key)
     ? crypto.createHash('sha256').update(fs.readFileSync(lookSource(key))).update(JSON.stringify([paintings[path.dirname(key)].trim, paintings[path.dirname(key)].details.map((d) => d.box)])).digest('hex').slice(0, 8)
@@ -106,6 +108,10 @@ async function main() {
       await writeLook(sharp, key, dest);
     } else if (isCover(key)) {
       await sharp(src).rotate().resize({ ...COVER, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest(`${key}.webp`));
+      const trim = (paintings[path.dirname(key)] || {}).trim;
+      const m = await sharp(src).metadata();
+      const cut = trim ? { left: Math.round(m.width * trim[0] / 100), top: 0, width: Math.round(m.width * (trim[1] - trim[0]) / 100), height: m.height } : null;
+      await (cut ? sharp(src).extract(cut) : sharp(src).rotate()).resize({ ...MID, withoutEnlargement: true }).webp({ quality: 76 }).toFile(dest(`${key}.mid.webp`));
       await sharp(src).rotate().resize(THUMB).webp({ quality: 78 }).toFile(dest(`${key}.thumb.webp`));
     } else {
       await sharp(src).rotate().resize({ ...BOTTLE, withoutEnlargement: true }).webp({ quality: 84, alphaQuality: 95 }).toFile(dest(`${key}.webp`));

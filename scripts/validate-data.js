@@ -25,6 +25,8 @@
 //   - start_time, end_time: "HH:MM" in quotes when present
 //   - force_fully_booked: true when present (a display override)
 //   - night_after.yml: slugs, line names and bottle numbers
+//   - painting_stories.yml and atlas.yml: slugs, wines, regions, a source for
+//     every story that shows
 //   - Story pages: tasting_slug, tasting_slug_a and tasting_slug_b point
 //     to existing tastings
 //   - status: a dated tasting in the past still marked upcoming (the daily
@@ -133,6 +135,25 @@ for (const f of fs.readdirSync(rel('_look'))) if (!paintings[f.replace(/\.md$/, 
 for (const s of Object.keys(words.grapes || {})) if (!grapes.has(s)) err(`your_words.yml: grape "${s}" has no page`);
 for (const s of Object.keys(words.chapters || {})) if (!chapters.has(s)) err(`your_words.yml: chapter "${s}" does not exist`);
 for (const s of Object.keys(words.paintings || {})) if (!paintings[s]) err(`your_words.yml: painting "${s}" is not in paintings.yml`);
+
+// The stories of the paintings and the Atlas
+const stories = load('_data/painting_stories.yml');
+const atlas = load('_data/atlas.yml');
+for (const s of Object.keys(paintings)) if (!stories[s]) err(`painting_stories.yml: no entry for "${s}" (it is in paintings.yml)`);
+for (const [s, p] of Object.entries(stories)) {
+  const where = `painting_stories.yml ${s}`;
+  if (!slugs.has(s)) err(`${where}: no tasting with this slug`);
+  if (!p.title) err(`${where}: needs a title`);
+  const yes = (v) => v === true || v === 'yes';   // this reader takes yes and no as words
+  for (const k of ['opened', 'checked']) if (![undefined, true, false, 'yes', 'no'].includes(p[k])) err(`${where}: "${k}" must be yes or no`);
+  if ((yes(p.opened) || yes(p.checked)) && p.story && !(p.sources || []).length) err(`${where}: a story that shows needs its source`);
+  if (p.pin && !(p.pin.lon && p.pin.lat && p.pin.name)) err(`${where}: a pin needs lon, lat and name`);
+  if (paintings[s] && p.title !== paintings[s].title) warn(`${where}: the title differs from paintings.yml`);
+}
+const wineNames = new Set(tastings.flatMap((t) => (t.wines || []).map((w) => w.name)));
+for (const w of Object.keys(atlas.plots)) if (!wineNames.has(w)) err(`atlas.yml plots: no wine is called "${w}"`);
+for (const v of atlas.villages) if (!wineNames.has(v.wine)) err(`atlas.yml villages: no wine is called "${v.wine}"`);
+for (const r of Object.keys(atlas.chapters)) if (!places.regions[r]) err(`atlas.yml chapters: region "${r}" is not in places.yml`);
 
 const storyDir = rel('assets/social/instagram/stories/src');
 if (fs.existsSync(storyDir)) {

@@ -17,14 +17,16 @@ _data/tastings.yml      - single source of truth for all events
 _data/tags.yml          - tag categories for the tastings filter
 _data/night_after.yml   - "The night after": five lines per past evening, the only place to write them
 _data/your_words.yml    - every other sentence only the host can write: grapes, chapters, why each painting. A line shows once written
-_data/paintings.yml     - the paintings behind the evenings: credit and three details each, for the "Look closer" pages
+_data/paintings.yml     - the paintings behind the evenings: credit and three details each, for the Paintings page
+_data/painting_stories.yml - the ONE file where the painting stories are checked: a story shows only with `opened: yes` or `checked: yes`
+_data/atlas.yml         - what the Atlas cannot read from the wines: named vineyards, village pins, map credits
 _data/places.yml        - where regions and evenings sit on the maps
 _data/maps.yml          - size and scale of the map drawings, written by scripts/base-maps.js
 _data/availability.yml  - live places taken per tasting, written by the calendar sync
 _tastings/              - one HTML presentation file per tasting
 _night_after/           - one page per past evening, written by scripts/night-after.js (nothing to edit)
 _chapters/              - one file per curriculum chapter (`painting:` is the evening whose cover opens its page)
-_look/                  - one "Look closer" page per painting, at /tastings/<slug>/look-closer/
+_look/                  - the old "Look closer" addresses, /tastings/<slug>/look-closer/, which forward to /paintings/#<slug>
 _grapes/                - one page per grape, at /wines/grapes/<slug>/
 calendar.ics            - the calendar guests can subscribe to, rebuilt from tastings.yml with the site
 chapters/               - chapters index page
@@ -41,7 +43,11 @@ assets/fonts/           - Cormorant Garamond and DM Mono, woff2, latin and latin
 assets/js/              - main.js (site-wide), forms.js (dialogs), wines.js (Wines page), supabase.js (reserved)
 scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, map drawings, night-after blocks and pages, Story renderer
 tools/calendar-sync/    - Google Apps Script that sends invite counts to GitHub (not built into the site; setup in its README)
-wines/                  - wine grid with filters (`/wines/?region=Loire` arrives filtered), the map (map.html) and the grapes (grapes.html)
+wines/                  - wine grid with filters (`/wines/?region=Loire` arrives filtered), the grapes (grapes.html) and the old map address (map.html), which forwards to the Atlas
+atlas/                  - the Atlas: wines and paintings on one map (`assets/js/atlas.js`, shapes in `assets/atlas/`)
+paintings/              - the paintings by chapter, each in a window (`/paintings/#<slug>`)
+tastings/               - one tile per evening; it opens the full details (`/tastings/#<slug>`, `_includes/evening-window.html`)
+_layouts/moved.html     - forwards an old address of this site
 planner/                - redirect stub to /tastings/ (old shared links); sign-up and proposals now live on the Tastings page
 tastings/               - public tastings index
 ```
@@ -67,7 +73,7 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - bottle pictures (`bottle_<name>.png`), maps and QR codes (`qr_<producer>.png`). Maps: `map_<appellation>_aop.png` for the topline appellation map (the first slide of a wine), `map_<appellation>_communes.png` or `map_<appellation>_vineyards.png` for a detailed commune or parcel map of the whole appellation, and `map_<lieu-dit>_lieudit.png` for a single site (outline from the French cadastre, only where a source ties the wine to that plot). A detailed map named as `map_detail` in the deck's `wine_notes` adds a second slide for that wine, right after the first, once the file exists. Shared maps (`map_loire.jpg`, `map_touraine.png`) are referenced, not copied. The Jura chapter's maps and QR codes sit together in `assets/tastings/jura/`. A deck outside the Loire sets `map_fallback` (and `map_fallback_tag`) in its front matter, the map shown for a wine that has none of its own. Each wine's `image` field points to its bottle, relative to `assets/tastings/`.
    - then run `node scripts/image-sizes.js`: it records the pixel size of the cover and bottles in `_data/image_sizes.yml`, which the pages use for the `width` and `height` of those images. The Check workflow fails when this file is out of date.
    - and `cd scripts && npm install && node small-images.js`: it writes the small copies of the cover and bottles in `assets/small/` that Home, Tastings and Wines show. The decks always use the originals. An image without a small copy is shown at full size, and the Check workflow fails until the script has run.
-   - **The painting (optional).** For a cover that is a painting with a sure credit, add an entry to `_data/paintings.yml` (its header explains the numbers) and an empty page `_look/<slug>.md` like the others, then run `small-images.js` again: it cuts out the details. Describe only what can be seen, or what a source confirms. The links to the page appear by themselves.
+   - **The painting (optional).** For a cover that is a painting with a sure credit, add an entry to `_data/paintings.yml` (its header explains the numbers) and an empty page `_look/<slug>.md` like the others, then run `small-images.js` again: it cuts out the details. Describe only what can be seen, or what a source confirms. The links appear by themselves. Add the painting to `_data/painting_stories.yml` too (its header explains the lines); its story stays hidden until you mark it checked.
    - **The maps.** A region not poured before, or a new Rhône or Loire evening, needs a line in `_data/places.yml`. `validate-data.js` says which is missing.
 4. **Deck.** Copy the most recent deck (for example `_tastings/sancerre-pouilly-fume.html`) to `_tastings/<slug>.html`:
    - set `title` in the front matter to the tasting title;
@@ -92,6 +98,30 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
 ## Maps
 
 The drawings in `_includes/maps/` and `_data/maps.yml` come from `scripts/base-maps.js` and are only redrawn to change their area. Coasts and borders: Natural Earth, through world-atlas. Rivers: World Data Bank II and GSHHG, in `scripts/rivers.json`. Towns: GeoNames. The circles, counts and numbers are placed at build time from `_data/tastings.yml` and `_data/places.yml`.
+
+### The Atlas
+
+The shapes in `assets/atlas/` (one JSON per region, `base.json` for the wide map, `relief/` for the shading) were made once from public data and are only redrawn to add an appellation:
+
+- Appellations: INAO, "Délimitation parcellaire des AOC viticoles de l'INAO", from data.gouv.fr (updated 30 November 2026). Communes: IGN ADMIN EXPRESS. Lakes and rivers: IGN BD CARTO. The licence (Licence Ouverte) asks for the credit on the page, with producer and date (`credit` in `_data/atlas.yml`), and nothing may suggest that INAO or IGN approved the map.
+- Relief: Terrain Tiles, whose Europe data come from EU-DEM (Copernicus). Coasts: Natural Earth. Rivers on the wide map: World Data Bank II.
+- Coordinates are flat: x = longitude x 68.8, y = -latitude x 100, stored x 1000 in the paths.
+
+A wine lands on its appellation by the name in `appellation`. A pin marks a village, never the vineyard, and the page says so; add one in `villages` in `_data/atlas.yml`. A named vineyard is drawn only from an outline in the INAO data (`plots`). Côte du Py, Château-Thébaud and Monnières-Saint Fiacre have no outline there, so they are village pins. `node scripts/atlas-cards.js` redraws the small region maps of the home page.
+
+### Colours and styles
+
+`assets/css/main.css` holds the base, the menu, the forms and the older pages; `assets/css/site.css`, loaded after it, holds Home, Tastings, Chapters, Paintings and the Atlas. Each chapter's colour is the `color` in its `_chapters/` file.
+
+### Going back to the site of 25 December 2026
+
+The site as it was before this structure is kept on GitHub under the name `archive-2026-12-25`. This puts its files back, on main, ready to commit:
+
+```bash
+git fetch origin archive-2026-12-25 && git restore --source FETCH_HEAD --staged --worktree -- .
+```
+
+Keep the newer `_data/availability.yml` and `_data/tastings.yml` if evenings or guests have changed since: `git restore --source HEAD --staged --worktree -- _data/availability.yml _data/tastings.yml`. Then commit and push. History stays, so this can be undone the same way.
 
 ## Calendar feed
 

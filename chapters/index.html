@@ -4,33 +4,14 @@ title: Chapters
 description: The Cellar tastings in Geneva chapter by chapter, from the Rhône and the Loire to the Jura, Alsace and the Grape Studies.
 permalink: /chapters/
 ---
-
 {% assign chapters = site.chapters | sort: "order" %}
-
-<header class="page-header">
-  <div class="container">
-    <span class="section-label">Curriculum</span>
-    <h1>Chapters</h1>
-    <p class="page-header__sub mt-3">The series organised the way it's taught rather than the way it happened. Each chapter is a story, told one evening at a time.</p>
-  </div>
-</header>
-
-<section class="ci">
-  <div class="container">
-    {% for chapter in chapters %}
-    {% assign items = site.data.tastings | where: "chapter", chapter.slug %}
-    {% assign held = items | where: "status", "past" | size %}
-    {% assign total = items.size %}
-    {% if chapter.planned_total and chapter.planned_total > total %}{% assign total = chapter.planned_total %}{% endif %}
-    <a class="ci__r{% unless chapter.painting %} ci__r--plain{% endunless %}" href="{{ chapter.url | relative_url }}" style="--chapter-accent: {{ chapter.color }};">
-      {% if chapter.painting %}{% include cover.html slug=chapter.painting %}<span class="ci__p"><img src="{{ cover_src }}" alt="" width="{{ cover_w }}" height="{{ cover_h }}"></span>{% else %}<span class="ci__p ci__p--num" aria-hidden="true">{{ chapter.numeral }}</span>{% endif %}
-      <span class="ci__t">
-        <small>{% if chapter.state == "ongoing" %}Alongside{% else %}Chapter {{ chapter.numeral }}{% endif %} · {{ chapter.state | capitalize }}</small>
-        <b>{{ chapter.title }}</b>
-        <span class="ci__b">{{ chapter.blurb }}</span>
-        {% include chapter-progress.html held=held total=total %}
-      </span>
-    </a>
-    {% endfor %}
-  </div>
-</section>
+<div class="dir d-chap">
+<header class="ph"><div class="wrap"><h1>Chapters</h1><p>The path we follow, one wine region at a time. Grape Studies runs beside it.</p></div></header>
+{% for c in chapters %}
+{% capture art %}{% for t in site.data.tastings %}{% if t.chapter == c.slug and site.data.painting_stories[t.slug] %}x{% endif %}{% endfor %}{% endcapture %}
+<section class="cb" style="--c:{{ c.color }}"><div class="wrap">
+  <div><h2><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h2>{% include dots.html chapter=c %}<p class="cb__n">{{ dots_held }} of {{ dots_total }} evenings held</p></div>
+  <div><p>{{ c.blurb }}</p><div class="act"><a class="btn b2" href="{{ c.url | relative_url }}">The evenings</a>{% if art contains "x" %}<a class="lnk" href="{{ '/paintings/' | relative_url }}">Its paintings</a>{% endif %}<a class="lnk" href="{{ '/atlas/' | relative_url }}{% case c.slug %}{% when 'rhone' %}#northern-rhone{% when 'grape-studies' %}{% else %}#{{ c.slug }}{% endcase %}">On the Atlas</a></div></div>
+</div></section>
+{% endfor %}
+</div>

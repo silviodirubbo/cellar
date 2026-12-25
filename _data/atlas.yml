@@ -1,0 +1,40 @@
+# The Atlas (/atlas/): what its map cannot work out by itself.
+# Read by atlas/index.html, index.html and assets/js/atlas.js.
+#
+# The shapes are files in assets/atlas/: base.json (the whole map), one file per
+# region, and relief/. A wine finds its appellation by its `appellation` in
+# tastings.yml. The exceptions are listed here.
+
+# colour of a region that has its own chapter; the others take Grape Studies'
+chapters:
+  Loire: loire
+  Northern Rhône: rhone
+  Southern Rhône: rhone
+  Jura: jura
+  Alsace: alsace
+
+# wines whose appellation line is not the name of a shape: a word in the wine's
+# name or appellation, and the shape's key
+areas:
+  - { has: "Montagny", area: montagny }
+  - { has: "Terrasses du Larzac", area: terrasses-du-larzac }
+
+# wines from one named vineyard that has its own outline (INAO)
+plots:
+  "Chassagne-Montrachet 1er Cru Les Vergers": Les Vergers
+  "Beaune 1er Cru Clos des Mouches": Le Clos des Mouches
+  "Le Pied du Clou": Le Pied du Clou
+  "Clisson": Clisson
+
+# wines pinned at a village, because no reliable outline of the vineyard was
+# found. The Jura villages come from the decks (wine_notes) and jura.yml.
+# Coordinates: the village centre in ADMIN EXPRESS (IGN).
+villages:
+  - { wine: "Côte du Py", name: "Villié-Morgon", lon: 4.6716, lat: 46.1594, kind: "The village of the Côte du Py" }
+  - { wine: "Château-Thébaud", name: "Château-Thébaud", lon: -1.4383, lat: 47.1157, kind: "The village that gives the cru its name" }
+  - { wine: "Monnières-Saint Fiacre", name: "Monnières", lon: -1.3491, lat: 47.1205, kind: "One of the two villages in the cru's name" }
+
+# the credit the licence of the map data asks for: source and date
+credit: >-
+  Vineyards: INAO, délimitation parcellaire des AOC viticoles, updated 30 November 2026.
+  Villages and rivers: IGN, ADMIN EXPRESS (2026 edition) and BD CARTO (15 March 2026).

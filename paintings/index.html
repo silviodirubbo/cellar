@@ -1,0 +1,50 @@
+---
+layout: default
+title: Paintings
+description: The paintings behind the Cellar wine evenings in Geneva, hung by chapter, with three details to look at in each.
+permalink: /paintings/
+---
+{% comment %}
+  Every evening with a picture, by chapter. Each opens a window, /paintings/#<slug>.
+  What may show about a painting: _includes/painting-story.html.
+{% endcomment %}
+{% assign st = site.data.painting_stories %}
+{% assign rooms = "jura,loire,rhone,grape-studies,alsace" | split: "," %}
+<div class="dir d-paint">
+<header class="ph"><div class="wrap"><h1>Paintings</h1><p>Most of our evenings come with a picture. Here they hang by chapter. Choose one to look closer.</p>
+<div class="flt" role="group" aria-label="Choose a chapter"><button type="button" data-f="" aria-pressed="true">All {{ st.size }}</button>{% for r in rooms %}{% assign c = site.chapters | where: "slug", r | first %}<button type="button" data-f="{{ r }}" aria-pressed="false" style="--c:{{ c.color }}">{{ c.title }}</button>{% endfor %}</div></div></header>
+{% for r in rooms %}
+{% assign c = site.chapters | where: "slug", r | first %}
+{% assign items = site.data.tastings | where: "chapter", r | sort: "chapter_order" %}
+{% assign hung = "" | split: "" %}{% for t in items %}{% if st[t.slug] %}{% assign hung = hung | push: t %}{% endif %}{% endfor %}
+{% assign lead_slug = c.painting %}{% if r == "rhone" %}{% assign lead_slug = "northern-rhone-whites" %}{% endif %}{% if r == "jura" %}{% assign lead_slug = "ouille-sous-voile" %}{% endif %}{% if r == "loire" %}{% assign lead_slug = "savennieres-bonnezeaux" %}{% endif %}{% if r == "grape-studies" %}{% assign lead_slug = "pinot-noir-across-regions" %}{% endif %}
+{% unless st[lead_slug] %}{% assign lead_slug = hung[0].slug %}{% endunless %}
+{% if hung.size == 0 %}
+<section class="rm al" data-room="{{ r }}" style="--c:{{ c.color }}"><div class="wrap"><h2>{{ c.title }}</h2><p>The wall is still empty. The paintings for these {{ items.size }} evenings are not chosen yet.</p></div></section>
+{% else %}
+{% include cover.html slug=lead_slug %}{% include painting-story.html slug=lead_slug %}
+<section class="rm" data-room="{{ r }}" style="--c:{{ c.color }}">
+  <div class="rm__l"><a class="rm__p" id="{{ lead_slug }}" href="#{{ lead_slug }}" data-open="{{ lead_slug }}" aria-label="{{ ps_alt | escape }}: look closer"><img src="{{ cover_src }}" srcset="{{ cover_mid }} 700w, {{ cover_src }} 1400w" sizes="(max-width: 760px) 100vw, 64vw" alt="" width="{{ cover_w }}" height="{{ cover_h }}"{% unless forloop.first %} loading="lazy"{% endunless %}></a>
+  <div class="rm__t"><h2>{{ c.title }}</h2><b>{{ ps.title }}</b><span>{{ ps.artist }}</span>{% if ps_ok and ps.line != "" %}<p>{{ ps.line }}</p>{% endif %}<div class="act"><a class="btn b2" href="#{{ lead_slug }}" data-open="{{ lead_slug }}">{% if ps_ok %}Read the story{% else %}Look closer{% endif %}</a><a class="lnk" href="{{ '/atlas/' | relative_url }}#{% if ps_pin %}painting/{{ lead_slug }}{% else %}wines/{{ lead_slug }}{% endif %}">{% if ps_pin %}See {{ ps_pin.name }} on the Atlas{% else %}Its wines on the Atlas{% endif %}</a></div></div></div>
+  {% if hung.size > 1 %}<div class="wrap"><div class="hang">{% for t in hung %}{% if t.slug == lead_slug %}{% continue %}{% endif %}{% include cover.html slug=t.slug %}{% include painting-story.html slug=t.slug %}
+  <figure class="wk" id="{{ t.slug }}"><a href="#{{ t.slug }}" data-open="{{ t.slug }}" aria-label="{{ ps_alt | escape }}: look closer"><img src="{{ cover_mid }}" alt="" width="{{ cover_w }}" height="{{ cover_h }}" loading="lazy"></a><figcaption><b>{{ ps.title }}</b>{% if ps.artist != "" %}<span>{{ ps.artist }}</span>{% endif %}{% if ps_ok and ps.line != "" %}<i>{{ ps.line }}</i>{% endif %}<small>{{ t.title }}, {% if t.date_tbd %}date to be set{% else %}{{ t.date | date: "%-d %b %Y" }}{% endif %}</small></figcaption></figure>{% endfor %}</div></div>{% endif %}
+</section>
+{% endif %}
+{% endfor %}
+</div>
+
+{% for s in st %}{% assign slug = s[0] %}
+{% include cover.html slug=slug %}{% include painting-story.html slug=slug %}
+{% assign t = site.data.tastings | where: "slug", slug | first %}{% assign c = site.chapters | where: "slug", t.chapter | first %}
+{% assign why = site.data.your_words.paintings[slug] %}
+<dialog class="rd" data-for="{{ slug }}" aria-labelledby="h-{{ slug }}"><button type="button" class="x" data-close>Close</button>
+<div class="dl" style="--c:{{ c.color }}"><div class="dl__p"><div class="lk"><div><img src="{{ cover_src }}" alt="{{ ps_alt | escape }}" width="{{ cover_w }}" height="{{ cover_h }}" loading="lazy"></div></div>
+{% if paint %}<div class="dt"><span>Look closer</span>{% for d in paint.details %}<button type="button" aria-pressed="false" data-x="{{ d.box[0] }}" data-w="{{ d.box[2] }}" data-y="{{ d.y }}" data-t="{{ d.text | escape }}">{{ d.title }}</button>{% endfor %}<p aria-live="polite"></p><noscript><p>{% for d in paint.details %}{{ d.title }}: {{ d.text }} {% endfor %}</p></noscript></div>{% endif %}</div>
+<div class="dl__t"><h2 id="h-{{ slug }}" tabindex="-1">{{ ps.title }}</h2>{% if ps.artist != "" %}<p class="cap">{{ ps.artist }}</p>{% endif %}
+{% if ps_ok and ps.story != "" %}<p>{{ ps.story }}</p><p class="src">{% if ps.sources.size > 1 %}Sources{% else %}Source{% endif %}: {% for q in ps.sources %}<a href="{{ q.url }}" target="_blank" rel="noopener">{{ q.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
+{% if why and why != "" %}<h3>Why this painting for this night</h3><p>{{ why | escape }}</p>{% endif %}
+<dl>{% if ps_ok and ps.place != "" %}<dt>The place</dt><dd>{{ ps.place }}</dd>{% endif %}{% if ps_ok and ps.held != "" %}<dt>Where it hangs</dt><dd>{{ ps.held }}</dd>{% endif %}<dt>The evening</dt><dd><a class="lnk" href="{{ '/tastings/' | relative_url }}#{{ slug }}">{{ t.title }}</a>, {% if t.date_tbd %}date to be set{% else %}{{ t.date | date: "%-d %B %Y" }}{% endif %}</dd></dl>
+<div class="act">{% if t.status == "upcoming" %}<a class="btn b1" href="{{ '/tastings/' | relative_url }}#join-{{ slug }}">{% if t.date_tbd %}My availability{% else %}I'm coming{% endif %}</a>{% endif %}<a class="{% if t.status == 'upcoming' %}lnk{% else %}btn b1{% endif %}" href="{{ '/atlas/' | relative_url }}#{% if ps_pin %}painting/{{ slug }}{% else %}wines/{{ slug }}{% endif %}">{% if ps_pin %}See {{ ps_pin.name }} on the Atlas{% else %}Its wines on the Atlas{% endif %}</a></div>
+</div></div></dialog>
+{% endfor %}
+<script src="{{ '/assets/js/rooms.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

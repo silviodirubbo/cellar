@@ -3,7 +3,7 @@
   page (found in at least two of its wines), its chapter. Param: tasting.
 {%- endcomment -%}
 {%- capture el %}
-{%- if site.data.paintings[include.tasting.slug] %}<a href="{{ '/tastings/' | append: include.tasting.slug | append: '/look-closer/' | relative_url }}">Look closer: the painting →</a>{% endif -%}
+{%- if site.data.paintings[include.tasting.slug] %}<a href="{{ '/paintings/' | relative_url }}#{{ include.tasting.slug }}">Look closer: the painting →</a>{% endif -%}
 {%- assign el_grapes = site.grapes | sort: "order" -%}
 {%- for el_g in el_grapes -%}
   {%- include grape-wines.html wines=include.tasting.wines grape=el_g.title -%}

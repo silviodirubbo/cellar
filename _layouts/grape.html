@@ -17,14 +17,15 @@ layout: default
         <h1>{{ page.title }}<em><i>: </i>{{ gall.size }} wines</em></h1>
         <p class="gp__s">{{ gp.size }} poured{% if gu.size > 0 %}, {{ gu.size }} still to come{% endif %}. {% if blended == 0 %}Always on its own.{% elsif alone == 0 %}Always in a blend.{% else %}{{ alone }} on its own, {{ blended }} in a blend.{% endif %}</p>
         {% if words and words != "" %}<p class="gp__w">{{ words | escape }}</p>{% endif %}
+        <a class="btn b1" href="{{ '/atlas/' | relative_url }}#grape/{{ page.slug }}">See its places on the Atlas</a>
       </div>
-      <div class="gp__m">{% capture lb %}Map of the regions of our {{ page.title }}{% endcapture %}{% include map-regions.html poured=gp coming=gu links=true view="100 165 480 360" label=lb %}</div>
+      <div class="gp__m">{% capture under %}grape/{{ page.slug }}/{% endcapture %}{% capture lb %}Map of the regions of our {{ page.title }}{% endcapture %}{% include map-regions.html poured=gp coming=gu links=true under=under view="100 165 480 360" label=lb %}</div>
     </div>
 
     <h2 class="sub">By region</h2>
     {% for r in regions %}
     <div class="gr">
-      <div class="gr__h"><h3>{{ r.name }}</h3><span>{{ r.size }} wine{% if r.size != 1 %}s{% endif %}</span><a href="{{ '/wines/map/' | relative_url }}#{{ r.name | slugify: 'latin' }}">On the map →</a></div>
+      <div class="gr__h"><h3>{{ r.name }}</h3><span>{{ r.size }} wine{% if r.size != 1 %}s{% endif %}</span><a href="{{ '/atlas/' | relative_url }}#grape/{{ page.slug }}/{{ r.name | slugify: 'latin' }}">On the Atlas →</a></div>
       <ul class="gl">
         {% for w in r.items %}
         {% assign parts = w.blend | split: "," %}

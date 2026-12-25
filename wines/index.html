@@ -111,6 +111,7 @@ permalink: /wines/
               </li>
               {% endfor %}
             </ul>
+            <a class="wine__more-link" href="{{ '/atlas/' | relative_url }}#{{ w.region | slugify: 'latin' }}/{{ w.appellation | slugify: 'latin' }}" aria-label="{{ w.producer | escape }}, {{ w.name | escape }} on the Atlas">On the Atlas →</a>
             {% if w.url %}<a class="wine__more-link" href="{{ w.url }}" target="_blank" rel="noopener" aria-label="Read more about {{ w.producer | escape }} (opens another site)">Read more ↗</a>{% endif %}
           </div>
         </div>
@@ -129,28 +130,7 @@ permalink: /wines/
   {% endfor %}
 {% endfor %}
 
-<!-- ── Masthead ────────────────────────────────────────────── -->
-<header class="page-header page-header--tastings">
-  <div class="container">
-    <span class="section-label">Cellar book</span>
-    <h1 class="th-title">Wines<span class="th-title__dot">.</span></h1>
-    <p class="mt-3">Every bottle we have opened, and the ones waiting for their evening. Hover over a bottle, or tap it, for the wine and the tasting it belongs to.</p>
-    <div class="th-stats mt-4">
-      <span class="th-stat">
-        <span class="th-stat__num">{{ n_poured }}</span>
-        <span class="th-stat__label">Poured</span>
-      </span>
-      <span class="th-stat">
-        <span class="th-stat__num">{{ n_upcoming }}</span>
-        <span class="th-stat__label">Coming up</span>
-      </span>
-      <span class="th-stat">
-        <span class="th-stat__num">{{ n_producers }}</span>
-        <span class="th-stat__label">Producers</span>
-      </span>
-    </div>
-  </div>
-</header>
+<header class="ph"><div class="container"><h1>Wines</h1><p>{{ n_poured }} poured, {{ n_upcoming }} to come, from {{ n_producers }} producers. Tap a bottle for the wine, its evening and its place on the Atlas.</p></div></header>
 
 {% include cellar-wines.html %}
 <div class="container">{% include wine-ways.html on="bottles" %}</div>

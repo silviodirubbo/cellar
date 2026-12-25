@@ -1,0 +1,14 @@
+{%- comment -%}
+  The painting of an evening as the site may show it. Param: slug.
+  Sets: ps (its entry in _data/painting_stories.yml, nil without one),
+  ps_ok (true once its source was opened or Silvio marked it checked: only
+  then may line, story, held, place and sources show), ps_pin (its place on the
+  Atlas, or nil) and ps_alt (title and artist).
+{%- endcomment -%}
+{%- assign ps = site.data.painting_stories[include.slug] -%}
+{%- assign ps_ok = false -%}{%- assign ps_pin = nil -%}{%- assign ps_alt = nil -%}
+{%- if ps -%}
+  {%- if ps.opened == true or ps.checked == true -%}{%- assign ps_ok = true -%}{%- endif -%}
+  {%- if ps_ok or ps.pin_from_title == true -%}{%- assign ps_pin = ps.pin -%}{%- endif -%}
+  {%- assign ps_alt = ps.title -%}{%- if ps.artist != "" -%}{%- capture ps_alt %}{{ ps.title }}, {{ ps.artist }}{% endcapture -%}{%- endif -%}
+{%- endif -%}

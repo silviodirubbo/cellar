@@ -1,11 +1,6 @@
-{%- comment -%} The three ways into the wines. Param: on (bottles, map, grapes). Needs cellar-wines.html. {%- endcomment -%}
+{%- comment -%} The two ways into the wines. Param: on (bottles, grapes). Needs cellar-wines.html. {%- endcomment -%}
 {%- assign ww_all = wines_poured | concat: wines_coming -%}
-{%- assign ww_regions = ww_all | map: "region" | uniq -%}
-{%- comment -%} Alsace is on the map before its wines are chosen {%- endcomment -%}
-{%- assign ww_n = ww_regions.size -%}
-{%- unless ww_regions contains "Alsace" -%}{%- assign ww_n = ww_n | plus: 1 -%}{%- endunless -%}
 <nav class="ways" aria-label="Ways to browse the wines">
   <a href="{{ '/wines/' | relative_url }}"{% if include.on == "bottles" %} class="on" aria-current="page"{% endif %}>Bottles <small>{{ ww_all.size }}</small></a>
-  <a href="{{ '/wines/map/' | relative_url }}"{% if include.on == "map" %} class="on" aria-current="page"{% endif %}>Map <small>{{ ww_n }} regions</small></a>
   <a href="{{ '/wines/grapes/' | relative_url }}"{% if include.on == "grapes" %} class="on" aria-current="page"{% endif %}>Grapes <small>{{ site.grapes.size }}</small></a>
 </nav>

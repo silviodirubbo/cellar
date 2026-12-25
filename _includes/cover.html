@@ -2,18 +2,19 @@
   The cover (painting or photo) of an evening. Params: slug.
   Sets: cover_key (path under assets/tastings/, nil without a cover),
   cover_src (small copy; without the side bands when paintings.yml has a
-  trim), cover_w and cover_h, and paint (its entry in _data/paintings.yml:
+  trim), cover_mid (the same, 700 px wide), cover_w and cover_h, and paint (its entry in _data/paintings.yml:
   title, artist, details; nil when the cover is not a credited painting).
 {%- endcomment -%}
 {%- capture cover_prefix %}/assets/tastings/{{ include.slug }}/cover{% endcapture -%}
 {%- assign cover_file = site.static_files | where_exp: "f", "f.path contains cover_prefix" | first -%}
-{%- assign cover_key = nil -%}{%- assign cover_src = nil -%}
+{%- assign cover_key = nil -%}{%- assign cover_src = nil -%}{%- assign cover_mid = nil -%}
 {%- assign paint = site.data.paintings[include.slug] -%}
 {%- if cover_file -%}
   {%- assign cover_key = cover_file.path | remove_first: "/assets/tastings/" -%}
   {%- assign cover_size = site.data.image_sizes[cover_key] -%}
   {%- assign cover_w = cover_size[0] -%}{%- assign cover_h = cover_size[1] -%}
   {%- capture cover_src %}{% include small-image.html key=cover_key %}{% endcapture -%}
+  {%- capture cover_mid %}{% include small-image.html key=cover_key mid=true %}{% endcapture -%}
   {%- assign look_key = include.slug | append: "/look" -%}
   {%- assign look_print = site.data.small_images[look_key] -%}
   {%- if paint.trim and look_print -%}

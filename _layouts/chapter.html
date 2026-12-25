@@ -55,7 +55,7 @@ layout: default
         <div class="lnk">
           {% unless t.status == "past" %}<a href="{{ '/tastings/' | relative_url }}#join-{{ t.slug }}">{% if t.date_tbd %}My availability{% else %}I'm coming{% endif %} →</a>{% endunless %}
           {% if t.slides %}<a href="{{ '/tastings/' | append: t.slug | append: '/' | relative_url }}">Presentation →</a>{% endif %}
-          {% if paint %}<a href="{{ '/tastings/' | append: t.slug | append: '/look-closer/' | relative_url }}">Look closer →</a>{% endif %}
+          {% if paint %}<a href="{{ '/paintings/' | relative_url }}#{{ t.slug }}">Look closer →</a>{% endif %}
           {% include night-after-ready.html slug=t.slug %}
           {% if recap %}<a href="{{ '/tastings/' | append: t.slug | append: '/night-after/' | relative_url }}">The night after →</a>{% endif %}
           <a href="{{ '/tastings/' | relative_url }}#{{ t.slug }}">On the calendar →</a>
@@ -89,7 +89,7 @@ layout: default
     <nav class="go" aria-label="From this chapter">
       {% capture gg %}{% assign grapes = site.grapes | sort: "order" %}{% for g in grapes %}{% include grape-wines.html wines=ch_wines grape=g.title %}{% if gw.size > 0 %}<a href="{{ g.url | relative_url }}">{{ g.title }} <i>{{ gw.size }}</i></a>{% endif %}{% endfor %}{% endcapture %}
       {% if gg contains "<a" %}<div><small>Grapes in this chapter</small>{{ gg }}</div>{% endif %}
-      <div><small>On the map</small>{% if chapter.slug == "alsace" %}<a href="{{ '/wines/map/' | relative_url }}#alsace">Alsace</a>{% elsif regions.size > 0 and regions.size < 4 %}{% for r in regions %}<a href="{{ '/wines/map/' | relative_url }}#{{ r | slugify: 'latin' }}">{{ r }}</a>{% endfor %}{% else %}<a href="{{ '/wines/map/' | relative_url }}">All regions</a>{% endif %}</div>
+      <div><small>On the map</small>{% if chapter.slug == "alsace" %}<a href="{{ '/atlas/' | relative_url }}#alsace">Alsace</a>{% elsif regions.size > 0 and regions.size < 4 %}{% for r in regions %}<a href="{{ '/atlas/' | relative_url }}#{{ r | slugify: 'latin' }}">{{ r }}</a>{% endfor %}{% else %}<a href="{{ '/atlas/' | relative_url }}">All regions</a>{% endif %}</div>
       <div><small>Next chapter</small><a href="{{ nx.url | relative_url }}">{{ nx.title }} →</a></div>
     </nav>
   </div>

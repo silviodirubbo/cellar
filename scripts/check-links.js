@@ -18,6 +18,22 @@ const root = path.resolve(process.argv[2] || '_site');
 const SITE = 'https://cellargeneve.com';
 // fragments handled by JavaScript (forms.js), not by an element id
 const SCRIPT_ANCHORS = /^(join-|propose$)/;
+// addresses inside the Atlas (assets/js/atlas.js): a painting, a grape, an
+// evening's wines, or a region with an appellation; the parts must exist
+const yaml = require('js-yaml');
+const data = (f) => yaml.load(fs.readFileSync(path.join(__dirname, '..', '_data', f), 'utf8'));
+const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const regions = new Set(Object.keys(data('places.yml').regions).map(slug));
+const evenings = new Set(data('tastings.yml').map((t) => t.slug));
+const stories = data('painting_stories.yml');
+const grapes = new Set(fs.readdirSync(path.join(__dirname, '..', '_grapes')).map((f) => f.replace(/\.md$/, '')));
+function onAtlas(hash) {
+  const [a, b, c] = hash.split('/');
+  if (a === 'painting') return !!(stories[b] && stories[b].pin);
+  if (a === 'grape') return grapes.has(b) && (!c || regions.has(c));
+  if (a === 'wines') return evenings.has(b);
+  return regions.has(a);
+}
 
 const files = [];
 (function walk(dir) {
@@ -53,6 +69,10 @@ function check(from, url) {
   if (!r) return;
   const page = path.relative(root, from);
   if (!fs.existsSync(r.abs)) { problems.push(`${page}: ${url} (not found)`); return; }
+  if (r.hash && r.abs === path.join(root, 'atlas', 'index.html')) {
+    if (!onAtlas(decodeURIComponent(r.hash))) problems.push(`${page}: ${url} (not a place on the Atlas)`);
+    return;
+  }
   if (r.hash && r.abs.endsWith('.html') && !SCRIPT_ANCHORS.test(r.hash)) anchors.push([page, url, r.abs, r.hash]);
 }
 

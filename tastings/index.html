@@ -9,59 +9,22 @@ permalink: /tastings/
 {% assign upcoming_tbd   = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", true %}
 {% assign upcoming       = upcoming_fixed | concat: upcoming_tbd %}
 {% assign past           = site.data.tastings | where: "status", "past" | sort: "date" | reverse %}
-{% assign first_ever     = site.data.tastings | where: "status", "past" | sort: "date" | first %}
 {% assign next           = upcoming_fixed | first %}
-{% assign wine_count = 0 %}
-{% for t in past %}{% assign wine_count = wine_count | plus: t.wines.size %}{% endfor %}
 {% assign all_tags = "" | split: "" %}
 {% for t in site.data.tastings %}{% assign all_tags = all_tags | concat: t.tags %}{% endfor %}
 {% assign tag_counts = all_tags | group_by_exp: "t", "t" %}
 {% assign chapters_sorted = site.chapters | sort: "order" %}
 
-<!-- ── Masthead ────────────────────────────────────────────── -->
-<header class="page-header page-header--tastings">
-  <div class="container">
-    <span class="section-label">Events</span>
-    <div class="th-head">
-      <h1 class="th-title">Tastings<span class="th-title__dot">.</span></h1>
-      {% if next %}
-      {% capture next_attrs %}{% include evening-attrs.html tasting=next %}{% endcapture %}
-      <div class="th-next">
-        <p class="th-next__when">Next: {{ next.date | date: "%a %-d %B" }}, {{ ev_start }}{% if avail_left == 0 %} &middot; Fully booked{% elsif avail_left == 1 %} &middot; 1 place left{% elsif avail_left %} &middot; {{ avail_left }} places left{% endif %}</p>
-        <p class="th-next__title">{{ next.title }}</p>
-        <div class="th-next__actions">
-          <button type="button" class="btn btn--green th-cta signup-btn" data-join-next {{ next_attrs }}>I'm coming</button>
-          <button type="button" class="btn btn--text th-propose js-open-propose">Propose a topic</button>
-        </div>
-      </div>
-      {% else %}
-      <button type="button" class="btn btn--green th-cta js-open-propose">Propose a topic</button>
-      {% endif %}
-    </div>
-    <p class="mt-3">One grape, one place, one evening at a time. Everything we've poured and everything in the pipeline, on a single line from tonight backwards.</p>
-    <div class="th-stats mt-4">
-      <a class="th-stat" href="#coming-up">
-        <span class="th-stat__num">{{ upcoming.size }}</span>
-        <span class="th-stat__label">Coming up ↓</span>
-      </a>
-      <a class="th-stat" href="#archive">
-        <span class="th-stat__num">{{ past.size }}</span>
-        <span class="th-stat__label">Evenings held ↓</span>
-      </a>
-      <span class="th-stat">
-        <span class="th-stat__num">{{ wine_count }}</span>
-        <span class="th-stat__label">Wines opened</span>
-      </span>
-    </div>
-  </div>
-</header>
-
-<!-- ── The timeline ────────────────────────────────────────── -->
-<section class="timeline">
-  <div class="container">
-
-    {% include subscribe.html %}
-
+{% comment %}
+  One tile per evening; it opens the full details (_includes/evening-window.html,
+  assets/js/rooms.js). Addresses that must keep working: #<slug> (calendar
+  entries, shared links), #join-<slug> and #propose (forms.js), #subscribe,
+  #coming-up, #archive.
+{% endcomment %}
+<div class="d-tast">
+<header class="ph"><div class="wrap"><h1>Tastings</h1><p>What is next, what we have done, and how to join. Choose an evening for its wines, its cost and its presentation.</p></div></header>
+<div class="wrap">
+  <div class="tb">{% include subscribe.html %}
     <!-- Filter toolbar: a single button revealing a hidden dropdown panel -->
     <div class="filter-toolbar">
       <button type="button" class="filter-toggle" id="filterToggle"
@@ -120,225 +83,49 @@ permalink: /tastings/
         </div>
       </div>
     </div>
-
-    <div class="tl">
-
-      <!-- Today -->
-      <div class="tl-row tl-row--today" id="coming-up">
-        <div class="tl-row__date"><span class="tl-row__today-word">Today</span></div>
-        <span class="tl-node tl-node--today" aria-hidden="true"></span>
-        <div class="tl-row__label">
-          <span class="js-today">{{ site.time | date: "%A %-d %B %Y" }}</span>, Geneva.
-          {% if upcoming.size > 0 %}The road ahead:{% endif %}
-        </div>
-      </div>
-
-      <!-- Upcoming -->
-      {% for tasting in upcoming %}
-      {% capture cover_prefix %}/assets/tastings/{{ tasting.slug }}/cover{% endcapture %}
-      {% assign cover = site.static_files | where_exp: "f", "f.path contains cover_prefix" | first %}
-      {% if cover %}{% assign cover_key = cover.path | remove_first: "/assets/tastings/" %}{% endif %}
-      <article class="tl-row tl-row--upcoming {% if next and tasting.slug == next.slug %}tl-row--next{% endif %}"
-               id="{{ tasting.slug }}" data-tags="{{ tasting.tags | join: ',' }}" data-chapter="{{ tasting.chapter }}">
-
-        {% if tasting.date_tbd %}
-        <div class="tl-row__date">
-          <span class="sr-only">Date to be announced</span>
-          <span class="tl-row__day tl-row__day--tbd" aria-hidden="true">?</span>
-          <span class="tl-row__mon" aria-hidden="true">date TBD</span>
-        </div>
-        {% else %}
-        {% capture ev_attrs %}{% include evening-attrs.html tasting=tasting %}{% endcapture %}
-        <time class="tl-row__date" datetime="{{ ev_day }}T{{ ev_start }}">
-          <span class="sr-only">{{ tasting.date | date: '%A %-d %B %Y' }}, {{ ev_start }}</span>
-          <span class="tl-row__dow" aria-hidden="true">{{ tasting.date | date: "%a" }}</span>
-          <span class="tl-row__day" aria-hidden="true">{{ tasting.date | date: "%-d" }}</span>
-          <span class="tl-row__mon" aria-hidden="true">{{ tasting.date | date: "%b %Y" }}</span>
-          <span class="tl-row__time" aria-hidden="true">{{ ev_start }}</span>
-        </time>
-        {% endif %}
-        <span class="tl-node {% if tasting.date_tbd %}tl-node--tbd{% endif %}" aria-hidden="true"></span>
-
-        {% assign is_next = false %}
-        {% if next and tasting.slug == next.slug %}{% assign is_next = true %}{% endif %}
-        {% assign chapter_obj = nil %}
-        {% if tasting.chapter %}{% assign chapter_obj = site.chapters | where: "slug", tasting.chapter | first %}{% endif %}
-        <div class="tl-card {% if is_next %}tl-card--feature{% endif %}"
-             style="{% if chapter_obj %}--chapter-accent: {{ chapter_obj.color }};{% endif %}{% if is_next and cover %}background-image: url('{% include small-image.html key=cover_key %}');{% endif %}">
-          {% if is_next %}<span class="tl-card__ghost" aria-hidden="true">{{ tasting.date | date: "%-d" }}</span>{% endif %}
-          {% if cover and is_next == false %}
-          {% assign sz = site.data.image_sizes[cover_key] %}
-          <div class="tl-card__cover"><img src="{% include small-image.html key=cover_key %}" alt="" loading="lazy"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}></div>
-          {% endif %}
-          <div class="tl-card__body">
-            {% if is_next %}
-            <span class="tl-card__flag">Next tasting<span class="js-countdown" data-date="{{ tasting.date }}"></span></span>
-            {% endif %}
-            {% if chapter_obj %}
-            <a class="chapter-tag" href="{{ chapter_obj.url | relative_url }}">{{ chapter_obj.title }}</a>
-            {% endif %}
-            <h2 class="tl-card__title">{{ tasting.title }}</h2>
-            {% capture avail_html %}{% include availability.html tasting=tasting %}{% endcapture %}
-            {% assign avail_html = avail_html | strip %}
-            <div class="tl-card__where">
-              {{ tasting.region }}{% if tasting.location %} &middot; {{ tasting.location }}{% endif %}
-              {% if avail_html != "" %} &middot; {{ avail_html }}{% elsif tasting.capacity %} &middot; <span class="text-gold">{{ tasting.capacity }} spots</span>{% endif %}
-              {% if tasting.cost_estimate != "" and tasting.cost_estimate %} &middot; ~{{ tasting.cost_estimate }}{% endif %}
-            </div>
-            {% include tasting-description.html tasting=tasting class="tl-card__desc" %}
-
-            {% if tasting.wines.size > 0 %}
-              {% if is_next %}
-              <div class="tl-card__menu">
-                <span class="wine-menu__label">On the table</span>
-                <ol class="wine-menu wine-menu--dark">
-                  {% for wine in tasting.wines %}
-                  <li class="wine-line">
-                    <span class="wine-line__main">
-                      <span class="wine-line__name">{{ wine.producer }} · <em>{{ wine.name }}</em></span>
-                      <span class="wine-line__dots" aria-hidden="true"></span>
-                      <span class="wine-line__vintage">{{ wine.vintage }}</span>
-                    </span>
-                    <span class="wine-line__detail">{{ wine.appellation }}{% if wine.blend %} &middot; {{ wine.blend }}{% endif %}</span>
-                  </li>
-                  {% endfor %}
-                </ol>
-              </div>
-              {% else %}
-              <details class="lineup">
-                <summary class="lineup__toggle">On the table: {{ tasting.wines.size }} wines</summary>
-                <ol class="wine-menu">
-                  {% for wine in tasting.wines %}
-                  <li class="wine-line">
-                    <span class="wine-line__main">
-                      <span class="wine-line__name">{{ wine.producer }} · <em>{{ wine.name }}</em></span>
-                      <span class="wine-line__dots" aria-hidden="true"></span>
-                      <span class="wine-line__vintage">{{ wine.vintage }}</span>
-                    </span>
-                    <span class="wine-line__detail">{{ wine.appellation }}{% if wine.blend %} &middot; {{ wine.blend }}{% endif %}</span>
-                  </li>
-                  {% endfor %}
-                </ol>
-              </details>
-              {% endif %}
-            {% endif %}
-
-            {% include evening-links.html tasting=tasting %}
-
-            <div class="tl-card__foot card-actions">
-              {% if tasting.date_tbd %}
-                <button type="button" class="card-actions__primary avail-btn" data-slug="{{ tasting.slug }}" data-title="{{ tasting.title }}">My availability</button>
-              {% else %}
-                <button type="button" class="card-actions__primary signup-btn"{% if is_next %} data-join-next{% endif %} {{ ev_attrs }}>I'm coming</button>
-              {% endif %}
-              <div class="card-actions__links">
-                {% unless tasting.date_tbd %}
-                <button type="button" class="card-link js-ics" {{ ev_attrs }}>Add to calendar</button>
-                {% endunless %}
-                {% if tasting.slides %}
-                <a href="{{ site.baseurl }}/tastings/{{ tasting.slug }}/" class="card-link">Presentation</a>
-                {% endif %}
-                <button type="button" class="card-link share-btn" data-slug="{{ tasting.slug }}" data-slides="{{ tasting.slides }}" data-upcoming data-date="{% unless tasting.date_tbd %}{{ tasting.date | date: '%Y-%m-%d' }}{% endunless %}">Share</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-      {% endfor %}
-      <p class="filter-empty filter-empty--upcoming text-light" hidden aria-live="polite">No upcoming tastings match this filter.</p>
-
-      <!-- Divider -->
-      <div class="tl-row tl-row--divider" id="archive">
-        <div class="tl-row__date"></div>
-        <span class="tl-node tl-node--hollow" aria-hidden="true"></span>
-        <div class="tl-row__label">Previously poured: {{ past.size }} evening{% if past.size != 1 %}s{% endif %}, {{ wine_count }} wines</div>
-      </div>
-
-      <!-- Past -->
-      {% for tasting in past %}
-      {% capture cover_prefix %}/assets/tastings/{{ tasting.slug }}/cover{% endcapture %}
-      {% assign cover = site.static_files | where_exp: "f", "f.path contains cover_prefix" | first %}
-      {% if cover %}{% assign cover_key = cover.path | remove_first: "/assets/tastings/" %}{% endif %}
-      <article class="tl-row tl-row--past" id="{{ tasting.slug }}" data-tags="{{ tasting.tags | join: ',' }}" data-chapter="{{ tasting.chapter }}">
-
-        <time class="tl-row__date" datetime="{{ tasting.date }}">
-          <span class="sr-only">{{ tasting.date | date: '%A %-d %B %Y' }}</span>
-          <span class="tl-row__dow" aria-hidden="true">{{ tasting.date | date: "%a" }}</span>
-          <span class="tl-row__day tl-row__day--past" aria-hidden="true">{{ tasting.date | date: "%-d" }}</span>
-          <span class="tl-row__mon" aria-hidden="true">{{ tasting.date | date: "%b %Y" }}</span>
-        </time>
-        <span class="tl-node tl-node--past" aria-hidden="true"></span>
-
-        {% assign chapter_obj = nil %}
-        {% if tasting.chapter %}{% assign chapter_obj = site.chapters | where: "slug", tasting.chapter | first %}{% endif %}
-        <details class="past-entry" style="{% if chapter_obj %}--chapter-accent: {{ chapter_obj.color }};{% endif %}">
-          <summary class="past-entry__head">
-            {% if cover %}
-              {% assign sz = site.data.image_sizes[cover_key] %}
-              <img class="past-entry__thumb" src="{% include small-image.html key=cover_key thumb=true %}" alt="" loading="lazy"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}>
-            {% else %}
-              <span class="past-entry__thumb past-entry__thumb--empty" aria-hidden="true"></span>
-            {% endif %}
-            <span class="past-entry__main">
-              <span class="past-entry__title">
-                {% if chapter_obj %}<span class="chapter-dot" aria-hidden="true"></span>{% endif %}
-                {{ tasting.title }}
-              </span>
-              <span class="past-entry__where">
-                {{ tasting.region }}{% if tasting.location %} &middot; {{ tasting.location }}{% endif %}
-                {% if tasting.wines.size > 0 %} &middot; {{ tasting.wines.size }} wines{% endif %}
-              </span>
-            </span>
-            <span class="past-entry__chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="past-entry__body">
-            {% include tasting-description.html tasting=tasting class="past-entry__desc" %}
-            {% if tasting.wines.size > 0 %}
-            <ol class="wine-menu">
-              {% for wine in tasting.wines %}
-              <li class="wine-line">
-                <span class="wine-line__main">
-                  <span class="wine-line__name">{{ wine.producer }} · <em>{{ wine.name }}</em></span>
-                  <span class="wine-line__dots" aria-hidden="true"></span>
-                  <span class="wine-line__vintage">{{ wine.vintage }}</span>
-                </span>
-                <span class="wine-line__detail">{{ wine.appellation }}{% if wine.blend %} &middot; {{ wine.blend }}{% endif %}</span>
-              </li>
-              {% endfor %}
-            </ol>
-            {% endif %}
-            {% include evening-links.html tasting=tasting chapter=true %}
-            <div class="past-entry__foot card-actions__links">
-              {% if tasting.slides %}
-                <a href="{{ site.baseurl }}/tastings/{{ tasting.slug }}/" class="card-link">Presentation</a>
-              {% else %}
-                <span class="card-actions__note">Presentation coming</span>
-              {% endif %}
-              {% include night-after-ready.html slug=tasting.slug %}
-              {% if recap %}<a href="{{ '/tastings/' | append: tasting.slug | append: '/night-after/' | relative_url }}" class="card-link">The night after</a>{% endif %}
-              <button type="button" class="card-link share-btn" data-slug="{{ tasting.slug }}" data-slides="{{ tasting.slides }}">Share</button>
-            </div>
-          </div>
-        </details>
-      </article>
-      {% endfor %}
-      <p class="filter-empty filter-empty--past text-light" hidden aria-live="polite">No past tastings match this filter.</p>
-
-      <!-- Terminus -->
-      <div class="tl-row tl-row--end">
-        <div class="tl-row__date"></div>
-        <span class="tl-node tl-node--hollow" aria-hidden="true"></span>
-        <div class="tl-row__label">
-          The cellar opened {% if first_ever %}{{ first_ever.date | date: "%B %Y" }}{% endif %}:
-          <button type="button" class="tl-end-link js-open-propose">propose the next theme →</button>
-        </div>
-      </div>
-
-    </div>
-
   </div>
-</section>
+
+  <h2 class="sech" id="coming-up">Next evenings</h2>
+  <div class="tiles tiles--up">
+  {% for t in upcoming %}
+    {% include cover.html slug=t.slug %}{% assign c = site.chapters | where: "slug", t.chapter | first %}
+    {% capture av %}{% include availability.html tasting=t %}{% endcapture %}{% assign av_n = avail_left %}
+    {% unless t.date_tbd %}{% capture attrs %}{% include evening-attrs.html tasting=t %}{% endcapture %}{% endunless %}
+    <article class="tl-row tl-row--upcoming tile{% if t.slug == next.slug %} tile--next{% endif %}{% unless cover_src %} tile--bare{% endunless %}" id="{{ t.slug }}" data-tags="{{ t.tags | join: ',' }}" data-chapter="{{ t.chapter }}" style="--c:{{ c.color | default: '#2C4A3E' }}">
+      <a class="tile__o" href="#{{ t.slug }}" data-open="{{ t.slug }}">
+        {% if cover_src %}<span class="tile__p"><img src="{{ cover_mid }}"{% if t.slug == next.slug %} srcset="{{ cover_mid }} 700w, {{ cover_src }} 1400w" sizes="(max-width: 760px) 95vw, 740px"{% endif %} alt="" width="{{ cover_w }}" height="{{ cover_h }}"{% unless forloop.first %} loading="lazy"{% endunless %}></span>{% endif %}
+        <span class="tile__t"><span class="tile__k">{% if t.slug == next.slug %}Next evening{% else %}{{ c.title }}{% endif %}</span><b>{{ t.title | remove: " (TBD)" | remove: " chapter tasting" }}</b>
+        <span class="tile__d">{% if t.date_tbd %}Date to be set{% else %}{{ t.date | date: "%a %-d %b %Y" }}, {{ ev_start }}{% endif %}</span>
+        <small>{% if av_n == 0 %}Fully booked{% elsif av_n == 1 %}1 place left{% elsif av_n %}{{ av_n }} places left{% else %}{{ t.capacity | default: 6 }} places{% endif %}{% if t.cost_estimate and t.cost_estimate != "" %}, about {{ t.cost_estimate }}{% endif %}{% if t.wines.size > 0 %}, {{ t.wines.size }} wines{% endif %}</small></span>
+      </a>
+      <div class="tile__a">{% if t.date_tbd %}<button type="button" class="btn b2 avail-btn" data-slug="{{ t.slug }}" data-title="{{ t.title }}">My availability</button>{% else %}<button type="button" class="btn b2 signup-btn"{% if t.slug == next.slug %} data-join-next{% endif %} {{ attrs }}>I'm coming</button>{% endif %}</div>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="filter-empty filter-empty--upcoming" hidden aria-live="polite">No upcoming tastings match this filter.</p>
+
+  <section class="prop"><div><h2>Propose a topic</h2><p>A grape, a region, a theme you would like to taste? Every suggestion is read.</p></div><button type="button" class="btn b1 js-open-propose">Propose a topic</button></section>
+
+  <h2 class="sech" id="archive">Past evenings</h2>
+  <div class="tiles">
+  {% for t in past %}
+    {% include cover.html slug=t.slug %}{% assign c = site.chapters | where: "slug", t.chapter | first %}
+    <article class="tl-row tl-row--past tile{% unless cover_src %} tile--bare{% endunless %}" id="{{ t.slug }}" data-tags="{{ t.tags | join: ',' }}" data-chapter="{{ t.chapter }}" style="--c:{{ c.color | default: '#2C4A3E' }}">
+      <a class="tile__o" href="#{{ t.slug }}" data-open="{{ t.slug }}">
+        {% if cover_src %}<span class="tile__p"><img src="{{ cover_mid }}" alt="" width="{{ cover_w }}" height="{{ cover_h }}" loading="lazy"></span>{% endif %}
+        <span class="tile__t"><b>{{ t.title }}</b><span class="tile__d">{{ t.date | date: "%-d %b %Y" }}</span><small>{{ c.title }}, {{ t.wines.size }} wines</small></span>
+      </a>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="filter-empty filter-empty--past" hidden aria-live="polite">No past tastings match this filter.</p>
+</div>
+</div>
+
+{% for t in upcoming %}{% include evening-window.html tasting=t %}{% endfor %}
+{% for t in past %}{% include evening-window.html tasting=t %}{% endfor %}
 
 {% if next %}{% include next-bar.html tasting=next %}{% endif %}
 {% include forms-modals.html %}
+<script src="{{ '/assets/js/rooms.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/forms.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

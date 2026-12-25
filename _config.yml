@@ -75,6 +75,7 @@ defaults:
       type: "look"
     values:
       layout: "look-closer"
+      sitemap: false
   - scope:
       path: ""
       type: "grapes"

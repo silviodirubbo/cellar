@@ -1,0 +1,36 @@
+{%- comment -%}
+  Everything about one evening, in the window its tile opens (rooms.js):
+  date, time, place, cost, places, wines, deck, recap. Param: tasting.
+{%- endcomment -%}
+{%- assign t = include.tasting -%}
+{%- include cover.html slug=t.slug -%}{%- include painting-story.html slug=t.slug -%}{%- include night-after-ready.html slug=t.slug -%}
+{%- assign w_c = site.chapters | where: "slug", t.chapter | first -%}
+{%- capture w_av %}{% include availability.html tasting=t %}{% endcapture -%}
+{%- unless t.date_tbd %}{% capture w_attrs %}{% include evening-attrs.html tasting=t %}{% endcapture %}{% endunless -%}
+<dialog class="rd ev" data-for="{{ t.slug }}" aria-labelledby="h-{{ t.slug }}" style="--c:{{ w_c.color | default: '#2C4A3E' }}"><button type="button" class="x" data-close>Close</button>
+<div class="ev__g">
+  {% if cover_src %}<div class="ev__p"><img src="{{ cover_src }}" srcset="{{ cover_mid }} 700w, {{ cover_src }} 1400w" sizes="(max-width: 760px) 95vw, 500px" alt="{{ ps_alt | escape }}" width="{{ cover_w }}" height="{{ cover_h }}" loading="lazy">{% if ps %}<p class="cap">{{ ps_alt }}. <a class="lnk" href="{{ '/paintings/' | relative_url }}#{{ t.slug }}">Look closer</a></p>{% endif %}</div>{% endif %}
+  <div class="ev__t">
+    {% if w_c %}<a class="ev__c" href="{{ w_c.url | relative_url }}">{{ w_c.title }}</a>{% endif %}
+    <h2 id="h-{{ t.slug }}" tabindex="-1">{{ t.title | remove: " (TBD)" }}</h2>
+    {% include tasting-description.html tasting=t class="ev__d" %}
+    <dl>
+      <dt>Date</dt><dd>{% if t.date_tbd %}Date to be set{% else %}<time datetime="{{ t.date }}">{{ t.date | date: "%A %-d %B %Y" }}</time>{% endif %}</dd>
+      {% if t.status == "upcoming" and t.date_tbd != true %}<dt>Time</dt><dd>{{ ev_start }} to {{ ev_end }}</dd>{% elsif t.start_time %}<dt>Time</dt><dd>{{ t.start_time }}</dd>{% endif %}
+      {% if t.location %}<dt>Where</dt><dd>{{ t.location }}</dd>{% endif %}
+      {% if t.cost_estimate and t.cost_estimate != "" %}<dt>Cost</dt><dd>About {{ t.cost_estimate }}, wine and food</dd>{% elsif t.status == "upcoming" %}<dt>Cost</dt><dd>To be set. The bottles are shared, plus about 10 CHF each for food.</dd>{% endif %}
+      {% if t.status == "upcoming" %}<dt>Places</dt><dd>{% if avail_left == 0 %}Fully booked{% elsif avail_left %}{{ avail_left }} of {{ avail_capacity }} left{% else %}{{ avail_capacity }}{% endif %}</dd>{% endif %}
+    </dl>
+    <div class="act">
+      {% if t.status == "upcoming" %}{% if t.date_tbd %}<button type="button" class="btn b1 avail-btn" data-slug="{{ t.slug }}" data-title="{{ t.title }}">My availability</button>{% else %}<button type="button" class="btn b1 signup-btn" {{ w_attrs }}>I'm coming</button><button type="button" class="lnk js-ics" {{ w_attrs }}>Add to calendar</button>{% endif %}{% endif %}
+      {% if t.slides %}<a class="lnk" href="{{ '/tastings/' | append: t.slug | append: '/' | relative_url }}">Presentation</a>{% endif %}
+      {% if recap %}<a class="lnk" href="{{ '/tastings/' | append: t.slug | append: '/night-after/' | relative_url }}">The night after</a>{% endif %}
+      {% if t.wines.size > 0 %}<a class="lnk" href="{{ '/atlas/' | relative_url }}#wines/{{ t.slug }}">Its wines on the Atlas</a>{% endif %}
+      <button type="button" class="lnk share-btn" data-slug="{{ t.slug }}" data-slides="{{ t.slides }}"{% if t.status == "upcoming" %} data-upcoming data-date="{% unless t.date_tbd %}{{ t.date | date: '%Y-%m-%d' }}{% endunless %}"{% endif %}>Share</button>
+    </div>
+  </div>
+</div>
+<div class="ev__w"><h3>{% if t.wines.size > 0 %}On the table{% else %}The wines are not chosen yet{% endif %}</h3>
+{% if t.wines.size > 0 %}<ol>{% for w in t.wines %}<li>{% if w.image %}{% assign sz = site.data.image_sizes[w.image] %}<span><img src="{% include small-image.html key=w.image %}" alt="" loading="lazy"{% if sz %} width="{{ sz[0] }}" height="{{ sz[1] }}"{% endif %}></span>{% else %}<span></span>{% endif %}<div><b>{{ w.producer }}</b><em>{{ w.name }}{% if w.vintage %} {{ w.vintage }}{% endif %}</em><small>{{ w.appellation }}{% if w.blend %}. {{ w.blend }}{% endif %}</small></div></li>{% endfor %}</ol>{% endif %}
+{% capture w_gr %}{% assign w_all = site.grapes | sort: "order" %}{% for g in w_all %}{% include grape-wines.html wines=t.wines grape=g.title %}{% if gw.size > 0 %}<a class="lnk" href="{{ g.url | relative_url }}">{{ g.title }}</a> {% endif %}{% endfor %}{% endcapture %}{% if w_gr contains "<a" %}<p>Its grapes: {{ w_gr }}</p>{% endif %}
+</div></dialog>

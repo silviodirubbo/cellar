@@ -1,0 +1,5 @@
+{%- comment -%} A chapter's evenings as dots, held ones filled. Param: chapter. Sets dots_held, dots_total. {%- endcomment -%}
+{%- assign dots_items = site.data.tastings | where: "chapter", include.chapter.slug | sort: "chapter_order" -%}
+{%- assign dots_held = dots_items | where: "status", "past" | size -%}
+{%- assign dots_total = dots_items.size | at_least: include.chapter.planned_total -%}
+<span class="pdots" role="img" aria-label="{{ dots_held }} of {{ dots_total }} evenings held">{% for i in (1..dots_total) %}<i{% if i <= dots_held %} class="on"{% endif %}></i>{% endfor %}</span>

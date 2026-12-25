@@ -16,11 +16,13 @@
       <span></span>
     </button>
 
+    {% comment %} One job per section. The small line shows in the phone menu only. {% endcomment %}
     <ul class="nav__links" id="nav-links">
-      <li class="nav__item"><a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Home</a></li>
-      <li class="nav__item"><a href="{{ '/chapters/' | relative_url }}" {% if page.url contains '/chapters' %}class="active"{% endif %}>Chapters</a></li>
-      <li class="nav__item"><a href="{{ '/tastings/' | relative_url }}" {% if page.url contains '/tastings' %}class="active"{% endif %}>Tastings</a></li>
-      <li class="nav__item"><a href="{{ '/wines/' | relative_url }}" {% if page.url contains '/wines' %}class="active"{% endif %}>Wines</a></li>
+      <li class="nav__item"><a href="{{ '/tastings/' | relative_url }}"{% if page.url contains '/tastings' %} class="active"{% endif %}>Tastings<small>Dates, sign-up, past evenings</small></a></li>
+      <li class="nav__item"><a href="{{ '/chapters/' | relative_url }}"{% if page.url contains '/chapters' %} class="active"{% endif %}>Chapters<small>The path we follow</small></a></li>
+      <li class="nav__item"><a href="{{ '/wines/' | relative_url }}"{% if page.url contains '/wines' %} class="active"{% endif %}>Wines<small>Every bottle, and the grapes</small></a></li>
+      <li class="nav__item"><a href="{{ '/atlas/' | relative_url }}"{% if page.url contains '/atlas' %} class="active"{% endif %}>Atlas<small>Wines and paintings on one map</small></a></li>
+      <li class="nav__item"><a href="{{ '/paintings/' | relative_url }}"{% if page.url contains '/paintings' %} class="active"{% endif %}>Paintings<small>The picture behind each evening</small></a></li>
     </ul>
 
   </div>

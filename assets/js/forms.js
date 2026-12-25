@@ -12,7 +12,7 @@
      /tastings/#propose        opens the proposal dialog
      /tastings/#join-<slug>    opens the sign-up dialog for that evening,
                                or the availability dialog if it has no date;
-                               for a past evening it scrolls to its entry
+                               for a past evening it opens its details
    ============================================================ */
 (function () {
   'use strict';
@@ -38,7 +38,12 @@
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
     document.body.classList.remove('modal-open');
-    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+    if (lastTrigger && document.contains(lastTrigger)) {
+      // opened from an evening's window, which has closed: back to its tile
+      const room = lastTrigger.closest('dialog');
+      const tile = room && document.querySelector('[data-open="' + room.dataset.for + '"]');
+      (tile || lastTrigger).focus();
+    }
     lastTrigger = null;
   }
 
@@ -256,9 +261,8 @@
     if (signup) { openSignup(signup, null); return; }
     if (avail)  { openAvail(slug, avail.dataset.title, null); return; }
 
-    // No dialog for this one (it has already happened): show its entry.
-    const entry = document.getElementById(slug);
-    if (entry) entry.scrollIntoView({ block: 'start' });
+    // No dialog for this one (it has already happened): open its details.
+    if (document.getElementById(slug)) location.replace('#' + slug);
   }
 
   handleHash();

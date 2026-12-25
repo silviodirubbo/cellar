@@ -6,13 +6,7 @@ permalink: /wines/grapes/
 ---
 {% include cellar-wines.html %}
 {% assign every = wines_poured | concat: wines_coming %}
-<header class="page-header page-header--tastings page-header--short">
-  <div class="container">
-    <span class="section-label">Cellar book</span>
-    <h1 class="th-title">Grapes<span class="th-title__dot">.</span></h1>
-    <p class="mt-3">One page for each of the five grapes we have met most often.</p>
-  </div>
-</header>
+<header class="ph"><div class="container"><h1>Grapes</h1><p>One page for each of the five grapes we have met most often. Choose one for its wines, and for its places on the Atlas.</p></div></header>
 <div class="container">{% include wine-ways.html on="grapes" %}</div>
 <section class="gi">
   <div class="container">

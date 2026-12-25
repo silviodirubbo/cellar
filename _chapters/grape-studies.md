@@ -7,7 +7,7 @@ title: "Grape Studies"
 numeral: "G"
 order: 0
 state: ongoing
-color: "var(--green)"
+color: "#8B6914"
 story_label: "Grape Studies"
 painting: pinot-noir-across-regions   # the evening whose painting opens the chapter
 description: "Grape Studies at Cellar in Geneva: one grape at a time, tasted side by side across regions."

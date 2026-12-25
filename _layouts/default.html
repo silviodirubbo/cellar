@@ -19,11 +19,13 @@
   <!-- Stylesheet -->
   <!-- ?v= is the build time, so a new deploy is never served a cached stylesheet -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   <!-- Supabase (loaded on pages that need it) -->
   {% if page.supabase %}
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   {% endif %}
+  <noscript><style>dialog.rd{display:block;position:static;margin:2rem auto;max-height:none}.x,.zz,.ly{display:none!important}</style></noscript>
 </head>
 <body class="{% if page.body_class %}{{ page.body_class }}{% endif %}">
   <a class="skip-link" href="#main">Skip to content</a>

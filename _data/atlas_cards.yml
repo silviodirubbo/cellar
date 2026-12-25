@@ -1,0 +1,10 @@
+# Written by scripts/atlas-cards.js, do not edit by hand: the box of each map card.
+"Beaujolais": { slug: beaujolais, x: 253.47, y: -4641.33, w: 105.79, h: 68.01 }
+"Languedoc-Roussillon": { slug: languedoc-roussillon, x: 37.33, y: -4431.11, w: 296.12, h: 190.37 }
+"Alsace": { slug: alsace, x: 332.90, y: -4945.27, w: 307.91, h: 197.94 }
+"Loire": { slug: loire, x: -249.16, y: -4890.71, w: 501.40, h: 322.33 }
+"Jura": { slug: jura, x: 294.16, y: -4723.46, w: 154.72, h: 99.47 }
+"Northern Rhône": { slug: northern-rhone, x: 244.07, y: -4569.26, w: 141.70, h: 91.09 }
+"Southern Rhône": { slug: southern-rhone, x: 305.13, y: -4425.28, w: 47.88, h: 30.78 }
+"Bordeaux": { slug: bordeaux, x: -36.79, y: -4465.48, w: 25.11, h: 16.14 }
+"Burgundy": { slug: burgundy, x: 275.07, y: -4715.37, w: 86.47, h: 55.59 }

@@ -1,0 +1,21 @@
+{% comment %}
+  An old address of this site: sends the visitor on, keeping what follows the #.
+    to: /atlas/            in the page's front matter
+    a "Look closer" page   goes to that painting's window on /paintings/
+{% endcomment %}{% assign to = page.to %}{% if page.collection == "look" %}{% capture to %}/paintings/#{{ page.slug }}{% endcapture %}{% endif %}{% assign share = site.defaults.first.values.image %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title }} · {{ site.title }}</title>
+  <link rel="canonical" href="{{ to | absolute_url }}">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:url" content="{{ to | absolute_url }}">
+  <meta property="og:image" content="{{ share.path | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>location.replace("{{ to | relative_url }}"{% unless to contains "#" %} + location.hash{% endunless %})</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ to | relative_url }}"></noscript>
+</head>
+<body><p>This page has moved. <a href="{{ to | relative_url }}">Go on</a>.</p></body>
+</html>

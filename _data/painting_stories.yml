@@ -1,0 +1,283 @@
+# ============================================================
+#  THE STORIES BEHIND THE PAINTINGS: the one file to check
+# ============================================================
+#
+#  A story shows on the site only when one of these two lines says yes:
+#
+#    opened:   yes   the source was opened and the text was compared with it
+#    checked:  yes   you have read the source yourself and the text is right
+#
+#  To let a story out: open its links, correct the text if needed, then change
+#  "checked: no" to "checked: yes". Until then the site shows the painting, its
+#  title and its artist, and nothing from this file but those. That also hides
+#  line, held, place and the pin on the Atlas.
+#
+#  line    one sentence, on the Paintings page
+#  held    where the painting hangs
+#  place   what it shows
+#  pin     longitude and latitude on the Atlas, and the name beside it.
+#          pin_from_title: yes  the title itself names the place, so the pin
+#          shows without waiting for the check
+#
+#  Why YOU chose a painting is not here: that goes in your_words.yml.
+#  The key is the slug of the evening. Order: latest evening first.
+
+# GSM Across Regions
+gsm-across-regions:
+  title: "Étude pour une vendange"
+  artist: "Frédéric Bazille, 1868"
+  opened: no
+  checked: no
+  line: "The empty stage for a harvest he never painted."
+  held: "Musée Fabre, Montpellier"
+  place: "Vines near Montpellier"
+  pin: { lon: 3.877, lat: 43.611, name: "Montpellier" }
+  story: "This is one of two studies of the same size, mounted in one frame. They were probably meant as settings for a large harvest picture that Bazille planned in 1868 and did not go on to paint. He knew the subject from childhood: his father farmed vines near Montpellier."
+  sources:
+    - { name: "Musée Fabre, room sheet", url: "https://museefabre-old.montpellier3m.fr/index.php/content/download/2363/20473/version/2/file/Fiche+de+salle+39.pdf" }
+    - { name: "Bazille catalogue", url: "https://www.bazille-catalogue.com/fr/etudes-pour-une-vendange-54.html" }
+
+# Jura IV
+jura-iv:
+  title: "Gorge dans le Jura"
+  artist: "Gustave Courbet, 1873"
+  opened: no
+  checked: no
+  line: ""
+  held: ""
+  place: "A gorge in the Jura, not named"
+  story: ""
+  waiting: "No sourced story yet. First we need to confirm that the Cincinnati picture is this one."
+  sources:
+    - { name: "Cincinnati Art Museum", url: "https://collection.cincinnatiartmuseum.org/objects/64934/a-gorge-in-the-jura" }
+
+# Jura III
+jura-iii:
+  title: "The Black Rocks at Trouville"
+  artist: "Gustave Courbet, 1865-66"
+  opened: no
+  checked: no
+  line: "He called these \"sea landscapes\". Mary Cassatt once owned this one."
+  held: "National Gallery of Art, Washington"
+  place: "Trouville, on the Normandy coast. Not the Jura."
+  pin: { lon: 0.08, lat: 49.366, name: "Trouville" }
+  pin_from_title: yes
+  story: "In the mid 1860s Courbet worked on the Channel coast alongside Boudin, Whistler and Monet. He showed the pictures he made there in groups, and called them \"sea landscapes\". The first owner the museum lists for this one is another painter, Mary Cassatt."
+  sources:
+    - { name: "National Gallery of Art", url: "https://www.nga.gov/artworks/154844-black-rocks-trouville" }
+
+# Jura Reds
+jura-reds:
+  title: "Young Ladies of the Village"
+  artist: "Gustave Courbet, 1851-52"
+  opened: no
+  checked: no
+  line: "The three women are his sisters. The critics were not kind."
+  held: "The Metropolitan Museum of Art, New York"
+  place: "The Communal, a small valley near Ornans"
+  pin: { lon: 6.145, lat: 47.106, name: "Ornans" }
+  story: "The three women are Courbet's sisters, Zélie, Juliette and Zoé, walking in the Communal near his native Ornans. One of them gives something to a young cowherd. When he showed the picture at the Salon of 1852, critics called it ugly and laughed at the cattle, which they found far too small."
+  sources:
+    - { name: "The Metropolitan Museum of Art", url: "https://www.metmuseum.org/art/collection/search/438820" }
+
+# Ouillé & Sous Voile
+ouille-sous-voile:
+  title: "Winter in the Jura"
+  artist: "Gustave Courbet, c. 1875"
+  opened: yes
+  checked: no
+  line: "One figure, fresh snow, and a bend in the road."
+  held: "The Phillips Collection, Washington"
+  place: "The Jura mountains"
+  story: "The Phillips Collection dates this picture to around 1875, and bought it in 1958. One of its staff met it there on a snowy January day and wrote: \"a single figure trudges through the picture plane towards a bend in the road\". The flecks of red are what is left of the leaves."
+  sources:
+    - { name: "The Phillips Collection", url: "https://www.phillipscollection.org/blog/2017-02-01-meeting-winter-jura" }
+
+# Christmas Night 2026
+christmas-night-2026:
+  title: "The Annunciation"
+  artist: "Lorenzo Lotto, c. 1534"
+  opened: no
+  checked: no
+  line: "Mary turns to us. The cat runs."
+  held: "Civic Museum Villa Colloredo Mels, Recanati"
+  place: "A bedroom, open to a garden"
+  story: "In most Annunciations, Mary faces the angel. Here she has turned her back on him and looks at us, hands raised, while a cat bolts across the floor between them. The picture was made for the merchants' confraternity of Recanati, and it is still in the town."
+  sources:
+    - { name: "Wikipedia, Recanati Annunciation", url: "https://en.wikipedia.org/wiki/Recanati_Annunciation" }
+    - { name: "Artsupp", url: "https://artsupp.com/en/artists/lorenzo-lotto/annunciazione" }
+
+# Sancerre & Pouilly-Fumé
+sancerre-pouilly-fume:
+  title: "La Fable"
+  artist: "Berthe Morisot, 1883"
+  opened: no
+  checked: no
+  line: "A poet, Stéphane Mallarmé, suggested the title."
+  held: "Private collection"
+  place: "The garden of her summer house at Bougival, near Paris"
+  pin: { lon: 2.14, lat: 48.865, name: "Bougival" }
+  story: "The girl is Morisot's daughter, Julie Manet. The woman facing her is Pasie, her nanny. They sit in the garden at Bougival, where the family rented a house between 1881 and 1884. According to the 1961 catalogue of her work, it was the poet Stéphane Mallarmé who suggested calling it The Fable."
+  sources:
+    - { name: "The History of Art, citing the 1961 catalogue", url: "https://www.thehistoryofart.org/berthe-morisot/fable/" }
+
+# Vouvray & Montlouis
+vouvray-montlouis:
+  title: "Bords de Loire"
+  artist: "Félix Vallotton, 1923"
+  opened: no
+  checked: no
+  line: "The signature is not his. It is a stamp."
+  held: "Kunsthaus Zürich"
+  place: "Sandbanks on the Loire, place not named"
+  story: "The signature in the corner is a stamp from the artist's estate. Vallotton's own note is on the back: \"La Loire 1923, Bords de Loire 1923\". The Kunsthaus bought the picture in 1938. He used to sketch outdoors, then compose the landscape back in his studio."
+  sources:
+    - { name: "Kunsthaus Zürich", url: "https://collection.kunsthaus.ch/en/collection/item/3433" }
+    - { name: "Christie's, on his method", url: "https://www.christies.com.cn/stories/felix-vallotton-writer-critic-and-painter-of-disquiet-e1f9faff7ec1402a996b0556f99a1bbe" }
+
+# Chinon & Bourgueil
+chinon-bourgueil:
+  title: "The Loire"
+  artist: "Alfred Sisley, 1896"
+  opened: no
+  checked: no
+  line: "A painter of one small river, on the bank of a big one."
+  held: "The Art Institute of Chicago"
+  place: "The Loire. The museum says only \"France\"."
+  story: "From 1880 until he died in 1899, Sisley lived in and around Moret, on a much smaller river, the Loing, and painted it again and again. This picture carries the name of the big river instead. The museum does not say where on the Loire he stood."
+  sources:
+    - { name: "The Art Institute of Chicago", url: "https://www.artic.edu/artworks/73054/the-loire" }
+    - { name: "Art Institute, Sisley", url: "https://www.artic.edu/artists/36707/alfred-sisley" }
+
+# Saumur & Champigny
+saumur-champigny:
+  title: "Scene on the Loire, near the Coteaux de Mauves"
+  artist: "J. M. W. Turner, c. 1830"
+  opened: no
+  checked: no
+  line: "Ruskin taught with it, and was wrong about the paper."
+  held: "Ashmolean Museum, Oxford"
+  place: "The Loire. The exact spot still needs a check with the museum."
+  story: "The critic John Ruskin gave this sheet to his drawing school in Oxford in 1875. In his lectures he praised its quiet colour, and Turner's choice of a grey paper. The museum notes that the paper was blue. It had faded."
+  sources:
+    - { name: "Ashmolean, The Elements of Drawing", url: "https://ruskin.ashmolean.org/collection/8979/object/14828" }
+
+# Savennières & Bonnezeaux
+savennieres-bonnezeaux:
+  title: "River Maine, Angers"
+  artist: "J. M. W. Turner, c. 1826-8"
+  opened: no
+  checked: no
+  line: "Look at the workers: they seem to be taking the bridge apart."
+  held: "Tate, London"
+  place: "Angers, looking south down the Maine"
+  pin: { lon: -0.55, lat: 47.467, name: "Angers" }
+  pin_from_title: yes
+  story: "On the left are the ruins of a bridge, the Pont des Treilles. The Turner scholar Ian Warrell has pointed out that the workers in the middle seem to be breaking up what is left of its masonry. The blue paper was made at a mill near Bath."
+  sources:
+    - { name: "Tate, D24659", url: "https://www.tate.org.uk/art/research-publications/jmw-turner/joseph-mallord-william-turner-river-maine-angers-r1185521" }
+
+# Pinot Noir Across Regions
+pinot-noir-across-regions:
+  title: "Château de Chillon"
+  artist: "Gustave Courbet, 1873 to 1876 series"
+  opened: no
+  checked: no
+  line: "For one version, he worked from a tourist photograph."
+  held: ""
+  place: "Chillon, at the far end of Lake Geneva"
+  pin: { lon: 6.927, lat: 46.414, name: "Chillon" }
+  pin_from_title: yes
+  story: "In exile at La Tour-de-Peilz, a short way along the lake, Courbet painted this castle again and again. For the version of 1874 now in Ornans, the Musée Courbet says he worked from a photograph sold by the firm Braun."
+  sources:
+    - { name: "Musée Courbet, Ornans", url: "https://www.musee-courbet.fr/wp-content/uploads/carnet2-la-nature-comme-tableau.pdf" }
+    - { name: "French Ministry of Culture, Joconde", url: "https://pop.culture.gouv.fr/notice/joconde/M0352003107" }
+
+# Muscadet
+muscadet:
+  title: "Nantes from the Île Feydeau"
+  artist: "J. M. W. Turner, c. 1829"
+  opened: no
+  checked: no
+  line: "The original is kept in the dark. The castle shows a copy."
+  held: "Musée d'histoire de Nantes, Château des ducs de Bretagne"
+  place: "Nantes, by the river"
+  pin: { lon: -1.553, lat: 47.217, name: "Nantes" }
+  pin_from_title: yes
+  story: "Turner was in Nantes in early October 1826 and sketched more than thirty views. He made this watercolour only three years later, to be engraved for an annual called The Keepsake. It now belongs to the history museum in the castle of Nantes. The paper is so fragile that, by a 2023 report, the original is kept in the dark and visitors see a copy, labelled as one."
+  sources:
+    - { name: "Château des ducs de Bretagne, collection", url: "https://collections.chateaunantes.fr/document/ark:/60195/00213510/" }
+    - { name: "Ouest-France, 2023", url: "https://www.ouest-france.fr/pays-de-la-loire/loire-atlantique/le-voyage-au-japon-du-precieux-turner-nantais-3c93fcae-c728-11ed-97ad-1a193e48a1bd" }
+
+# Châteauneuf-du-Pape: The Reds
+chateauneuf-du-pape-the-reds:
+  title: "The Annunciation, Orsini Polyptych"
+  artist: "Simone Martini, c. 1333"
+  opened: no
+  checked: no
+  line: "Two pages of a small folding altar, now in three cities."
+  held: "KMSKA, Antwerp"
+  place: "No real place: gold ground"
+  story: "The angel and Mary were two sides of a small altar that folded up to travel, made for a member of the Orsini family. It has since been taken apart. These two panels and two more are in Antwerp, one is in Paris and one in Berlin. Martini lived in Avignon, the city of the popes, a short way from Châteauneuf-du-Pape."
+  sources:
+    - { name: "KMSKA, Antwerp", url: "https://kmska.be/en/masterpiece/orsini-polyptych" }
+    - { name: "Finestre sull'Arte", url: "https://finestresullarte.info/en/works-and-artists/simone-martini-s-orsini-polyptych-a-portable-masterpiece-for-private-devotion" }
+
+# Châteauneuf-du-Pape: The Whites
+chateauneuf-du-pape-the-whites:
+  title: "The Passion, Orsini Polyptych"
+  artist: "Simone Martini, c. 1333"
+  opened: no
+  checked: no
+  line: "Four scenes that no longer hang together."
+  held: "Louvre, Paris; KMSKA, Antwerp; Gemäldegalerie, Berlin"
+  place: "Jerusalem, imagined"
+  story: "Side by side here, far apart in life. The first scene is in the Louvre, the two in the middle are in Antwerp, and the last was bought by Berlin in 1904. They were once one small folding altar. The man who paid for it kneels at the foot of the Cross."
+  sources:
+    - { name: "KMSKA, Antwerp", url: "https://kmska.be/en/masterpiece/orsini-polyptych" }
+    - { name: "Wikipedia, Orsini Polyptych", url: "https://en.wikipedia.org/wiki/Orsini_Polyptych" }
+
+# Chardonnay & Barolo
+bourgogne-chardonnay-brunello:
+  title: "The Triumph of Bacchus"
+  artist: "Diego Velázquez, 1628-29"
+  opened: no
+  checked: no
+  line: "The god of wine, among people in ordinary clothes."
+  held: "Museo del Prado, Madrid"
+  place: "No real place: a god among Spanish drinkers"
+  story: "Bacchus puts a crown of ivy on a kneeling man. The drinkers around him wear the clothes of poor Spaniards of Velázquez's own time, which was unusual for a story about a god. King Philip IV paid 100 ducats for it in 1629."
+  sources:
+    - { name: "Museo del Prado", url: "https://www.museodelprado.es/coleccion/obra-de-arte/los-borrachos-o-el-triunfo-de-baco/c9b1c568-fcd3-4b48-a188-a432362d99dd" }
+    - { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus" }
+
+# Northern Rhône Whites
+northern-rhone-whites:
+  title: "Starry Night over the Rhône"
+  artist: "Vincent van Gogh, 1888"
+  opened: no
+  checked: no
+  line: "Painted at night, under a gas lamp. The Great Bear is in the wrong part of the sky."
+  held: "Musée d'Orsay, Paris"
+  place: "The Rhône at Arles"
+  pin: { lon: 4.63, lat: 43.68, name: "Arles" }
+  story: "Van Gogh wrote to his brother Theo that he had at last painted the starry sky \"actually painted at night, under a gas-lamp\". He put the Great Bear above the river. An astronomer, Jean-Pierre Luminet, notes that it could not be there: Van Gogh was looking south-west, and the Great Bear is in the north."
+  sources:
+    - { name: "Van Gogh Letters, no. 691", url: "https://vangoghletters.org/en/let691" }
+    - { name: "Jean-Pierre Luminet", url: "https://blogs.futura-sciences.com/e-luminet/2020/05/02/the-starry-nights-of-vincent-van-gogh-2-starry-night-over-the-rhone/" }
+
+# Northern Rhône Syrahs
+northern-rhone-syrahs:
+  title: "Persian painting"
+  artist: ""
+  waiting: "The source of the picture. No story until you give it."
+  opened: no
+  checked: no
+
+# Syrah, from the Rhône to Cortona
+syrah-rhone-cortona:
+  title: "Persian painting"
+  artist: ""
+  waiting: "The source of the picture. No story until you give it."
+  opened: no
+  checked: no

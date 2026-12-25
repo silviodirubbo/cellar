@@ -22,7 +22,7 @@
   {%- assign mr_y = mp.lat1 | minus: mr_at.lat | times: mp.ky | round: 1 -%}
   {%- assign mr_r = site.data.maps.radius[mr_n] -%}
   {%- if mr_at.side == "l" -%}{%- assign mr_tx = mr_x | minus: mr_r | minus: 5 -%}{%- else -%}{%- assign mr_tx = mr_x | plus: mr_r | plus: 5 -%}{%- endif -%}
-  {%- if include.links %}<a class="map-r" data-region="{{ mr_name }}" href="{{ '/wines/map/' | relative_url }}#{{ mr_name | slugify: 'latin' }}" aria-label="{{ mr_name }}: {% if mr_name == include.planned %}evenings planned{% else %}{{ mr_p }} poured{% if mr_u > 0 %}, {{ mr_u }} to come{% endif %}{% endif %}"><circle class="map-hit" cx="{{ mr_x }}" cy="{{ mr_y }}" r="{{ mr_r | at_least: 15 }}"/>{% else %}<g class="map-r">{% endif -%}
+  {%- if include.links %}<a class="map-r" data-region="{{ mr_name }}" href="{{ '/atlas/' | relative_url }}#{{ include.under }}{{ mr_name | slugify: 'latin' }}" aria-label="{{ mr_name }}: {% if mr_name == include.planned %}evenings planned{% else %}{{ mr_p }} poured{% if mr_u > 0 %}, {{ mr_u }} to come{% endif %}{% endif %}"><circle class="map-hit" cx="{{ mr_x }}" cy="{{ mr_y }}" r="{{ mr_r | at_least: 15 }}"/>{% else %}<g class="map-r">{% endif -%}
   {%- if mr_u > 0 %}<circle class="map-u" cx="{{ mr_x }}" cy="{{ mr_y }}" r="{{ mr_r }}"/>{% endif -%}
   {%- if mr_p > 0 %}<circle class="map-p" cx="{{ mr_x }}" cy="{{ mr_y }}" r="{{ site.data.maps.radius[mr_p] }}"/>{% endif -%}
   {%- if mr_p >= 5 %}<text class="map-n" aria-hidden="true" x="{{ mr_x }}" y="{{ mr_y | plus: 3.8 }}" text-anchor="middle">{{ mr_p }}</text>{% endif -%}

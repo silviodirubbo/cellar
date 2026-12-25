@@ -7,7 +7,7 @@ title: "Rhône"
 numeral: "I"
 order: 1
 state: complete
-color: "var(--green)"
+color: "#2C4A3E"
 story_label: "Rhône Valley Chapter"
 painting: northern-rhone-whites   # the evening whose painting opens the chapter
 description: "The Rhône chapter of the Cellar tastings in Geneva: eight evenings from Côte-Rôtie to Châteauneuf-du-Pape."

@@ -289,39 +289,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ── Tastings: #<slug> opens on that evening ───────────────
-  // When the address ends in the id of a tasting row (its slug, as in a
-  // shared card link): any active filter is reset to All, a past entry is
-  // unfolded, the row is scrolled into view below the fixed nav and its
-  // card gets a brief hairline outline in its chapter colour. Any other
-  // hash (#coming-up, #archive, #join-..., #propose) is left as before.
-  const showShared = () => {
-    let id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
-    if (!id) return;
-    const row = document.getElementById(id);
-    if (!row || !row.matches('article.tl-row')) return;
-
-    const all = chipbar && chipbar.querySelector('.chip[data-tag=""]');
-    const active = chipbar && chipbar.querySelector('.chip.chip--active');
-    if (all && active && active !== all) all.click();
-
-    const card = row.querySelector('.tl-card, .past-entry');
-    if (card && card.tagName === 'DETAILS') card.open = true;
-
-    // only this row gets the offset, so the browser's own jump to the
-    // anchor (which may land after this runs) also clears the nav
-    const navEl = document.querySelector('.nav');
-    row.style.scrollMarginTop = ((navEl ? navEl.getBoundingClientRect().height : 0) + 24) + 'px';
-    row.scrollIntoView({ block: 'start' });
-
-    if (card && !card.classList.contains('is-shared')) {
-      card.classList.add('is-shared');
-      setTimeout(() => card.classList.remove('is-shared'), 3000);
-    }
-  };
-  showShared();
-  window.addEventListener('load', showShared);
-  window.addEventListener('hashchange', showShared);
-
 });

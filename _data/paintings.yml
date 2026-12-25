@@ -1,5 +1,5 @@
-# "Look closer": three details of the painting of an evening, on
-# /tastings/<slug>/look-closer/. Latest evening first.
+# "Look closer": three details of the painting of an evening, in its window on
+# /paintings/#<slug>. Latest evening first. The stories: painting_stories.yml.
 #
 # Only what can be seen in the picture, or what is certain, belongs here. Why a
 # painting was chosen goes in your_words.yml. Title and artist: as credited in
@@ -51,8 +51,8 @@ vouvray-montlouis:
         title: "A blue boat",
         text: "Pulled up to the sand and empty, with its reflection in the dark green water." }
     - { x: 5.5, y: 91.6, box: [0.0, 85.2, 14.4],
-        title: "The signature and the year",
-        text: "F. Vallotton, and a small 23 for 1923, in the bottom left corner." }
+        title: "Not a signature, a stamp",
+        text: "F. Vallotton, and a small 23, in the bottom left corner. He did not sign here: it is the stamp of his estate." }
 
 chinon-bourgueil:
   title: "The Loire"

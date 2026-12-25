@@ -1,0 +1,41 @@
+---
+layout: default
+title: Atlas
+description: Every wine of the Cellar evenings in Geneva on one map, from the region down to the village, with the places in the paintings.
+permalink: /atlas/
+---
+{% comment %}
+  One map for the wines and the paintings (assets/js/atlas.js). Everything that
+  changes comes from the data files at build time; the shapes are in
+  assets/atlas/. Addresses:
+    #<region>, #<region>/<appellation>   a place         #painting/<slug>  its place
+    #grape/<grape>                       its places lit  #wines/<slug>     an evening's
+{% endcomment %}
+{% include cellar-wines.html %}
+{% assign every = wines_poured | concat: wines_coming %}
+<div class="dir d-atlas">
+<h1 class="vh">Atlas</h1>
+<section class="ah" id="atlas">
+  <div class="ah__b"><nav class="cr" aria-label="Where you are on the map"></nav><div class="ly" role="group" aria-label="Layers"><button type="button" data-l="w" aria-pressed="true"><i class="lw"></i>Wines</button><button type="button" data-l="p" aria-pressed="true"><i class="lp"></i>Paintings</button></div></div>
+  <div class="ah__m"><div class="stage" id="amap" role="group" aria-label="Map of our wines and paintings"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g class="geo"></g><g class="m"></g></svg><div class="ov"></div></div><div class="zz"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button></div><p class="key" hidden><i></i>A pin is a village, not the vineyard</p></div>
+  <aside class="ah__p" aria-live="polite">
+    <h2>Where it all comes from</h2>
+    {% for pl in site.data.places.regions %}{% assign rw = every | where: "region", pl[0] %}{% if rw.size == 0 and pl[0] != "Alsace" %}{% continue %}{% endif %}
+    <section id="{{ pl[0] | slugify: 'latin' }}"><h3>{{ pl[0] }}</h3><p>{% if rw.size == 0 %}Evenings to come{% else %}{{ rw.size }} wine{% if rw.size != 1 %}s{% endif %}{% endif %}. <a class="lnk" href="{{ '/wines/' | relative_url }}?region={{ pl[0] | cgi_escape }}">Its bottles</a></p></section>
+    {% endfor %}
+  </aside>
+</section>
+<details class="mcr"><summary>Where the map comes from</summary><p>{{ site.data.atlas.credit }} Both are French public data, under the <a class="lnk" href="https://github.com/etalab/licence-ouverte/blob/master/LO.md" target="_blank" rel="noopener">Licence Ouverte 2.0</a>. We simplified the shapes; neither INAO nor IGN has approved this map, and only the plans held by INAO and the town halls are official. Jura villages: Overture Maps. Towns: GeoNames.</p><p>Relief: Terrain Tiles (Mapzen), produced using Copernicus data and information funded by the European Union, EU-DEM layers. Coasts and countries: Natural Earth. Rivers on the wide map: World Data Bank II.</p></details>
+</div>
+<script type="application/json" id="atlasData">
+{"at":{{ '/assets/atlas/' | relative_url | jsonify }},"v":"{{ site.time | date: '%s' }}","home":{{ '/' | relative_url | jsonify }},
+"cfg":{{ site.data.atlas | jsonify }},"jura":{{ site.data.jura.places | jsonify }},
+"col":{ {%- for c in site.chapters %}{{ c.slug | jsonify }}:{{ c.color | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor -%} },
+"grapes":{ {%- for g in site.grapes %}{{ g.slug | jsonify }}:{{ g.title | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor -%} },
+"places":{{ site.data.places.regions | jsonify }},
+"notes":{ {%- assign first = true -%}{% for d in site.tastings %}{% if d.wine_notes and d.unlisted != true %}{% unless first %},{% endunless %}{% assign first = false %}{{ d.slug | jsonify }}:[{% assign f2 = true %}{% for n in d.wine_notes %}{% if n.stop %}{% unless f2 %},{% endunless %}{% assign f2 = false %}[{{ n.name | jsonify }},{{ n.stop | jsonify }},{{ n.stop_kind | jsonify }}]{% endif %}{% endfor %}]{% endif %}{% endfor -%} },
+"ev":{ {%- for t in all_nights %}{{ t.slug | jsonify }}:{"t":{{ t.title | remove: " (TBD)" | jsonify }},"d":"{% if t.date_tbd %}Date to be set{% else %}{{ t.date | date: '%-d %b %Y' }}{% endif %}","c":{{ t.chapter | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor -%} },
+"art":{ {%- for s in site.data.painting_stories %}{% assign sk = s[0] %}{% include painting-story.html slug=sk %}{% include cover.html slug=sk %}{{ s[0] | jsonify }}:{"t":{{ ps.title | jsonify }},"a":{{ ps.artist | jsonify }},"i":{{ cover_mid | jsonify }},"line":{% if ps_ok %}{{ ps.line | jsonify }}{% else %}""{% endif %},"place":{% if ps_ok %}{{ ps.place | jsonify }}{% else %}""{% endif %},"pin":{{ ps_pin | jsonify }},"ok":{{ ps_ok }}}{% unless forloop.last %},{% endunless %}{% endfor -%} },
+"wines":[ {%- assign wseen = "" -%}{%- assign first = true -%}{% for t in all_nights %}{% for w in t.wines %}{% capture wk %}{{ w.producer }}|{{ w.name }}|{{ w.vintage }}|{{ w.appellation }}{% endcapture %}{% unless first %},{% endunless %}{% assign first = false %}{"k":{{ wk | jsonify }},"s":{{ t.slug | jsonify }},"p":{{ w.producer | jsonify }},"n":{{ w.name | jsonify }},"y":{{ w.vintage | jsonify }},"b":{{ w.blend | jsonify }},"r":{{ w.region | jsonify }},"o":{{ w.appellation | jsonify }}{% if t.status != "past" %},"u":1{% endif %}{% if w.image %},"i":"{% include small-image.html key=w.image %}"{% endif %}}{% endfor %}{% endfor -%} ]}
+</script>
+<script src="{{ '/assets/js/atlas.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
