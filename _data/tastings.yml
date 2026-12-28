@@ -1289,7 +1289,7 @@
 
 - slug: ouille-sous-voile
   title: "Ouillé & Sous Voile"
-  date: 2027-01-09
+  date: 2027-01-16
   date_tbd: false
   location: "Krieg 13"
   region: "Jura"
@@ -1306,7 +1306,7 @@
     - Savagnin
     - France
   chapter: jura
-  chapter_order: 1
+  chapter_order: 2
   status: upcoming
   capacity: 6
   cost_estimate: "37 CHF"
@@ -1355,7 +1355,7 @@
 
 - slug: jura-reds
   title: "Jura Reds"
-  date: 2027-01-16
+  date: 2027-01-09
   date_tbd: false
   location: "Krieg 13"
   region: "Jura"
@@ -1371,7 +1371,7 @@
     - Trousseau
     - France
   chapter: jura
-  chapter_order: 2
+  chapter_order: 1
   status: upcoming
   capacity: 6
   cost_estimate: "43 CHF"
