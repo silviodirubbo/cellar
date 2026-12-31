@@ -41,7 +41,7 @@ _includes/              - nav, footer, chapter progress, story/ slide partials
 assets/css/main.css     - full site styles (fonts.css: the self-hosted @font-face rules)
 assets/fonts/           - Cormorant Garamond and DM Mono, woff2, latin and latin-ext
 assets/js/              - popup.js (opens and closes every popup, through the browser history), main.js (site-wide), rooms.js (evening and painting windows), forms.js (dialogs), wines.js (Wines page), supabase.js (reserved)
-scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, map drawings, night-after blocks and pages, Story renderer
+scripts/                - status sync, availability updater, data and link checks, image size table, small image copies, map drawings, Atlas shapes, night-after blocks and pages, Story renderer
 tools/calendar-sync/    - Google Apps Script that sends invite counts to GitHub (not built into the site; setup in its README)
 wines/                  - wine grid with filters (`/wines/?region=Loire` arrives filtered), the grapes (grapes.html) and the old map address (map.html), which forwards to the Atlas
 atlas/                  - the Atlas: wines and paintings on one map (`assets/js/atlas.js`, shapes in `assets/atlas/`)
@@ -103,7 +103,7 @@ The drawings in `_includes/maps/` and `_data/maps.yml` come from `scripts/base-m
 
 ### The Atlas
 
-The shapes in `assets/atlas/` (one JSON per region, `base.json` for the wide map, `relief/` for the shading) were made once from public data and are only redrawn to add an appellation:
+The shapes in `assets/atlas/` (one JSON per region, `base.json` for the wide map, `relief/` for the shading) come from `scripts/atlas-shapes.py` and are only redrawn to add an appellation. The steps are at the top of that file: add the INAO name to `REGIONS`, look at `--check`, write, then `node scripts/atlas-cards.js`. It needs Python with `scripts/atlas-requirements.txt`. It does not redraw the coasts, the rivers of the wide map, the named vineyards (`plots`) or the `d` in `outlines.json`. What the shapes are made of:
 
 - Appellations: INAO, "Délimitation parcellaire des AOC viticoles de l'INAO", from data.gouv.fr (updated 30 November 2026). Communes: IGN ADMIN EXPRESS. Lakes and rivers: IGN BD CARTO. The licence (Licence Ouverte) asks for the credit on the page, with producer and date (`credit` in `_data/atlas.yml`), and nothing may suggest that INAO or IGN approved the map.
 - Whole regions: `outlines.json`, one grey outline per French wine region, joined from every INAO plot that carries one of its names (plots less than 2.4 km apart are joined, small crumbs dropped). Each region file has a finer `outline` for when it is open. `p` (where the name sits) marks a region a tap answers with "Not poured yet"; `areas` lists what we have there; `in` means its name is already on a circle. The groups:
