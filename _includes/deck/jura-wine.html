@@ -11,6 +11,7 @@
     style      defaults to the part of the appellation after a comma
     wine_note  a second line under vintage and style
     soil, ageing
+    release    lines beside the QR code: tirage, disgorgement, bottles
     stop, stop_kind     for _includes/deck/jura-stops.html
     link       the address behind the QR code, a plain link on phones
   Phones get the same map with larger names when <map>_phone.png exists.
@@ -49,6 +50,7 @@
       </dl>
     </div>
     {% if barrel or qr_file %}<div class="j-foot">
+      {% if note.release %}<div class="j-style"><div>{% for line in note.release %}<span>{{ line }}</span>{% endfor %}</div></div>{% endif %}
       {% if barrel %}{% assign bid = include.index | append: "-" | append: n %}<div class="j-style">{% include deck/jura-barrel.html style=barrel id=bid %}<div><em>{{ style }}</em><span>{% if barrel == "ouille" %}Barrel kept topped up{% else %}Not topped up, under a veil of yeast{% endif %}</span></div></div>{% endif %}
       {% if qr_file %}<div class="wine-qr"><img src="{{ site.baseurl }}{{ qr_path }}" alt="QR code for {{ w.name }}, {{ w.producer }}" loading="lazy"></div>{% endif %}
       {% if note.link %}<a class="j-link" href="{{ note.link }}">About the producer →</a>{% endif %}

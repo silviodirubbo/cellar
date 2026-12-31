@@ -1323,6 +1323,7 @@
   wines:
     - name: "Yprésien"
       producer: "Champagne Legrand-Latour"
+      vintage: 2021
       appellation: "Champagne AOC"
       blend: "60% Meunier, 40% Pinot Noir"
       colour: "sparkling"
