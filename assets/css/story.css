@@ -48,8 +48,14 @@
   --bottle-white: #B7C2AC;
 }
 /* Dark bordeaux, same tonal family as --ink but with a wine-red hue.
-   Used for chapter-specific wordmark covers (e.g. the Rhône cover). */
-.story--red      { background: #3B1712; }
+   Used for chapter-specific wordmark covers (e.g. the Rhône cover) and
+   the New Year in Bordeaux recap. */
+.story--red {
+  background: #3B1712;
+  /* lighter bottle red, as on --jura: the standard one is too close */
+  --bottle-red:   #E3A08F;
+  --bottle-white: #C9D2BE;
+}
 /* Muted navy, same family again. Used for the Grape Studies cover. */
 .story--navy     { background: #1E2A38; }
 /* Muted magenta, same tonal family as --ink. Used for the Fiano
@@ -142,6 +148,7 @@
 .story--loire .story-eyebrow,
 .story--jura .story-eyebrow,
 .story--alsace .story-eyebrow,
+.story--red .story-eyebrow,
 .story--magenta .story-eyebrow,
 .story--blue .story-eyebrow,
 .story--clay .story-eyebrow { color: rgba(253,252,250,0.5); }
@@ -162,6 +169,7 @@
 .story--loire .story-title,
 .story--jura .story-title,
 .story--alsace .story-title,
+.story--red .story-title,
 .story--magenta .story-title,
 .story--blue .story-title,
 .story--clay .story-title { color: var(--warm-white); }
@@ -173,6 +181,7 @@
 .story--loire .story-rule,
 .story--jura .story-rule,
 .story--alsace .story-rule,
+.story--red .story-rule,
 .story--magenta .story-rule,
 .story--blue .story-rule,
 .story--clay .story-rule { border-top-color: rgba(253,252,250,0.16); }
@@ -192,6 +201,7 @@
 .story--loire .story-italic,
 .story--jura .story-italic,
 .story--alsace .story-italic,
+.story--red .story-italic,
 .story--magenta .story-italic,
 .story--blue .story-italic,
 .story--clay .story-italic { color: rgba(247,245,240,0.72); }
@@ -232,6 +242,7 @@
 .story--loire .story-wine__name,
 .story--jura .story-wine__name,
 .story--alsace .story-wine__name,
+.story--red .story-wine__name,
 .story--magenta .story-wine__name,
 .story--blue .story-wine__name,
 .story--clay .story-wine__name { color: var(--warm-white); }
@@ -249,6 +260,7 @@
 .story--loire .story-wine__meta,
 .story--jura .story-wine__meta,
 .story--alsace .story-wine__meta,
+.story--red .story-wine__meta,
 .story--magenta .story-wine__meta,
 .story--blue .story-wine__meta,
 .story--clay .story-wine__meta { color: rgba(253,252,250,0.5); }
