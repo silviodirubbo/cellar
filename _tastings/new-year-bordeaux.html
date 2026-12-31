@@ -32,10 +32,11 @@ wine_notes:
     map: "new-year-bordeaux/map_fleury-la-riviere_communes.png"
     map_tag: "Fleury-la-Rivière, Vandières, Verneuil · Communes"
     style: "Blanc de Noirs, Brut Nature"
+    wine_note: "Harvest 2021, no added sulphur"
     place: "Vandières and Verneuil"
     place_note: "Domaine in Fleury-la-Rivière"
     soil: "Marl, clay, fine sand and sandstone"
-    ageing: "12 months in barrel, then on the lees in bottle"
+    ageing: "12 months in barrel on lees, disgorged March 2026"
     qr: "new-year-bordeaux/qr_legrand-latour.png"
     link: "https://geologie-oenologie.fr/"
   - name: "Nout"
@@ -70,20 +71,18 @@ wine_notes:
 {% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <link rel="stylesheet" href="{{ '/assets/css/deck-jura.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <style>
-/* ── Cover: the whole painting, uncropped, beside the title ── */
-#stage .slide-cover {
-  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg') right center/820px auto no-repeat;
-  align-items: flex-start; padding: 0;
+/* --art and --art-phone: the painting behind the cover on phones */
+.slide-cover {
+  --art: url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg'); --art-phone: 62% center;
+  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg') center/cover no-repeat;
 }
-.slide-cover::before { content: none; }
-.cover-content { width: 460px; padding: 0 24px 0 48px; }
-.cover-title { font-size: 66px; }
-@media screen and (min-width: 701px) and (min-height: 501px) {
-  #stage .slide-cover .eyebrow, #stage .slide-cover .cover-meta { font-size: 16px; letter-spacing: .08em; white-space: nowrap; }
-}
-#stage .cover-credit { bottom: 24px; }
 
 .slide-map picture { display: contents; }
+
+/* phones: the title on two lines */
+@media screen and (max-width: 700px) and (orientation: portrait) {
+  #stage .cover-title { font-size: min(18.5vw, 82px); }
+}
 
 /* ── The grapes: the Jura slide, two grapes to a column ── */
 .ny-grapes .j-band { height: 104px; flex-basis: 104px; }
@@ -96,17 +95,6 @@ wine_notes:
 .ny-grapes .j-facts > div { grid-template-columns: 70px 1fr; padding: 5px 0; }
 
 @media screen and (max-width: 700px) and (orientation: portrait), screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
-  /* the whole painting across the screen, the title under it */
-  #stage .slide-cover {
-    background-image: url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg');
-    background-size: 100% auto; background-position: center 22%; align-items: center; justify-content: flex-end; padding: 0 20px;
-  }
-  .cover-content { width: 100%; padding: 0 0 90px; }
-  #stage .eyebrow { margin-bottom: 10px; }
-  .cover-title { font-size: clamp(38px, 12.5vw, 54px); }
-  .cover-rule { margin: 12px auto; }
-  #stage .cover-credit { bottom: 12px; }
-
   .ny-grapes .j-band { height: 96px; flex-basis: 96px; }
   .ny-grapes .intro-label { margin: 22px 0 0; }
   .ny-grapes .intro-grape-col { padding: 18px 0 14px; }
@@ -122,9 +110,6 @@ wine_notes:
   .ny-grapes .intro-grape-col:first-child { padding-left: 0; }
   .ny-grapes .ig-name { font-size: 30px; }
   .ny-grapes .j-facts > div { grid-template-columns: 62px 1fr; }
-  #stage .slide-cover { background-size: 56% auto; background-position: right center; align-items: flex-start; justify-content: center; }
-  .cover-content { width: 44%; padding: 0 12px 20px; }
-  .cover-title { font-size: 34px; }
 }
 </style>
 
@@ -196,15 +181,14 @@ wine_notes:
 
      Facts. The producers' sites could not be opened from the build
      machine: they were read through search excerpts of the pages named.
-       1 Yprésien, Legrand-Latour. No page for this cuvée was found on the
-         producer's site (geologie-oenologie.fr, the QR). Villages, soils and
-         grapes: polanerselections.com (importer, page read). 12 months in
-         barrel: cphwines.com and more-than-wine.com. Bottle ageing: 30 to 40
-         months (importer) or 42 (retailer), so no figure. Bottle: cphwines.com,
-         front of the 2021 release, cut out on transparent. Its back label gives
-         the same villages, soils and 12 months in barrel. The split of the
-         grapes changes with the release (75/25, 80/20, 60/40), so none is
-         given, and no base year.
+       1 Yprésien, Legrand-Latour: the back label of the bottle poured (host's
+         photo): Vandières and Verneuil; marl, clay, fine sand, sandstone;
+         Meunier 60%, Pinot Noir 40%; harvest 2021; 12 months in barrel on
+         the lees; bottled September 2022; disgorged March 2026; dosage 0 g;
+         no added sulphur; 7,079 bottles; 12%. The label gives a harvest, not
+         a vintage, so the vintage field stays empty. QR: the producer's site.
+         Bottle: cphwines.com, front of the 2021 release, cut out on
+         transparent.
        2 Nout 2019: the producer's 2019 sheet,
          closdujaugueyron.fr/wp-content/uploads/Jaugueyron-margaux-et-Nout-margaux-2019-FR.pdf
          (blend, lieu-dit, soils, ageing). QR: the producer's Nout page.

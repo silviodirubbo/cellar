@@ -1324,7 +1324,7 @@
     - name: "Yprésien"
       producer: "Champagne Legrand-Latour"
       appellation: "Champagne AOC"
-      blend: "Meunier, Pinot Noir"
+      blend: "60% Meunier, 40% Pinot Noir"
       colour: "sparkling"
       country: "France"
       region: "Champagne"
