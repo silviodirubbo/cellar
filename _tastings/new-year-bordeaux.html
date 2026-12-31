@@ -103,8 +103,9 @@ wine_notes:
 .yp-main p { font-size: 23px; line-height: 1.3; color: var(--ink-mid); }
 .yp-main .yp-label + .yp-fossils { margin-top: 14px; }
 .yp-sub { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--gold); }
-.yp-fossils { display: flex; gap: 30px; margin-bottom: 12px; }
-.yp-fossils div { display: flex; align-items: center; gap: 12px; font-size: 23px; font-style: italic; color: var(--green); }
+.yp-fossils { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+.yp-fossils div { display: flex; align-items: center; gap: 12px; font-size: 23px; line-height: 1.1; font-style: italic; color: var(--green); }
+.yp-fossils small { display: block; font-size: 18px; font-style: normal; color: var(--ink-mid); margin-top: 3px; }
 .yp-fossils svg { width: 46px; height: 46px; flex: 0 0 46px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .yp-col { flex: 1 1 0; display: flex; flex-direction: column; padding-bottom: 62px; background: var(--off-white); border-left: 1px solid var(--rule); }
 .yp-bed { flex: 1 1 0; padding: 0 48px; display: flex; flex-direction: column; justify-content: center; }
@@ -132,7 +133,7 @@ wine_notes:
   .yp-title { font-size: 58px; margin: 8px 0 12px; }
   .yp-main p { font-size: 20px; }
   .yp-sub { margin-top: 20px; padding-top: 16px; }
-  .yp-fossils { flex-wrap: wrap; gap: 8px 22px; }
+  .yp-fossils { grid-template-columns: 1fr; gap: 12px; }
   .yp-fossils div { font-size: 20px; gap: 8px; }
   .yp-fossils svg { width: 34px; height: 34px; flex-basis: 34px; }
   .yp-col { flex: 0 0 auto; padding: 0; border: 0; }
@@ -216,30 +217,28 @@ wine_notes:
      THE YPRESIAN: the name and the fossils on the label.
      Name: A. Dumont, 1849, after Ypres (Ieper); E. Steurbaut, "Ypresian",
      Geologica Belgica 9 (2006). Ages, rounded: ICS chart. Marl, clay, sand
-     and sandstone, fresh and sea water: polanerselections.com. Label:
-     cphwines.com, on the 2021 release ("shells, crocodile teeth, ammonites").
-     Cave: geologie-oenologie.fr and tourisme-en-champagne.com. That the
-     ammonites are older than the Ypresian is general palaeontology (they
-     died out at the end of the Cretaceous), not a statement by the producer.
-     The three fossils are drawings for this slide, not the label's.
+     and sandstone, fresh and sea water: polanerselections.com. Fossils: the
+     four named on the front label of the bottle, as read by the host.
+     Cave: geologie-oenologie.fr and tourisme-en-champagne.com.
+     The four fossils are drawings for this slide, not the label's.
      ───────────────────────────────────────────────────────── -->
 <div class="slide slide-intro slide-yp">
   <div class="yp-main">
     <div class="yp-label">The name on the label</div>
     <h2 class="yp-title">Yprésien</h2>
     <p>The Ypresian is a stage of geological time, 56 to 48 million years ago. The geologist André Dumont named it in 1849 after Ypres, in Belgium. Here it names the ground under the vines of Vandières and Verneuil.</p>
-    <div class="yp-label yp-sub">The fossils on the back label</div>
+    <div class="yp-label yp-sub">The fossils on the label</div>
     <div class="yp-fossils">
-      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3L9 36Q12 44 23 43Q34 44 37 36ZM20 11Q24 13 27 11M17 18Q23 21 30 18M14 25Q23 29 33 25M11 32Q23 37 36 32M19 42Q17 37 23 35.500"/></svg>Shells</div>
-      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M13 42Q10 18 27 3Q35 20 32 42Q22 46 13 42ZM19 38Q18 22 26 10M26 39Q29 26 27 14"/></svg>Crocodile teeth</div>
-      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M43 27C43 11 33 3 22 4C10 5 3 14 4 25C5 36 13 42 22 41C31 40 36 33 35 25C34 17 28 13 22 14C15 15 12 20 13 25C14 30 18 32 22 31C26 30 27 27 26 24C25 22 23 21 21 23M43 27L35 26M41 17L33 19M34 8L29 15M22 4V14M11 8L16 16M4 20L13 22M6 33L14 28M16 41L19 31M29 39L25 30"/></svg>Ammonites</div>
+      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2L13 33Q13 43 23 44Q33 43 33 33ZM21 9L26 11M19 15L28 18M17 21L30 25M15 28L32 32M23 44Q18 39 24 35"/></svg><span>Faunus cérithiformis<small>Shell</small></span></div>
+      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3L9 36Q12 44 23 43Q34 44 37 36ZM20 11Q24 13 27 11M17 18Q23 21 30 18M14 25Q23 29 33 25M11 32Q23 37 36 32M19 42Q17 37 23 35.5"/></svg><span>Potamides emarginatus<small>Shell</small></span></div>
+      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M13 42Q10 18 27 3Q35 20 32 42Q22 46 13 42ZM19 38Q18 22 26 10M26 39Q29 26 27 14"/></svg><span>Dent de crocodilien<small>Crocodilian tooth</small></span></div>
+      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M2 23L14 21Q24 16 35 21L39 17Q45 23 39 29L35 25Q24 30 14 25ZM2 23H12M30 19L33 14L36 20M29 27L32 32L35 25M17 22V22.1"/></svg><span>Lépidosteus<small>Gar, a fish</small></span></div>
     </div>
-    <p>The ammonites are older than the Ypresian: they died out 66 million years ago, at the end of the Cretaceous.</p>
   </div>
   <div class="yp-col">
     <div class="yp-bed yp-bed--lut"><i>48 to 41 million years ago</i><b>Lutetian</b><span>Shell sands. The estate's Cave aux Coquillages is dug into them, in Fleury-la-Rivière.</span></div>
     <div class="yp-bed yp-bed--yp"><i>56 to 48 million years ago</i><b>Ypresian</b><span>Marl, clay, fine sand and sandstone, laid down at times by fresh water, at times by the sea.</span></div>
-    <div class="yp-bed yp-bed--chalk"><i>More than 66 million years ago</i><b>Cretaceous</b><span>Chalk, from an older sea. The age of the ammonites.</span></div>
+    <div class="yp-bed yp-bed--chalk"><i>More than 66 million years ago</i><b>Cretaceous</b><span>Chalk, from an older sea.</span></div>
   </div>
 </div>
 {% endif %}
