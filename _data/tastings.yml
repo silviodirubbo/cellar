@@ -27,6 +27,10 @@
 #                      _data/availability.yml, written by the
 #                      update-availability workflow
 #   cost_estimate:     string e.g. "32 CHF", per person: bottles shared by the table, plus food
+#   tastings_only:     true for an evening shown on the Tastings page alone: no
+#                      sign-up, places, cost or calendar, and nothing on Home,
+#                      Wines, Atlas, Paintings, Chapters or in other decks. It
+#                      has no chapter; its deck keeps sitemap: false and noindex
 #   slides:            true once presentation is ready
 #   wines:             list of wines (for presentation slides); each wine may
 #                      include a url field, the producer page a QR code was
@@ -1276,6 +1280,61 @@
       region: "Campania"
       url: "https://www.triplea.it/it/produttori-vino/luigi-tecce/luigi-tecce-69.html"
       image: "christmas-night-2026/bottle_tecce.png"
+    - name: "Château de Fargues"
+      producer: "Château de Fargues"
+      vintage: 1998
+      appellation: "Sauternes AOC"
+      blend: "80% Sémillon, 20% Sauvignon Blanc"
+      colour: "white"
+      country: "France"
+      region: "Bordeaux"
+      url: "https://www.chateaudefargues.com/"
+      image: "christmas-night-2026/bottle_fargues.png"
+
+- slug: new-year-bordeaux
+  title: "New Year in Bordeaux"
+  date: 2026-12-31
+  date_tbd: false
+  tastings_only: true
+  location: "Bordeaux"
+  region: "Bordeaux"
+  description: >
+    New Year's Eve in Bordeaux. A Blanc de Noirs from the Vallée de la Marne,
+    a Margaux and a Sauternes.
+  tags:
+    - Champagne
+    - Bordeaux
+    - Margaux
+    - Sauternes
+    - Meunier
+    - Pinot Noir
+    - Merlot
+    - Cabernet Sauvignon
+    - Sémillon
+    - Sauvignon Blanc
+    - France
+  status: upcoming
+  slides: true
+  wines:
+    - name: "Yprésien"
+      producer: "Champagne Legrand-Latour"
+      appellation: "Champagne AOC"
+      blend: "Meunier, Pinot Noir"
+      colour: "sparkling"
+      country: "France"
+      region: "Champagne"
+      url: "https://geologie-oenologie.fr/"
+      image: "new-year-bordeaux/bottle_ypresien.png"
+    - name: "Nout"
+      producer: "Clos du Jaugueyron, Michel Théron"
+      vintage: 2019
+      appellation: "Margaux AOC"
+      blend: "55% Merlot, 45% Cabernet Sauvignon"
+      colour: "red"
+      country: "France"
+      region: "Bordeaux"
+      url: "https://closdujaugueyron.fr/nos-vins/nout/"
+      image: "new-year-bordeaux/bottle_nout.png"
     - name: "Château de Fargues"
       producer: "Château de Fargues"
       vintage: 1998

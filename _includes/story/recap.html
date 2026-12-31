@@ -66,7 +66,7 @@
     <hr class="story-rule" style="margin-top: 8px; margin-bottom: 32px;">
     {% assign closing_tail = "" %}
     {% if page.closing_next %}
-      {% assign later = site.data.tastings | where_exp: "t", "t.date > tasting.date" | where_exp: "t", "t.date_tbd != true" | sort: "date" %}
+      {% assign later = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where_exp: "t", "t.date > tasting.date" | where_exp: "t", "t.date_tbd != true" | sort: "date" %}
       {% assign next_t = later | first %}
       {% if next_t %}{% capture closing_tail %}<br>{{ next_t.title }}, {{ next_t.date | date: "%A %-d %B" }}.{% endcapture %}{% endif %}
     {% endif %}

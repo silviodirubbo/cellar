@@ -9,7 +9,7 @@ permalink: /tastings/
 {% assign upcoming_tbd   = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", true %}
 {% assign upcoming       = upcoming_fixed | concat: upcoming_tbd %}
 {% assign past           = site.data.tastings | where: "status", "past" | sort: "date" | reverse %}
-{% assign next           = upcoming_fixed | first %}
+{% assign next           = upcoming_fixed | where_exp: "x", "x.tastings_only != true" | first %}
 {% assign all_tags = "" | split: "" %}
 {% for t in site.data.tastings %}{% assign all_tags = all_tags | concat: t.tags %}{% endfor %}
 {% assign tag_counts = all_tags | group_by_exp: "t", "t" %}
@@ -88,17 +88,17 @@ permalink: /tastings/
   <h2 class="sech" id="coming-up">Next evenings</h2>
   <div class="tiles tiles--up">
   {% for t in upcoming %}
-    {% include cover.html slug=t.slug %}{% assign c = site.chapters | where: "slug", t.chapter | first %}
+    {% include cover.html slug=t.slug %}{% assign c = site.chapters | where: "slug", t.chapter | first %}{% unless t.chapter %}{% assign c = nil %}{% endunless %}
     {% capture av %}{% include availability.html tasting=t %}{% endcapture %}{% assign av_n = avail_left %}
     {% unless t.date_tbd %}{% capture attrs %}{% include evening-attrs.html tasting=t %}{% endcapture %}{% endunless %}
     <article class="tl-row tl-row--upcoming tile{% if t.slug == next.slug %} tile--next{% endif %}{% unless cover_src %} tile--bare{% endunless %}" id="{{ t.slug }}" data-tags="{{ t.tags | join: ',' }}" data-chapter="{{ t.chapter }}" style="--c:{{ c.color | default: '#2C4A3E' }}">
       <a class="tile__o" href="#{{ t.slug }}" data-open="{{ t.slug }}">
         {% if cover_src %}<span class="tile__p"><img src="{{ cover_mid }}"{% if t.slug == next.slug %} srcset="{{ cover_mid }} 700w, {{ cover_src }} 1400w" sizes="(max-width: 760px) 95vw, 740px"{% endif %} alt="" width="{{ cover_w }}" height="{{ cover_h }}"{% unless forloop.first %} loading="lazy"{% endunless %}></span>{% endif %}
-        <span class="tile__t"><span class="tile__k">{% if t.slug == next.slug %}Next evening{% else %}{{ c.title }}{% endif %}</span><b>{{ t.title | remove: " (TBD)" | remove: " chapter tasting" }}</b>
-        <span class="tile__d">{% if t.date_tbd %}Date to be set{% else %}{{ t.date | date: "%a %-d %b %Y" }}, {{ ev_start }}{% endif %}</span>
-        <small>{% if av_n == 0 %}Fully booked{% elsif av_n == 1 %}1 place left{% elsif av_n %}{{ av_n }} places left{% else %}{{ t.capacity | default: 6 }} places{% endif %}{% if t.cost_estimate and t.cost_estimate != "" %}, about {{ t.cost_estimate }}{% endif %}{% if t.wines.size > 0 %}, {{ t.wines.size }} wines{% endif %}</small></span>
+        <span class="tile__t"><span class="tile__k">{% if t.slug == next.slug %}Next evening{% elsif t.tastings_only %}{{ t.location }}{% else %}{{ c.title }}{% endif %}</span><b>{{ t.title | remove: " (TBD)" | remove: " chapter tasting" }}</b>
+        <span class="tile__d">{% if t.date_tbd %}Date to be set{% else %}{{ t.date | date: "%a %-d %b %Y" }}{% unless t.tastings_only %}, {{ ev_start }}{% endunless %}{% endif %}</span>
+        <small>{% if t.tastings_only %}{{ t.wines.size }} wines{% else %}{% if av_n == 0 %}Fully booked{% elsif av_n == 1 %}1 place left{% elsif av_n %}{{ av_n }} places left{% else %}{{ t.capacity | default: 6 }} places{% endif %}{% if t.cost_estimate and t.cost_estimate != "" %}, about {{ t.cost_estimate }}{% endif %}{% if t.wines.size > 0 %}, {{ t.wines.size }} wines{% endif %}{% endif %}</small></span>
       </a>
-      <div class="tile__a">{% if t.date_tbd %}<button type="button" class="btn b2 avail-btn" data-slug="{{ t.slug }}" data-title="{{ t.title }}">My availability</button>{% else %}<button type="button" class="btn b2 signup-btn"{% if t.slug == next.slug %} data-join-next{% endif %} {{ attrs }}>I'm coming</button>{% endif %}</div>
+      {% unless t.tastings_only %}<div class="tile__a">{% if t.date_tbd %}<button type="button" class="btn b2 avail-btn" data-slug="{{ t.slug }}" data-title="{{ t.title }}">My availability</button>{% else %}<button type="button" class="btn b2 signup-btn"{% if t.slug == next.slug %} data-join-next{% endif %} {{ attrs }}>I'm coming</button>{% endif %}</div>{% endunless %}
     </article>
   {% endfor %}
   </div>
@@ -109,11 +109,11 @@ permalink: /tastings/
   <h2 class="sech" id="archive">Past evenings</h2>
   <div class="tiles">
   {% for t in past %}
-    {% include cover.html slug=t.slug %}{% assign c = site.chapters | where: "slug", t.chapter | first %}
+    {% include cover.html slug=t.slug %}{% assign c = site.chapters | where: "slug", t.chapter | first %}{% unless t.chapter %}{% assign c = nil %}{% endunless %}
     <article class="tl-row tl-row--past tile{% unless cover_src %} tile--bare{% endunless %}" id="{{ t.slug }}" data-tags="{{ t.tags | join: ',' }}" data-chapter="{{ t.chapter }}" style="--c:{{ c.color | default: '#2C4A3E' }}">
       <a class="tile__o" href="#{{ t.slug }}" data-open="{{ t.slug }}">
         {% if cover_src %}<span class="tile__p"><img src="{{ cover_mid }}" alt="" width="{{ cover_w }}" height="{{ cover_h }}" loading="lazy"></span>{% endif %}
-        <span class="tile__t"><b>{{ t.title }}</b><span class="tile__d">{{ t.date | date: "%-d %b %Y" }}</span><small>{{ c.title }}, {{ t.wines.size }} wines</small></span>
+        <span class="tile__t"><b>{{ t.title }}</b><span class="tile__d">{{ t.date | date: "%-d %b %Y" }}</span><small>{% if c %}{{ c.title }}{% else %}{{ t.location }}{% endif %}, {{ t.wines.size }} wines</small></span>
       </a>
     </article>
   {% endfor %}

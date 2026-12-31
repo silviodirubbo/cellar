@@ -24,7 +24,7 @@ const yaml = require('js-yaml');
 const data = (f) => yaml.load(fs.readFileSync(path.join(__dirname, '..', '_data', f), 'utf8'));
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const regions = new Set(Object.keys(data('places.yml').regions).map(slug));
-const evenings = new Set(data('tastings.yml').map((t) => t.slug));
+const evenings = new Set(data('tastings.yml').filter((t) => !t.tastings_only).map((t) => t.slug));
 const stories = data('painting_stories.yml');
 const grapes = new Set(fs.readdirSync(path.join(__dirname, '..', '_grapes')).map((f) => f.replace(/\.md$/, '')));
 function onAtlas(hash) {

@@ -67,6 +67,7 @@ The schedule, the Wines page, the chapter pages, the cover date of each deck and
    - optionally `start_time` and `end_time` (`"19:30"`, in quotes, Geneva time) when an evening differs from the usual 20:00 to 23:00, which is set once in `_config.yml` (`evening_start`, `evening_end`). The site and the calendar entries both read them.
    - `cost_estimate`, for example `"38 CHF"`: per person, the bottles divided by the table plus about 10 CHF for food.
    - `slides: false` until the deck exists.
+   - `tastings_only: true` for an evening that shows on the Tastings page alone, without a sign-up: not on Home, Wines, Atlas, Paintings or Chapters, not in the calendar guests subscribe to, not in the closing slide of other decks, and skipped by the calendar sync. Leave out `chapter`, `chapter_order`, `capacity` and `cost_estimate`; its deck keeps `sitemap: false` and `noindex: true`. Every list of `site.data.tastings` that is not on the Tastings page filters it out (`where_exp: "x", "x.tastings_only != true"`), so a new one must too.
    - `wines`: `name`, `producer`, `vintage`, `appellation`, `blend`, `colour`, `country`, `region`, `image`, and optionally `url`.
 3. **Assets.** Create `assets/tastings/<slug>/`:
    - the cover: a file whose name starts with `cover` (`cover.jpg` or `cover.png`). It is found by that prefix and used on the schedule card and the feature card. The link preview is separate (see below).

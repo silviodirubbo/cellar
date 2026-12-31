@@ -11,7 +11,7 @@
 //
 // The daily Sync tasting status workflow runs it, so the block of an evening
 // is there the morning after. It only ever adds blocks: what is written in
-// night_after.yml is never changed. No npm packages, as in
+// night_after.yml is never changed. A tastings_only evening gets none. No npm packages, as in
 // sync-tasting-status.js, because that workflow installs none.
 
 const fs = require('fs');
@@ -39,8 +39,8 @@ function pastEvenings() {
       name: bare(w.match(/^ {4}- name:\s*(.*)$/m)[1]),
       producer: bare((w.match(/^ {6}producer:\s*(.*)$/m) || [])[1]),
     }));
-    return { slug: bare(block.match(/^- slug: (.*)$/m)[1]), title: field('title'), date: field('date'), status: field('status'), wines };
-  }).filter((t) => t.status === 'past' && t.wines.length).sort((a, b) => (a.date < b.date ? 1 : -1));
+    return { slug: bare(block.match(/^- slug: (.*)$/m)[1]), title: field('title'), date: field('date'), status: field('status'), only: field('tastings_only') === 'true', wines };
+  }).filter((t) => t.status === 'past' && !t.only && t.wines.length).sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 const blockOf = (t) => {

@@ -28,6 +28,10 @@
   category: Region
 - name: Languedoc
   category: Region
+- name: Champagne
+  category: Region
+- name: Bordeaux
+  category: Region
 - name: Roussillon
   category: Region
 - name: Jura
@@ -123,6 +127,10 @@
   category: Appellation
 - name: Givry
   category: Appellation
+- name: Margaux
+  category: Appellation
+- name: Sauternes
+  category: Appellation
 
 - name: Syrah
   category: Grape
@@ -151,6 +159,14 @@
 - name: Cabernet Franc
   category: Grape
 - name: Sauvignon Blanc
+  category: Grape
+- name: Sémillon
+  category: Grape
+- name: Cabernet Sauvignon
+  category: Grape
+- name: Meunier
+  category: Grape
+- name: Merlot
   category: Grape
 - name: Fiano
   category: Grape

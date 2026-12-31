@@ -4,9 +4,9 @@
     all_nights   the evenings, held ones first (latest first), then to come
     wines_poured, wines_coming   the wines, in that order
 {%- endcomment -%}
-{%- assign cw_past = site.data.tastings | where: "status", "past" | sort: "date" | reverse -%}
-{%- assign cw_fixed = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" -%}
-{%- assign cw_tbd = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", true -%}
+{%- assign cw_past = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "past" | sort: "date" | reverse -%}
+{%- assign cw_fixed = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" -%}
+{%- assign cw_tbd = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where: "date_tbd", true -%}
 {%- assign all_nights = cw_past | concat: cw_fixed | concat: cw_tbd -%}
 {%- assign wines_poured = "" | split: "" -%}
 {%- assign wines_coming = "" | split: "" -%}

@@ -13,7 +13,8 @@
 // `status: past` and drops `capacity`/`cost_estimate` (and a
 // `force_fully_booked` display override with its comment), matching how
 // already-past entries are formatted. Entries already `status: past`, or
-// with `date_tbd: true`, are left untouched.
+// with `date_tbd: true`, are left untouched. A `tastings_only` entry is
+// flipped like any other, so it moves to the past evenings.
 //
 // Edits are applied as targeted line replacements within each entry's
 // own block rather than a full YAML parse/dump, so the file's comments

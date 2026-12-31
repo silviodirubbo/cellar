@@ -31,7 +31,7 @@ layout: default
 {% assign chapter = site.chapters | where: "slug", tasting.chapter | first %}
 {% assign bottle_at = recap.bottle | minus: 1 %}
 {% assign bottle = tasting.wines[bottle_at] %}
-{% assign next = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" | first %}
+{% assign next = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" | first %}
 
 <article class="na">
   <div class="container">

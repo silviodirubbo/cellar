@@ -46,7 +46,7 @@
 </style>
 {% endif %}
 {% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign upcoming = site.data.tastings | where: "status", "upcoming" | where_exp: "t", "t.date_tbd != true" | where_exp: "t", "t.date" | sort: "date" %}
+{% assign upcoming = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where_exp: "t", "t.date_tbd != true" | where_exp: "t", "t.date" | sort: "date" %}
 {% if page.chapter_slug %}{% assign upcoming = upcoming | where: "chapter", page.chapter_slug %}{% endif %}
 <div class="story story--{{ page.story_bg }}{% if page.chapter_slug %} story-dates{% endif %}">
   {% if page.painting %}{% include story/painting-ground.html %}{% endif %}

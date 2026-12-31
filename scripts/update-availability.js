@@ -16,6 +16,8 @@
 // calendar sync and by manual runs alike, so a hand-set count cannot be
 // overwritten. Delete the `pinned: true` line to let the sync update it again.
 //
+// A tasting with `tastings_only: true` takes no sign-ups: nothing is recorded.
+//
 // Idempotent: when the stored taken and capacity already match, the file
 // is left byte for byte unchanged (updated_at included), so the workflow
 // finds nothing to commit. Capacity is read from the tasting's `capacity`
@@ -38,13 +40,22 @@ function fail(message) {
   process.exit(1);
 }
 
-function tastingCapacity(slug) {
+function tastingBlock(slug) {
   const text = fs.readFileSync(TASTINGS_PATH, 'utf8');
   const starts = [...text.matchAll(/^- slug: (\S+)\s*$/gm)];
   const i = starts.findIndex((m) => m[1] === slug);
   if (i === -1) return null;
   const end = i + 1 < starts.length ? starts[i + 1].index : text.length;
-  const block = text.slice(starts[i].index, end);
+  return text.slice(starts[i].index, end);
+}
+
+function isTastingsOnly(slug) {
+  return /^ {2}tastings_only:\s*true\s*$/m.test(tastingBlock(slug) || '');
+}
+
+function tastingCapacity(slug) {
+  const block = tastingBlock(slug);
+  if (block === null) return null;
   const m = block.match(/^ {2}capacity:\s*(\d+)\s*$/m);
   return m ? Number(m[1]) : DEFAULT_CAPACITY;
 }
@@ -86,6 +97,11 @@ function main() {
 
   const capacity = tastingCapacity(slug);
   if (capacity === null) fail(`no tasting with slug "${slug}" in _data/tastings.yml`);
+
+  if (isTastingsOnly(slug)) {
+    console.log(`availability.yml: ${slug} is tastings_only (no places), nothing recorded`);
+    return;
+  }
 
   const { header, entries } = readAvailability();
 

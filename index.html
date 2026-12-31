@@ -6,10 +6,10 @@ permalink: /
   Home: the next evening first, then how an evening works, each step opening
   the section of the site that does that job.
 {% endcomment %}
-{% assign upcoming_fixed = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" %}
-{% assign upcoming_tbd = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", true %}
+{% assign upcoming_fixed = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" %}
+{% assign upcoming_tbd = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where: "date_tbd", true %}
 {% assign upcoming = upcoming_fixed | concat: upcoming_tbd %}
-{% assign past = site.data.tastings | where: "status", "past" | sort: "date" | reverse %}
+{% assign past = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "past" | sort: "date" | reverse %}
 {% assign next = upcoming_fixed | first %}
 {% assign chapters = site.chapters | sort: "order" %}
 {% include cellar-wines.html %}

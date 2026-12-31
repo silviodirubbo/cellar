@@ -20,6 +20,9 @@
 //     matter has unlisted: true is a standalone deck reached by direct URL
 //     only: it needs no tasting, and must not share a slug with one
 //   - availability: every key in _data/availability.yml is a tasting
+//   - tastings_only: true when present (an evening shown on the Tastings page
+//     alone); it has no chapter, places or cost, and no entry in the files
+//     that would put it elsewhere on the site
 //   - capacity: a whole number above 0 when present; an upcoming tasting
 //     without one gets a warning (the site then assumes 6)
 //   - start_time, end_time: "HH:MM" in quotes when present
@@ -74,13 +77,16 @@ for (const t of tastings) {
 
   if (decks.has(s)) {
     const hidden = /^sitemap: false\s*$/m.test(fs.readFileSync(rel('_tastings', `${s}.html`), 'utf8').split('\n---')[0]);
-    if (t.slides === true && hidden) warn(`${where}: slides: true but _tastings/${s}.html still has sitemap: false (delete that line)`);
+    if (t.slides === true && hidden && !t.tastings_only) warn(`${where}: slides: true but _tastings/${s}.html still has sitemap: false (delete that line)`);
     if (t.slides !== true && !hidden) warn(`${where}: _tastings/${s}.html is not ready but is listed in the sitemap (add sitemap: false)`);
   }
 
   if (t.capacity !== undefined && !(Number.isInteger(t.capacity) && t.capacity > 0)) err(`${where}: capacity must be a whole number above 0`);
   if (t.force_fully_booked !== undefined && t.force_fully_booked !== true) err(`${where}: force_fully_booked must be true when present (delete the line to turn it off)`);
-  if (t.status === 'upcoming' && t.capacity === undefined) warn(`${where}: upcoming without capacity (the site assumes 6)`);
+  if (t.status === 'upcoming' && t.capacity === undefined && !t.tastings_only) warn(`${where}: upcoming without capacity (the site assumes 6)`);
+
+  if (t.tastings_only !== undefined && t.tastings_only !== true) err(`${where}: tastings_only must be true when present (delete the line to turn it off)`);
+  if (t.tastings_only) for (const k of ['chapter', 'chapter_order', 'capacity', 'cost_estimate', 'force_fully_booked']) if (t[k] !== undefined) err(`${where}: tastings_only, so it takes no ${k}`);
 
   for (const k of ['start_time', 'end_time']) {
     if (t[k] !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(t[k])) err(`${where}: ${k} must be "HH:MM", in quotes`);
@@ -122,6 +128,7 @@ const paintings = load('_data/paintings.yml');
 const words = load('_data/your_words.yml');
 const grapes = new Set(fs.readdirSync(rel('_grapes')).map((f) => f.replace(/\.md$/, '')));
 for (const t of tastings) {
+  if (t.tastings_only) continue; // on no map
   for (const w of t.wines || []) if (!places.regions[w.region]) err(`tastings.yml ${t.slug}: region "${w.region}" has no place on the map (add it to _data/places.yml)`);
   if (['rhone', 'loire'].includes(t.chapter) && (t.wines || []).length && !places.evenings[t.slug] && !(places.unplaced || []).includes(t.slug)) warn(`places.yml: ${t.slug} has no number on its chapter map`);
 }
@@ -154,6 +161,13 @@ const wineNames = new Set(tastings.flatMap((t) => (t.wines || []).map((w) => w.n
 for (const w of Object.keys(atlas.plots)) if (!wineNames.has(w)) err(`atlas.yml plots: no wine is called "${w}"`);
 for (const v of atlas.villages) if (!wineNames.has(v.wine)) err(`atlas.yml villages: no wine is called "${v.wine}"`);
 for (const r of Object.keys(atlas.chapters)) if (!places.regions[r]) err(`atlas.yml chapters: region "${r}" is not in places.yml`);
+
+// A tastings_only evening is on the Tastings page alone
+for (const t of tastings.filter((x) => x.tastings_only)) {
+  for (const [file, keys] of Object.entries({ 'availability.yml': availability, 'night_after.yml': nights, 'paintings.yml': paintings, 'painting_stories.yml': stories, 'places.yml evenings': places.evenings })) {
+    if (t.slug in keys) err(`${file}: "${t.slug}" is tastings_only, so it takes no entry here`);
+  }
+}
 
 const storyDir = rel('assets/social/instagram/stories/src');
 if (fs.existsSync(storyDir)) {

@@ -326,7 +326,8 @@ function titleMatches_(tastingTitle, eventTitle) {
 
 // ── Data in and out ───────────────────────────────────────────
 
-/** Upcoming tastings with a fixed date, read from the site's _data/tastings.yml. */
+/** Upcoming tastings with a fixed date, read from the site's _data/tastings.yml.
+ *  Not the tastings_only ones: they take no sign-ups. */
 function fetchTastings_(repo) {
   var url = 'https://raw.githubusercontent.com/' + repo + '/main/_data/tastings.yml?t=' + Date.now();
   var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
@@ -351,10 +352,11 @@ function fetchTastings_(repo) {
       title: field(block, 'title'),
       date: field(block, 'date'),
       dateTbd: field(block, 'date_tbd') === 'true',
-      status: field(block, 'status')
+      status: field(block, 'status'),
+      tastingsOnly: field(block, 'tastings_only') === 'true'
     };
   }).filter(function (t) {
-    return t.status === 'upcoming' && !t.dateTbd && /^\d{4}-\d{2}-\d{2}$/.test(t.date || '');
+    return t.status === 'upcoming' && !t.tastingsOnly && !t.dateTbd && /^\d{4}-\d{2}-\d{2}$/.test(t.date || '');
   });
 }
 

@@ -8,7 +8,7 @@
   The next evening is the first dated one still to come after this deck's own.
 {% endcomment %}
 {% assign cl_next = nil %}{% assign cl_day = include.tasting.date | date: "%Y-%m-%d" | default: "" %}
-{% assign cl_up = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" %}
+{% assign cl_up = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" %}
 {% for t in cl_up %}{% assign d = t.date | date: "%Y-%m-%d" %}{% if d > cl_day and cl_next == nil %}{% assign cl_next = t %}{% endif %}{% endfor %}
 {% assign recap = nil %}{% if include.tasting.status == "past" %}{% include night-after-ready.html slug=include.tasting.slug %}{% endif %}
 {% assign cl_n = include.wines.size | default: 0 %}{% if page.closing_wines == false %}{% assign cl_n = 0 %}{% endif %}

@@ -17,9 +17,9 @@ permalink: /wines/
   random order on every load.
 {% endcomment %}
 
-{% assign past_desc   = site.data.tastings | where: "status", "past" | sort: "date" | reverse %}
-{% assign up_fixed    = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" %}
-{% assign up_tbd      = site.data.tastings | where: "status", "upcoming" | where: "date_tbd", true %}
+{% assign past_desc   = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "past" | sort: "date" | reverse %}
+{% assign up_fixed    = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where: "date_tbd", false | sort: "date" %}
+{% assign up_tbd      = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "status", "upcoming" | where: "date_tbd", true %}
 {% assign ordered     = past_desc | concat: up_fixed | concat: up_tbd %}
 
 {% assign seen = "" %}

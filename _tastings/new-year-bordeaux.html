@@ -1,42 +1,19 @@
 ---
 layout: presentation
 title: "New Year in Bordeaux"
-# Standalone deck, reached by direct URL only: the same mechanism as
-# guest-loire-rhone-piedmont.html. No entry in _data/tastings.yml, so it
-# appears in no listing; sitemap: false and noindex keep it out of the
-# sitemap and of search engines; unlisted: true tells
-# scripts/validate-data.js that the missing entry is meant.
+# An evening shown on the Tastings page alone (tastings_only in
+# _data/tastings.yml). sitemap: false and noindex keep the deck out of the
+# sitemap and of search engines.
 published: true
-unlisted: true
 sitemap: false
 noindex: true
 # Design, wine slides and phone layout: the Jura decks
-# (assets/css/deck-jura.css, _includes/deck/jura-wine.html). The wines are
-# listed here in the tastings.yml schema; wine_notes holds the rest,
-# matched by wine name (keys in _includes/deck/jura-wine.html).
+# (assets/css/deck-jura.css, _includes/deck/jura-wine.html). Date and wines
+# come from _data/tastings.yml; wine_notes holds the rest, matched by wine
+# name (keys in _includes/deck/jura-wine.html).
 # region_maps are the map-only slides before a wine, wide to narrow. A map
 # <name>.png with a <name>_phone.png twin shows the twin on phones.
 # Sources and the fields left out are in the slide comments.
-wines:
-  - name: "Yprésien"
-    producer: "Champagne Legrand-Latour"
-    appellation: "Champagne AOC"
-    blend: "Meunier, Pinot Noir"
-    # PLACEHOLDER: a line drawing, until the bottle is cropped from
-    # lineup.jpg. Replace the file, same name.
-    image: "new-year-bordeaux/bottle_ypresien.png"
-  - name: "Nout"
-    producer: "Clos du Jaugueyron, Michel Théron"
-    vintage: 2019
-    appellation: "Margaux AOC"
-    blend: "55% Merlot, 45% Cabernet Sauvignon"
-    image: "new-year-bordeaux/bottle_nout.png"
-  - name: "Château de Fargues"
-    producer: "Château de Fargues"
-    vintage: 1998
-    appellation: "Sauternes AOC"
-    blend: "80% Sémillon, 20% Sauvignon Blanc"
-    image: "christmas-night-2026/bottle_fargues.png"
 wine_notes:
   - name: "Yprésien"
     region_maps:
@@ -81,16 +58,20 @@ wine_notes:
     qr: "christmas-night-2026/qr_fargues.png"
     link: "https://www.chateaudefargues.com/"
 ---
+{% assign this_tasting = site.data.tastings | where: "slug", page.slug | first %}
 <link rel="stylesheet" href="{{ '/assets/css/deck-jura.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <style>
 /* ── Cover: the whole painting, uncropped, beside the title ── */
 #stage .slide-cover {
-  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg') right center/auto 100% no-repeat;
+  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg') right center/820px auto no-repeat;
   align-items: flex-start; padding: 0;
 }
 .slide-cover::before { content: none; }
-.cover-content { width: 734px; padding: 0 40px; }
-.cover-title { font-size: 98px; }
+.cover-content { width: 460px; padding: 0 24px 0 48px; }
+.cover-title { font-size: 66px; }
+@media screen and (min-width: 701px) and (min-height: 501px) {
+  #stage .slide-cover .eyebrow, #stage .slide-cover .cover-meta { font-size: 16px; letter-spacing: .08em; white-space: nowrap; }
+}
 #stage .cover-credit { bottom: 24px; }
 
 .slide-map picture { display: contents; }
@@ -117,12 +98,12 @@ wine_notes:
 .yp-bed--chalk { background: #F1EFEA; }
 
 @media screen and (max-width: 700px) and (orientation: portrait), screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
-  /* the title sits under the painting; both fit without cutting it */
+  /* the whole painting across the screen, the title under it */
   #stage .slide-cover {
     background-image: url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg');
-    background-size: auto 58%; background-position: center top; align-items: center; justify-content: flex-end; padding: 0 20px;
+    background-size: 100% auto; background-position: center 22%; align-items: center; justify-content: flex-end; padding: 0 20px;
   }
-  .cover-content { width: 100%; padding: 0 0 58px; }
+  .cover-content { width: 100%; padding: 0 0 90px; }
   #stage .eyebrow { margin-bottom: 10px; }
   .cover-title { font-size: clamp(38px, 12.5vw, 54px); }
   .cover-rule { margin: 12px auto; }
@@ -142,32 +123,32 @@ wine_notes:
   .yp-bed span { font-size: 19px; }
 }
 @media screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
-  #stage .slide-cover { background-size: auto 100%; background-position: right center; align-items: flex-start; justify-content: center; }
-  .cover-content { width: calc(100% - 270px); padding: 0 0 20px; }
+  #stage .slide-cover { background-size: 56% auto; background-position: right center; align-items: flex-start; justify-content: center; }
+  .cover-content { width: 44%; padding: 0 12px 20px; }
+  .cover-title { font-size: 34px; }
 }
 </style>
 
 <!-- ─────────────────────────────────────────────────────────
      SLIDE 1 · COVER
      Image: assets/tastings/new-year-bordeaux/cover.jpg
-     "Jeune femme en toilette de bal", Berthe Morisot, 1879, oil on canvas,
-     71.5 x 54 cm, Musée d'Orsay, RF 843. Title, date and museum:
-     musee-orsay.fr/en/artworks/jeune-femme-en-toilette-de-bal-306.
-     Public domain (the painter died in 1895). File on Wikimedia Commons:
-     Berthe_Morisot_-_Young_Girl_in_a_Ball_Gown_-_Google_Art_Project.jpg,
-     whole, scaled to 1361 x 1800.
-     The date is written here: an unlisted deck has no tastings.yml entry.
+     "The Port of Bordeaux" (Le port de Bordeaux), Édouard Manet, 1871, oil on
+     canvas, about 66 x 100 cm. Foundation E.G. Bührle, Zurich: the owner as
+     given by the host, akg-images and artchive.com. Wikidata (Q46353464)
+     says private collection; the foundation's site could not be opened.
+     Public domain (the painter died in 1883). File on Wikimedia Commons:
+     Edouard_Manet_026.jpg, whole, at 1280 x 847.
      ───────────────────────────────────────────────────────── -->
 <div class="slide slide-cover active">
   <div class="cover-content">
-    <div class="eyebrow">Wine Tasting · 31 December 2026</div>
+    <div class="eyebrow">Wine Tasting · {{ this_tasting.date | date: "%-d %B %Y" }}</div>
     <h1 class="cover-title">New Year<br>in Bordeaux</h1>
     <div class="cover-rule"></div>
     <div class="cover-meta">Champagne · Margaux · Sauternes</div>
   </div>
   <div class="cover-credit">
-    <div class="cover-credit-title">Jeune femme en toilette de bal</div>
-    <div class="cover-credit-artist">Berthe Morisot, 1879 · Musée d'Orsay</div>
+    <div class="cover-credit-title">The Port of Bordeaux</div>
+    <div class="cover-credit-artist">Édouard Manet, 1871 · Foundation E.G. Bührle</div>
   </div>
 </div>
 
@@ -189,20 +170,21 @@ wine_notes:
          producer's site (geologie-oenologie.fr, the QR). Villages, soils and
          grapes: polanerselections.com (importer, page read). 12 months in
          barrel: cphwines.com and more-than-wine.com. Bottle ageing: 30 to 40
-         months (importer) or 42 (retailer), so no figure. The split of the
+         months (importer) or 42 (retailer), so no figure. Bottle: cphwines.com,
+         front of the 2021 release, cut out on transparent. Its back label gives
+         the same villages, soils and 12 months in barrel. The split of the
          grapes changes with the release (75/25, 80/20, 60/40), so none is
          given, and no base year.
        2 Nout 2019: the producer's 2019 sheet,
          closdujaugueyron.fr/wp-content/uploads/Jaugueyron-margaux-et-Nout-margaux-2019-FR.pdf
          (blend, lieu-dit, soils, ageing). QR: the producer's Nout page.
-         Bottle: closdesspiritueux.com, Nout 2019, cut out on transparent; to be
-         replaced by the crop from lineup.jpg.
+         Bottle: closdesspiritueux.com, Nout 2019, cut out on transparent.
        3 Château de Fargues 1998: grapes, sugar, bottle and QR as in
          christmas-night-2026 (_golive/DOSSIER.md). Gravel and clay: the
          producer's brochure (Plaquette-Fargues.pdf). Sources differ on the age of the
          barrels and the months, so neither is given.
      ───────────────────────────────────────────────────────── -->
-{% for wine in page.wines %}
+{% for wine in this_tasting.wines %}
 {% assign rm_note = page.wine_notes | where: "name", wine.name | first %}
 {% for rm in rm_note.region_maps %}
 {% assign rm_small = rm.file | replace: ".png", "_phone.png" | prepend: "/assets/tastings/" %}{% assign rm_small_file = site.static_files | where: "path", rm_small | first %}
@@ -218,7 +200,8 @@ wine_notes:
      Name: A. Dumont, 1849, after Ypres (Ieper); E. Steurbaut, "Ypresian",
      Geologica Belgica 9 (2006). Ages, rounded: ICS chart. Marl, clay, sand
      and sandstone, fresh and sea water: polanerselections.com. Fossils: the
-     four named on the front label of the bottle, as read by the host.
+     four on the front label (photo: cphwines.com, 2021 release), where
+     Lépidosteus is a scale.
      Cave: geologie-oenologie.fr and tourisme-en-champagne.com.
      The four fossils are drawings for this slide, not the label's.
      ───────────────────────────────────────────────────────── -->
@@ -232,7 +215,7 @@ wine_notes:
       <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2L13 33Q13 43 23 44Q33 43 33 33ZM21 9L26 11M19 15L28 18M17 21L30 25M15 28L32 32M23 44Q18 39 24 35"/></svg><span>Faunus cérithiformis<small>Shell</small></span></div>
       <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3L9 36Q12 44 23 43Q34 44 37 36ZM20 11Q24 13 27 11M17 18Q23 21 30 18M14 25Q23 29 33 25M11 32Q23 37 36 32M19 42Q17 37 23 35.5"/></svg><span>Potamides emarginatus<small>Shell</small></span></div>
       <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M13 42Q10 18 27 3Q35 20 32 42Q22 46 13 42ZM19 38Q18 22 26 10M26 39Q29 26 27 14"/></svg><span>Dent de crocodilien<small>Crocodilian tooth</small></span></div>
-      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M2 23L14 21Q24 16 35 21L39 17Q45 23 39 29L35 25Q24 30 14 25ZM2 23H12M30 19L33 14L36 20M29 27L32 32L35 25M17 22V22.1"/></svg><span>Lépidosteus<small>Gar, a fish</small></span></div>
+      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2L37 23L24 44L9 24ZM23 2L22 27L9 24M22 27L24 44M22 27L37 23"/></svg><span>Lépidosteus<small>Gar, a fish</small></span></div>
     </div>
   </div>
   <div class="yp-col">
