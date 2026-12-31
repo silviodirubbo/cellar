@@ -11,6 +11,7 @@
     style      defaults to the part of the appellation after a comma
     wine_note  a second line under vintage and style
     soil, ageing
+    ageing_note  a second line under ageing
     release    lines beside the QR code: tirage, disgorgement, bottles
     stop, stop_kind     for _includes/deck/jura-stops.html
     link       the address behind the QR code, a plain link on phones
@@ -26,7 +27,7 @@
 {% if n == 1 %}{% assign map = note.map | default: page.map_fallback %}{% assign tag = note.map_tag | default: page.map_fallback_tag %}{% else %}{% assign map = note.map_detail %}{% assign tag = note.map_detail_tag %}{% endif %}
 {% if map %}
 {% assign small = map | replace: ".png", "_phone.png" %}{% if map == page.map_fallback %}{% assign small = "jura/map_stops_phone.png" %}{% endif %}{% assign small_path = "/assets/tastings/" | append: small %}{% assign small_file = site.static_files | where: "path", small_path | first %}
-<div class="slide slide-wine j-wine">
+<div class="slide slide-wine j-wine{% if note.ageing_note %} j-long{% endif %}">
   <div class="wine-map">
     <picture>{% if small_file %}<source media="(max-width: 700px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)" srcset="{{ site.baseurl }}{{ small_path }}">{% endif %}<img src="{{ site.baseurl }}/assets/tastings/{{ map }}" alt="Map: {{ tag }}" loading="lazy"></picture>
     <div class="map-tag">{{ tag }}</div>
@@ -46,7 +47,7 @@
         {% if w.blend %}<div><dt>Grape</dt><dd>{{ w.blend }}</dd></div>{% endif %}
         <div><dt>Place</dt><dd>{{ note.place }}<small>{{ note.place_note }}</small></dd></div>
         {% if note.soil %}<div><dt>Soil</dt><dd>{{ note.soil }}</dd></div>{% endif %}
-        {% if note.ageing %}<div><dt>Ageing</dt><dd>{{ note.ageing }}</dd></div>{% endif %}
+        {% if note.ageing %}<div><dt>Ageing</dt><dd>{{ note.ageing }}{% if note.ageing_note %}<small>{{ note.ageing_note }}</small>{% endif %}</dd></div>{% endif %}
       </dl>
     </div>
     {% if barrel or qr_file %}<div class="j-foot">

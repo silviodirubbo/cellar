@@ -37,7 +37,8 @@ wine_notes:
     place_note: "Domaine in Fleury-la-Rivière"
     soil: "Marl, clay, fine sand and sandstone"
     ageing: "12 months in barrel on lees"
-    release: ["Tirage September 2022", "Disgorged March 2026", "7,079 bottles", "0 g dosage, 12% alcohol"]
+    ageing_note: "Tirage with fresh 2022 grape juice in place of added sugar"
+    release: ["Tirage September 2022", "Disgorged March 2026", "7,079 bottles, 0 g dosage, 12% alcohol"]
     qr: "new-year-bordeaux/qr_legrand-latour.png"
     link: "https://geologie-oenologie.fr/"
   - name: "Nout"
@@ -80,6 +81,13 @@ wine_notes:
 
 .slide-map picture { display: contents; }
 
+/* the Yprésien slide has more lines than the others: closer rows */
+@media screen and (min-width: 701px) and (min-height: 501px) {
+  .j-long .j-groups > div:not(:first-child) { padding-top: 6px; }
+  .j-long .j-groups > div { padding-bottom: 6px; }
+  .j-long .j-groups dd, .j-long .j-groups small { line-height: 1.05; }
+  .j-long .j-foot { margin-top: 6px; padding-top: 8px; }
+}
 /* phones: the title on two lines */
 @media screen and (max-width: 700px) and (orientation: portrait) {
   #stage .cover-title { font-size: min(18.5vw, 82px); }
@@ -187,7 +195,8 @@ wine_notes:
          Meunier 60%, Pinot Noir 40%; harvest 2021; 12 months in barrel on
          the lees; bottled September 2022; disgorged March 2026; dosage 0 g;
          no added sulphur; 7,079 bottles; 12%. The year in
-         tastings.yml is the harvest on this label. QR: the producer's site.
+         tastings.yml is the harvest on this label. Tirage with fresh 2022
+         juice: supplied by the host, not on the label. QR: the producer's site.
          Bottle: cphwines.com, front of the 2021 release, cut out on
          transparent.
        2 Nout 2019: the producer's 2019 sheet,

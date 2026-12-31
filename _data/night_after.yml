@@ -24,8 +24,8 @@
 # ── The evenings, latest first ──
 
 # 31 December 2026 · New Year in Bordeaux
-#   1  Yprésien, Champagne Legrand-Latour
-#   2  Nout, Clos du Jaugueyron, Michel Théron
+#   1  Yprésien, Legrand-Latour
+#   2  Nout, Clos du Jaugueyron
 #   3  Château de Fargues, Château de Fargues
 new-year-bordeaux:
   remember_1: ""

@@ -1322,7 +1322,7 @@
   slides: true
   wines:
     - name: "Yprésien"
-      producer: "Champagne Legrand-Latour"
+      producer: "Legrand-Latour"
       vintage: 2021
       appellation: "Champagne AOC"
       blend: "60% Meunier, 40% Pinot Noir"
@@ -1332,7 +1332,7 @@
       url: "https://geologie-oenologie.fr/"
       image: "new-year-bordeaux/bottle_ypresien.png"
     - name: "Nout"
-      producer: "Clos du Jaugueyron, Michel Théron"
+      producer: "Clos du Jaugueyron"
       vintage: 2019
       appellation: "Margaux AOC"
       blend: "55% Merlot, 45% Cabernet Sauvignon"
