@@ -30,8 +30,8 @@ areas:
   - { has: "Terrasses du Larzac", area: terrasses-du-larzac }
 
 # appellations we poured that have no shape yet: listed under their region as such
-undrawn:
-  Bordeaux: [Margaux]
+# (one line per region, for example  Bordeaux: [Pauillac])
+undrawn: {}
 
 # wines from one named vineyard that has its own outline (INAO)
 plots:

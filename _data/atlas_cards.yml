@@ -6,5 +6,5 @@
 "Jura": { slug: jura, x: 294.16, y: -4723.46, w: 154.72, h: 99.47 }
 "Northern Rhône": { slug: northern-rhone, x: 244.07, y: -4569.26, w: 141.70, h: 91.09 }
 "Southern Rhône": { slug: southern-rhone, x: 305.13, y: -4425.28, w: 47.88, h: 30.78 }
-"Bordeaux": { slug: bordeaux, x: -36.79, y: -4465.48, w: 25.11, h: 16.14 }
+"Bordeaux": { slug: bordeaux, x: -111.56, y: -4522.52, w: 129.08, h: 82.98 }
 "Burgundy": { slug: burgundy, x: 275.07, y: -4715.37, w: 86.47, h: 55.59 }

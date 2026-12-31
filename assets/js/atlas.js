@@ -211,13 +211,15 @@
   const inV = (p, b) => p[0] > b[0] && p[0] < b[1] && p[1] > b[2] && p[1] < b[3];
   const FR = () => phone() ? [-4.6, 9.7, 41.2, 50.2] : [-6.6, 16.2, 40.4, 49.9];
   const P = k => { const p = D.art[k].pin; return [p.lon, p.lat]; };
+  // room below a region (degrees), so the legend does not cover its southern end
+  const ROOM = { Bordeaux: .08 };
   const view = s => {
     if (s.pt) { const p = P(s.pt); return pad([p[0] - .9, p[0] + .9, p[1] - .62, p[1] + .62], 0); }
     if (s.pl) return pad(RD[s.r].plots[s.pl].b, 1.6, .012);
     if (s.v) return pad([s.v.p[0] - .03, s.v.p[0] + .03, s.v.p[1] - .02, s.v.p[1] + .02], 0);
     if (s.c) return pad(RD[s.r].villages[s.c].b, .3, .03);
     if (s.a) return pad(Ao[s.a].b, .4, .03);
-    if (s.r) return pad(Rg[s.r].b, .18);
+    if (s.r) { const b = Rg[s.r].b; return pad([b[0], b[1], b[2] - (ROOM[s.r] || 0), b[3]], .18); }
     if (lit(s)) { const r = REG.filter(r => ws(s, w => w.r === r.k).length); if (r.length) { const f = FR(), b = r.map(r => r.deep ? r.b : [r.lon, r.lon, r.lat, r.lat]); const q = [Math.min(...b.map(b => b[0])), Math.max(...b.map(b => b[1])), Math.min(...b.map(b => b[2])), Math.max(...b.map(b => b[3]))]; return r.length === 1 ? pad(q, 1.2, 1) : q[1] - q[0] > f[1] - f[0] ? pad(q, .25) : pad(q, .45, 3); } }
     return FR();
   };
