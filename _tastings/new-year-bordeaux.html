@@ -1,0 +1,248 @@
+---
+layout: presentation
+title: "New Year in Bordeaux"
+# Standalone deck, reached by direct URL only: the same mechanism as
+# guest-loire-rhone-piedmont.html. No entry in _data/tastings.yml, so it
+# appears in no listing; sitemap: false and noindex keep it out of the
+# sitemap and of search engines; unlisted: true tells
+# scripts/validate-data.js that the missing entry is meant.
+published: true
+unlisted: true
+sitemap: false
+noindex: true
+# Design, wine slides and phone layout: the Jura decks
+# (assets/css/deck-jura.css, _includes/deck/jura-wine.html). The wines are
+# listed here in the tastings.yml schema; wine_notes holds the rest,
+# matched by wine name (keys in _includes/deck/jura-wine.html).
+# region_maps are the map-only slides before a wine, wide to narrow. A map
+# <name>.png with a <name>_phone.png twin shows the twin on phones.
+# Sources and the fields left out are in the slide comments.
+wines:
+  - name: "Yprésien"
+    producer: "Champagne Legrand-Latour"
+    appellation: "Champagne AOC"
+    blend: "Meunier, Pinot Noir"
+    # PLACEHOLDER: a line drawing, until the bottle is cropped from
+    # lineup.jpg. Replace the file, same name.
+    image: "new-year-bordeaux/bottle_ypresien.png"
+  - name: "Nout"
+    producer: "Clos du Jaugueyron, Michel Théron"
+    vintage: 2019
+    appellation: "Margaux AOC"
+    blend: "55% Merlot, 45% Cabernet Sauvignon"
+    image: "new-year-bordeaux/bottle_nout.png"
+  - name: "Château de Fargues"
+    producer: "Château de Fargues"
+    vintage: 1998
+    appellation: "Sauternes AOC"
+    blend: "80% Sémillon, 20% Sauvignon Blanc"
+    image: "christmas-night-2026/bottle_fargues.png"
+wine_notes:
+  - name: "Yprésien"
+    region_maps:
+      - { file: "guest-loire-rhone-piedmont/map_france.jpg", tag: "France · Wine Regions" }
+      - { file: "christmas-night-2026/map_champagne.png", tag: "Champagne · Overview" }
+      - { file: "new-year-bordeaux/map_vallee-de-la-marne.png", tag: "Vallée de la Marne · Fleury-la-Rivière" }
+    map: "new-year-bordeaux/map_fleury-la-riviere_communes.png"
+    map_tag: "Fleury-la-Rivière, Vandières, Verneuil · Communes"
+    style: "Blanc de Noirs, Brut Nature"
+    place: "Vandières and Verneuil"
+    place_note: "Domaine in Fleury-la-Rivière"
+    soil: "Marl, clay, fine sand and sandstone"
+    ageing: "12 months in barrel, then on the lees in bottle"
+    qr: "new-year-bordeaux/qr_legrand-latour.png"
+    link: "https://geologie-oenologie.fr/"
+  - name: "Nout"
+    region_maps:
+      - { file: "christmas-night-2026/map_bordeaux.jpg", tag: "Bordeaux · Overview" }
+      - { file: "new-year-bordeaux/map_medoc.png", tag: "Médoc · Appellations" }
+    map: "new-year-bordeaux/map_margaux_vineyards.png"
+    map_tag: "Margaux · Classified land and vineyards"
+    map_detail: "new-year-bordeaux/map_le-tertre_lieudit.png"
+    map_detail_tag: "Le Tertre, Arsac · Lieu-dit"
+    style: "Dry red"
+    place: "Le Tertre, Arsac"
+    place_note: "Lieu-dit"
+    soil: "Gravel and clay-gravel"
+    ageing: "12 months in foudre and barrel, 8 months in concrete"
+    qr: "new-year-bordeaux/qr_jaugueyron.png"
+    link: "https://closdujaugueyron.fr/nos-vins/nout/"
+  - name: "Château de Fargues"
+    region_maps:
+      - { file: "christmas-night-2026/map_sauternes_barsac.jpg", tag: "Sauternes and Barsac" }
+    map: "new-year-bordeaux/map_fargues_vineyards.png"
+    map_tag: "Fargues · Commune, classified land and vineyards"
+    style: "Sweet white"
+    wine_note: "Sugar 125 g/L"
+    place: "Fargues"
+    place_note: "Commune, no parcel given"
+    soil: "Gravel and clay"
+    ageing: "Fermented and aged in barrel"
+    qr: "christmas-night-2026/qr_fargues.png"
+    link: "https://www.chateaudefargues.com/"
+---
+<link rel="stylesheet" href="{{ '/assets/css/deck-jura.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<style>
+/* ── Cover: the whole painting, uncropped, beside the title ── */
+#stage .slide-cover {
+  background: var(--ink) url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg') right center/auto 100% no-repeat;
+  align-items: flex-start; padding: 0;
+}
+.slide-cover::before { content: none; }
+.cover-content { width: 734px; padding: 0 40px; }
+.cover-title { font-size: 98px; }
+#stage .cover-credit { bottom: 24px; }
+
+.slide-map picture { display: contents; }
+
+/* ── The Ypresian ──────────────────────────────────────── */
+#stage .slide-yp { flex-direction: row; align-items: stretch; text-align: left; }
+.yp-main { flex: 0 0 700px; padding: 0 64px 0 72px; display: flex; flex-direction: column; justify-content: center; }
+.yp-label { font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-light); }
+.yp-title { font-size: 84px; font-weight: 300; line-height: 1; letter-spacing: -.02em; margin: 12px 0 16px; }
+.yp-main p { font-size: 23px; line-height: 1.3; color: var(--ink-mid); }
+.yp-main .yp-label + .yp-fossils { margin-top: 14px; }
+.yp-sub { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--gold); }
+.yp-fossils { display: flex; gap: 30px; margin-bottom: 12px; }
+.yp-fossils div { display: flex; align-items: center; gap: 12px; font-size: 23px; font-style: italic; color: var(--green); }
+.yp-fossils svg { width: 46px; height: 46px; flex: 0 0 46px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.yp-col { flex: 1 1 0; display: flex; flex-direction: column; padding-bottom: 62px; background: var(--off-white); border-left: 1px solid var(--rule); }
+.yp-bed { flex: 1 1 0; padding: 0 48px; display: flex; flex-direction: column; justify-content: center; }
+.yp-bed b { font-size: 34px; font-weight: 400; line-height: 1.05; margin: 4px 0 6px; }
+.yp-bed span { font-size: 21px; line-height: 1.25; }
+.yp-bed i { font-family: 'DM Mono', monospace; font-style: normal; font-size: 13px; letter-spacing: .06em; }
+.yp-bed--lut { background: #EADFC6; }
+.yp-bed--yp { flex-grow: 1.35; background: #A8762A; color: #FDFCFA; }
+.yp-bed--chalk { background: #F1EFEA; }
+
+@media screen and (max-width: 700px) and (orientation: portrait), screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  /* the title sits under the painting; both fit without cutting it */
+  #stage .slide-cover {
+    background-image: url('{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg');
+    background-size: auto 58%; background-position: center top; align-items: center; justify-content: flex-end; padding: 0 20px;
+  }
+  .cover-content { width: 100%; padding: 0 0 58px; }
+  #stage .eyebrow { margin-bottom: 10px; }
+  .cover-title { font-size: clamp(38px, 12.5vw, 54px); }
+  .cover-rule { margin: 12px auto; }
+  #stage .cover-credit { bottom: 12px; }
+
+  #stage .slide-yp { flex-direction: column; justify-content: flex-start; }
+  .yp-main { flex: 0 0 auto; padding: 24px 20px; }
+  .yp-title { font-size: 58px; margin: 8px 0 12px; }
+  .yp-main p { font-size: 20px; }
+  .yp-sub { margin-top: 20px; padding-top: 16px; }
+  .yp-fossils { flex-wrap: wrap; gap: 8px 22px; }
+  .yp-fossils div { font-size: 20px; gap: 8px; }
+  .yp-fossils svg { width: 34px; height: 34px; flex-basis: 34px; }
+  .yp-col { flex: 0 0 auto; padding: 0; border: 0; }
+  .yp-bed { flex: 0 0 auto; padding: 18px 20px; }
+  .yp-bed b { font-size: 28px; }
+  .yp-bed span { font-size: 19px; }
+}
+@media screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  #stage .slide-cover { background-size: auto 100%; background-position: right center; align-items: flex-start; justify-content: center; }
+  .cover-content { width: calc(100% - 270px); padding: 0 0 20px; }
+}
+</style>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDE 1 · COVER
+     Image: assets/tastings/new-year-bordeaux/cover.jpg
+     "Jeune femme en toilette de bal", Berthe Morisot, 1879, oil on canvas,
+     71.5 x 54 cm, Musée d'Orsay, RF 843. Title, date and museum:
+     musee-orsay.fr/en/artworks/jeune-femme-en-toilette-de-bal-306.
+     Public domain (the painter died in 1895). File on Wikimedia Commons:
+     Berthe_Morisot_-_Young_Girl_in_a_Ball_Gown_-_Google_Art_Project.jpg,
+     whole, scaled to 1361 x 1800.
+     The date is written here: an unlisted deck has no tastings.yml entry.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-cover active">
+  <div class="cover-content">
+    <div class="eyebrow">Wine Tasting · 31 December 2026</div>
+    <h1 class="cover-title">New Year<br>in Bordeaux</h1>
+    <div class="cover-rule"></div>
+    <div class="cover-meta">Champagne · Margaux · Sauternes</div>
+  </div>
+  <div class="cover-credit">
+    <div class="cover-credit-title">Jeune femme en toilette de bal</div>
+    <div class="cover-credit-artist">Berthe Morisot, 1879 · Musée d'Orsay</div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     MAPS AND WINES, wide to narrow, from the front matter.
+     Reused maps: France, Champagne, Bordeaux, Sauternes and Barsac.
+     Drawn for this deck, in the style of the Jura maps: Vallée de la Marne,
+     Fleury-la-Rivière, Médoc, Margaux, Le Tertre, Fargues. Sources, all
+     through IGN (data.geopf.fr): vineyards from BD TOPO, communes from
+     ADMIN EXPRESS, water from BD CARTO, classified land from the INAO
+     parcel areas (which leave out Champagne). Relief: Terrain Tiles.
+     Le Tertre: the cadastre (Etalab, September 2026 edition) splits it in
+     three, Le Tertre, Le Tertre-Nord and Le Tertre-Sud, outlined here
+     together. It is the whole named place, not the grower's own rows.
+
+     Facts. The producers' sites could not be opened from the build
+     machine: they were read through search excerpts of the pages named.
+       1 Yprésien, Legrand-Latour. No page for this cuvée was found on the
+         producer's site (geologie-oenologie.fr, the QR). Villages, soils and
+         grapes: polanerselections.com (importer, page read). 12 months in
+         barrel: cphwines.com and more-than-wine.com. Bottle ageing: 30 to 40
+         months (importer) or 42 (retailer), so no figure. The split of the
+         grapes changes with the release (75/25, 80/20, 60/40), so none is
+         given, and no base year.
+       2 Nout 2019: the producer's 2019 sheet,
+         closdujaugueyron.fr/wp-content/uploads/Jaugueyron-margaux-et-Nout-margaux-2019-FR.pdf
+         (blend, lieu-dit, soils, ageing). QR: the producer's Nout page.
+         Bottle: closdesspiritueux.com, Nout 2019, cut out on transparent; to be
+         replaced by the crop from lineup.jpg.
+       3 Château de Fargues 1998: grapes, sugar, bottle and QR as in
+         christmas-night-2026 (_golive/DOSSIER.md). Gravel and clay: the
+         producer's brochure (Plaquette-Fargues.pdf). Sources differ on the age of the
+         barrels and the months, so neither is given.
+     ───────────────────────────────────────────────────────── -->
+{% for wine in page.wines %}
+{% assign rm_note = page.wine_notes | where: "name", wine.name | first %}
+{% for rm in rm_note.region_maps %}
+{% assign rm_small = rm.file | replace: ".png", "_phone.png" | prepend: "/assets/tastings/" %}{% assign rm_small_file = site.static_files | where: "path", rm_small | first %}
+<div class="slide slide-map">
+  <picture>{% if rm_small_file %}<source media="(max-width: 700px) and (orientation: portrait)" srcset="{{ site.baseurl }}{{ rm_small }}">{% endif %}<img src="{{ site.baseurl }}/assets/tastings/{{ rm.file }}" alt="Map: {{ rm.tag }}" loading="lazy"></picture>
+  <div class="map-label-center">{{ rm.tag }}</div>
+</div>
+{% endfor %}
+{% include deck/jura-wine.html wine=wine index=forloop.index total=forloop.length %}
+{% if forloop.first %}
+<!-- ─────────────────────────────────────────────────────────
+     THE YPRESIAN: the name and the fossils on the label.
+     Name: A. Dumont, 1849, after Ypres (Ieper); E. Steurbaut, "Ypresian",
+     Geologica Belgica 9 (2006). Ages, rounded: ICS chart. Marl, clay, sand
+     and sandstone, fresh and sea water: polanerselections.com. Label:
+     cphwines.com, on the 2021 release ("shells, crocodile teeth, ammonites").
+     Cave: geologie-oenologie.fr and tourisme-en-champagne.com. That the
+     ammonites are older than the Ypresian is general palaeontology (they
+     died out at the end of the Cretaceous), not a statement by the producer.
+     The three fossils are drawings for this slide, not the label's.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-intro slide-yp">
+  <div class="yp-main">
+    <div class="yp-label">The name on the label</div>
+    <h2 class="yp-title">Yprésien</h2>
+    <p>The Ypresian is a stage of geological time, 56 to 48 million years ago. The geologist André Dumont named it in 1849 after Ypres, in Belgium. Here it names the ground under the vines of Vandières and Verneuil.</p>
+    <div class="yp-label yp-sub">The fossils on the back label</div>
+    <div class="yp-fossils">
+      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3L9 36Q12 44 23 43Q34 44 37 36ZM20 11Q24 13 27 11M17 18Q23 21 30 18M14 25Q23 29 33 25M11 32Q23 37 36 32M19 42Q17 37 23 35.500"/></svg>Shells</div>
+      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M13 42Q10 18 27 3Q35 20 32 42Q22 46 13 42ZM19 38Q18 22 26 10M26 39Q29 26 27 14"/></svg>Crocodile teeth</div>
+      <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M43 27C43 11 33 3 22 4C10 5 3 14 4 25C5 36 13 42 22 41C31 40 36 33 35 25C34 17 28 13 22 14C15 15 12 20 13 25C14 30 18 32 22 31C26 30 27 27 26 24C25 22 23 21 21 23M43 27L35 26M41 17L33 19M34 8L29 15M22 4V14M11 8L16 16M4 20L13 22M6 33L14 28M16 41L19 31M29 39L25 30"/></svg>Ammonites</div>
+    </div>
+    <p>The ammonites are older than the Ypresian: they died out 66 million years ago, at the end of the Cretaceous.</p>
+  </div>
+  <div class="yp-col">
+    <div class="yp-bed yp-bed--lut"><i>48 to 41 million years ago</i><b>Lutetian</b><span>Shell sands. The estate's Cave aux Coquillages is dug into them, in Fleury-la-Rivière.</span></div>
+    <div class="yp-bed yp-bed--yp"><i>56 to 48 million years ago</i><b>Ypresian</b><span>Marl, clay, fine sand and sandstone, laid down at times by fresh water, at times by the sea.</span></div>
+    <div class="yp-bed yp-bed--chalk"><i>More than 66 million years ago</i><b>Cretaceous</b><span>Chalk, from an older sea. The age of the ammonites.</span></div>
+  </div>
+</div>
+{% endif %}
+{% endfor %}
+
+<!-- CLOSING SLIDE: the three bottles, added by _includes/deck/closing.html -->
