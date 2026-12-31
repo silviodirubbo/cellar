@@ -14,7 +14,8 @@
   wine_appellations (optional lists, same order as the wines: a
   non-empty entry replaces that wine's name or appellation on this
   slide only, _data/tastings.yml stays as it is; an empty "" keeps the
-  data value).
+  data value), no_vintage (optional list of wine names shown without a
+  year, for a bottle whose front label gives none).
   story_bg: loire is the Loire chapter's colour (#5B6670), used in place
   of green for that chapter's green/light alternation.
   story_bg: jura is the Jura chapter's colour (#A14E2B), used the same
@@ -58,7 +59,7 @@
           {% include story/bottle.html type=wtype %}
           <div>
             <div class="story-wine__name">{{ wname }}</div>
-            <div class="story-wine__meta">{{ wine.producer | upcase }} &middot; {{ wine.vintage }} &middot; {% if page.appellation_nowrap %}<span style="white-space: nowrap;">{{ appel | upcase }}</span>{% else %}{{ appel | upcase }}{% endif %}</div>
+            <div class="story-wine__meta">{{ wine.producer | upcase }} &middot; {% unless page.no_vintage contains wine.name %}{{ wine.vintage }} &middot; {% endunless %}{% if page.appellation_nowrap %}<span style="white-space: nowrap;">{{ appel | upcase }}</span>{% else %}{{ appel | upcase }}{% endif %}</div>
           </div>
         </div>
       {% endfor %}
