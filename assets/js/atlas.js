@@ -30,7 +30,7 @@
   const K = 68.8, X = l => l * K, Y = l => -l * 100;
 
   /* ---- the data ---- */
-  const VIEW = { Piedmont: [6.8, 9.2, 44, 45.6], Tuscany: [10, 13, 42.4, 44.2], Campania: [13.5, 16, 40, 41.7], 'Alto Adige': [10.3, 12.4, 45.8, 47.1], Friuli: [12.3, 14.2, 45.4, 46.7], Valais: [6.1, 8.4, 45.8, 46.9], 'Castilla y León': [-7, -3.5, 40.5, 42.9] };
+  const VIEW = { Champagne: [3.1, 4.95, 47.9, 49.5], Piedmont: [6.8, 9.2, 44, 45.6], Tuscany: [10, 13, 42.4, 44.2], Campania: [13.5, 16, 40, 41.7], 'Alto Adige': [10.3, 12.4, 45.8, 47.1], Friuli: [12.3, 14.2, 45.4, 46.7], Valais: [6.1, 8.4, 45.8, 46.9], 'Castilla y León': [-7, -3.5, 40.5, 42.9] };
   const Ao = Object.fromEntries(B.areas.map(a => [a.k, a])), byName = Object.fromEntries(B.areas.map(a => [a.n.toLowerCase(), a.k]));
   const areaOf = w => {
     const x = D.cfg.areas.find(x => (w.n + ' ' + w.o).includes(x.has));
@@ -259,6 +259,8 @@
   const evenings = l => `<ul class="ls">${l.filter(s => D.ev[s]).map(s => `<li><a href="${D.home}tastings/#${s}"><b style="--k:${D.col[D.ev[s].c]}"><i></i>${esc(D.ev[s].t)}</b><span>${D.ev[s].d}</span></a></li>`).join('')}</ul>`;
   const picture = k => { const x = D.art[k]; return `<a class="pp" href="${D.home}paintings/#${k}"><img src="${x.i}" alt="${esc(x.t)}"></a><p class="cap">${esc(x.t)}${x.a ? ', ' + esc(x.a) : ''}</p><p>${x.line ? esc(x.line) + ' ' : ''}<a class="lnk" href="${D.home}paintings/#${k}">${x.ok ? 'Read the story' : 'Look closer'}</a></p>`; };
   const line = (b, f, t, k) => `<li><button type="button" ${at(f)}><b${k ? ` style="--k:${k}"` : ''}>${k ? '<i></i>' : ''}${esc(b)}</b><span>${t || ''}</span></button></li>`;
+  // appellations poured in a region that have no shape yet (undrawn in atlas.yml)
+  const nameOf = w => (w.o || '').split(/ AOC|,/)[0], bare = (k, w) => (D.cfg.undrawn[k] || []).includes(nameOf(w));
   const only = s => s.g ? `<p class="only">Only ${esc(D.grapes[s.g])}. <button type="button" class="lnk" ${at({ ...s, g: undefined })}>Show every wine</button></p>` : s.e ? `<p class="only">Only the wines of ${esc(D.ev[s.e].t)}. <button type="button" class="lnk" ${at({ ...s, e: undefined })}>Show every wine</button></p>` : '';
   const regions = s => REG.map(r => ({ r, l: ws(s, w => w.r === r.k) })).filter(x => x.l.length || !lit(s)).sort((a, b) => b.l.length - a.l.length);
   const panel = s => {
@@ -267,7 +269,7 @@
       const x = D.art[s.pt], r = [...new Set(W.filter(w => w.ev.includes(s.pt)).map(w => w.r))];
       h = `<h2 tabindex="-1">${esc(x.pin.name)}</h2>${x.place ? `<p>${esc(x.place)}</p>` : ''}${picture(s.pt)}<h3>The evening it was for</h3>${evenings([s.pt])}<p>${r.map(r => `<button type="button" class="lnk" ${at({ e: s.pt, r })}>Its wines: ${esc(r)}</button>`).join(' ')}</p>`;
     } else if (s.q) {
-      const p = PALE[s.q], as = (p.areas || []).map(k => ({ a: Ao[k], l: W.filter(w => w.a === k) })).filter(x => x.l.length), old = as.filter(x => x.l.some(w => !w.u)), n = l => esc(l.map(x => x.a.n).join(' and '));
+      const p = PALE[s.q], as = (p.areas || []).map(k => ({ a: Ao[k], l: W.filter(w => w.a === k) })).filter(x => x.l.length), old = as.filter(x => x.l.some(w => !w.u)).map(x => x.a.n).concat((D.cfg.undrawn[s.q] || []).filter(n => W.some(w => !w.u && w.r === s.q && nameOf(w) === n))), n = l => esc(l.join(' and '));
       h = `<h2 tabindex="-1">${esc(s.q)}</h2><p>Not poured yet${old.length ? `, apart from ${n(old)}` : ''}.</p>${as.length ? `<ul class="ls">${as.map(x => line(x.a.n, { r: x.a.r, a: x.a.k }, count(x.l), Rg[x.a.r].col)).join('')}</ul>` : ''}`;
     } else if (!s.r && lit(s)) {
       const l = ws(s, () => true);
@@ -276,9 +278,9 @@
       const a = Object.keys(D.art), pinned = a.filter(k => D.art[k].pin);
       h = `<h2 tabindex="-1">Where it all comes from</h2><p>${lay.w && lay.p ? 'Circles are wines, pictures are paintings. ' : ''}Choose a place to go closer.<span class="touch"> Two fingers move and zoom the map.</span></p>${lay.w ? `<h3>Wines</h3><ul class="ls">${regions(s).map(({ r, l }) => line(r.k, { r: r.k }, count(l) || 'Evenings to come', r.col)).join('')}</ul><p class="cap">Each circle sits on one town at the heart of our bottles from that region.</p>${Object.keys(PALE).length ? `<h3>Not poured yet</h3><div class="cs">${Object.keys(PALE).sort((a, b) => a.localeCompare(b)).map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}` : ''}${lay.p ? `<h3>Paintings</h3><ul class="ls">${pinned.map(k => line(D.art[k].t, { pt: k }, esc(D.art[k].pin.name))).join('')}</ul><p class="cap"><a class="lnk" href="${D.home}paintings/">See all ${a.length} paintings</a></p>` : ''}`;
     } else if (!s.a) {
-      const r = Rg[s.r], l = ws(s, w => w.r === s.r), o = l.filter(w => !w.a), as = B.areas.filter(a => a.r === s.r).map(a => ({ a, l: l.filter(w => w.a === a.k) })).filter(x => x.l.length || !lit(s)).sort((x, y) => y.l.length - x.l.length);
+      const r = Rg[s.r], l = ws(s, w => w.r === s.r), nd = l.filter(w => !w.a && bare(s.r, w)), o = l.filter(w => !w.a && !nd.includes(w)), as = B.areas.filter(a => a.r === s.r).map(a => ({ a, l: l.filter(w => w.a === a.k) })).filter(x => x.l.length || !lit(s)).sort((x, y) => y.l.length - x.l.length);
       const pic = lay.p && !lit(s) && r.ev.filter(e => D.art[e]).sort((a, b) => (D.ev[a].c === D.cfg.chapters[s.r] ? 0 : 1) - (D.ev[b].c === D.cfg.chapters[s.r] ? 0 : 1) || D.art[b].ok - D.art[a].ok)[0];
-      h = `<h2 tabindex="-1">${esc(r.k)}</h2><p>${count(l) || 'Evenings to come'}</p>${only(s)}${as.length ? `<h3>Appellations</h3><ul class="ls">${as.map(x => line(x.a.n, { ...k0, r: s.r, a: x.a.k }, count(x.l), r.col)).join('')}</ul>` : ''}${r.deep ? '' : '<p class="open">The map stops at the region here. We do not have its appellations and villages yet.</p>'}${o.length ? `<h3>${r.deep ? 'From a wider area' : 'Bottles'}</h3>${r.deep ? `<p class="cap">${esc([...new Set(o.map(w => (w.o || '').split(/ AOC|,/)[0]))].join(', '))}</p>` : ''}${bottles(o)}` : ''}${pic ? `<h3>A painting from these evenings</h3>${picture(pic)}` : ''}<h3>Evenings</h3>${evenings(lit(s) ? r.ev.filter(e => l.some(w => w.ev.includes(e))) : r.ev)}<p><a class="lnk" href="${D.home}wines/?region=${encodeURIComponent(s.r)}">Its bottles in the cellar book</a></p>`;
+      h = `<h2 tabindex="-1">${esc(r.k)}</h2><p>${count(l) || 'Evenings to come'}</p>${only(s)}${as.length ? `<h3>Appellations</h3><ul class="ls">${as.map(x => line(x.a.n, { ...k0, r: s.r, a: x.a.k }, count(x.l), r.col)).join('')}</ul>` : ''}${r.deep ? '' : '<p class="open">The map stops at the region here. We do not have its appellations and villages yet.</p>'}${o.length ? `<h3>${r.deep ? 'From a wider area' : 'Bottles'}</h3>${r.deep ? `<p class="cap">${esc([...new Set(o.map(w => (w.o || '').split(/ AOC|,/)[0]))].join(', '))}</p>` : ''}${bottles(o)}` : ''}${nd.length ? `<h3>Not drawn on the map yet</h3><p class="cap">${esc([...new Set(nd.map(nameOf))].join(', '))}</p>${bottles(nd)}` : ''}${pic ? `<h3>A painting from these evenings</h3>${picture(pic)}` : ''}<h3>Evenings</h3>${evenings(lit(s) ? r.ev.filter(e => l.some(w => w.ev.includes(e))) : r.ev)}<p><a class="lnk" href="${D.home}wines/?region=${encodeURIComponent(s.r)}">Its bottles in the cellar book</a></p>`;
     } else {
       const a = Ao[s.a], V = R.villages, vs = R.areas[s.a].v, l = ws(s, w => w.a === a.k), Q = pins(s), pl = [...new Set(l.filter(w => w.plot).map(w => w.plot))];
       if (s.c || s.v || s.pl) {

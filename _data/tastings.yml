@@ -31,6 +31,9 @@
 #                      sign-up, places, cost or calendar, and nothing on Home,
 #                      Wines, Atlas, Paintings, Chapters or in other decks. It
 #                      has no chapter; its deck keeps sitemap: false and noindex
+#   one_off:           true for an evening held outside the calendar and added by
+#                      hand as past: in the cellar like any other, but not in
+#                      calendar.ics and not named as "next" in another recap
 #   slides:            true once presentation is ready
 #   wines:             list of wines (for presentation slides); each wine may
 #                      include a url field, the producer page a QR code was
@@ -1295,7 +1298,7 @@
   title: "New Year in Bordeaux"
   date: 2026-12-31
   date_tbd: false
-  tastings_only: true
+  one_off: true
   location: "Bordeaux"
   region: "Bordeaux"
   description: >
@@ -1313,7 +1316,9 @@
     - Sémillon
     - Sauvignon Blanc
     - France
-  status: upcoming
+  chapter: grape-studies
+  chapter_order: 7
+  status: past
   slides: true
   wines:
     - name: "Yprésien"
@@ -1622,7 +1627,7 @@
     - Chardonnay
     - France
   chapter: grape-studies
-  chapter_order: 7
+  chapter_order: 8
   status: upcoming
   capacity: 6
   cost_estimate: "29 CHF"
@@ -1681,7 +1686,7 @@
   tags:
     - Italy
   chapter: grape-studies
-  chapter_order: 8
+  chapter_order: 9
   status: upcoming
   capacity: 6
   slides: false

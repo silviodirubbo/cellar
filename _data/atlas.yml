@@ -29,6 +29,10 @@ areas:
   - { has: "Montagny", area: montagny }
   - { has: "Terrasses du Larzac", area: terrasses-du-larzac }
 
+# appellations we poured that have no shape yet: listed under their region as such
+undrawn:
+  Bordeaux: [Margaux]
+
 # wines from one named vineyard that has its own outline (INAO)
 plots:
   "Chassagne-Montrachet 1er Cru Les Vergers": Les Vergers

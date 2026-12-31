@@ -23,6 +23,17 @@
 
 # ── The evenings, latest first ──
 
+# 31 December 2026 · New Year in Bordeaux
+#   1  Yprésien, Champagne Legrand-Latour
+#   2  Nout, Clos du Jaugueyron, Michel Théron
+#   3  Château de Fargues, Château de Fargues
+new-year-bordeaux:
+  remember_1: ""
+  remember_2: ""
+  remember_3: ""
+  bottle: 
+  try_next: ""
+
 # 11 December 2026 · Christmas Night 2026
 #   1  Triple Zéro, Domaine de la Taille aux Loups
 #   2  Crémant du Jura Réserve, Domaine des Marnes Blanches

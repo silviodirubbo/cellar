@@ -31,7 +31,7 @@ DTSTART:19701025T030000
 RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
-{%- assign evenings = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where: "date_tbd", false | sort: "date" -%}
+{%- assign evenings = site.data.tastings | where_exp: "x", "x.tastings_only != true" | where_exp: "x", "x.one_off != true" | where: "date_tbd", false | sort: "date" -%}
 {%- for t in evenings -%}
 {%- assign day = t.date | date: "%Y-%m-%d" -%}
 {%- if day < "2026-12-24" -%}{%- continue -%}{%- endif -%}
