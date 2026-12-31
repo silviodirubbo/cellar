@@ -14,6 +14,20 @@ noindex: true
 # region_maps are the map-only slides before a wine, wide to narrow. A map
 # <name>.png with a <name>_phone.png twin shows the twin on phones.
 # Sources and the fields left out are in the slide comments.
+# The grapes slide: two grapes per wine (by wine name), in blend order.
+grapes:
+  - wine: "Yprésien"
+    list:
+      - { name: "Meunier", origin: "A mutation of Pinot", soil: "Clay, as in the Marne Valley", vine: "Buds late, less exposed to frost", glass: "Yellow fruits" }
+      - { name: "Pinot Noir", origin: "Burgundy", soil: "Cool, chalky soils", vine: "Buds before Meunier", glass: "Red fruits, rose, violet" }
+  - wine: "Nout"
+    list:
+      - { name: "Merlot", origin: "Bordeaux", soil: "Clay-limestone and gravel", vine: "Ripens early", glass: "Cherry, plum, fig, violet" }
+      - { name: "Cabernet Sauvignon", origin: "Cabernet Franc × Sauvignon", soil: "Warm gravel", vine: "Ripens after Merlot", glass: "Cassis, licorice, mint" }
+  - wine: "Château de Fargues"
+    list:
+      - { name: "Sémillon", origin: "Bordeaux", soil: "Gravel, clay-limestone, limestone", vine: "Suited to noble rot", glass: "Pear, quince, apricot, honey" }
+      - { name: "Sauvignon Blanc", origin: "Central or south-west France", soil: "Gravel over clay or limestone", vine: "Small bunches, ripens early", glass: "Citrus, boxwood, fig leaf" }
 wine_notes:
   - name: "Yprésien"
     region_maps:
@@ -76,6 +90,16 @@ wine_notes:
 
 .slide-map picture { display: contents; }
 
+/* ── The grapes: the Jura slide, two grapes to a column ── */
+.ny-grapes .j-band { height: 104px; flex-basis: 104px; }
+.ny-grapes .j-band img { width: 100%; margin-top: -17.5%; }
+.ny-grapes .intro-label { margin: 20px 0 14px; }
+.ny-grapes .intro-grape-col { padding: 0 24px; }
+.ny-wine { font-size: 21px; font-style: italic; color: var(--green); margin-bottom: 10px; }
+.ny-grapes .ig-name { font-size: 38px; margin-bottom: 8px; }
+.ny-grapes .j-facts + .ig-name { margin-top: 18px; }
+.ny-grapes .j-facts > div { grid-template-columns: 70px 1fr; padding: 5px 0; }
+
 /* ── The Ypresian ──────────────────────────────────────── */
 #stage .slide-yp { flex-direction: row; align-items: stretch; text-align: left; }
 .yp-main { flex: 0 0 700px; padding: 0 64px 0 72px; display: flex; flex-direction: column; justify-content: center; }
@@ -109,6 +133,14 @@ wine_notes:
   .cover-rule { margin: 12px auto; }
   #stage .cover-credit { bottom: 12px; }
 
+  .ny-grapes .j-band { height: 96px; flex-basis: 96px; }
+  .ny-grapes .intro-label { margin: 22px 0 0; }
+  .ny-grapes .intro-grape-col { padding: 18px 0 14px; }
+  .ny-wine { font-size: 22px; }
+  .ny-grapes .ig-name { font-size: 42px; }
+  .ny-grapes .j-facts + .ig-name { margin-top: 24px; }
+  .ny-grapes .j-facts > div { grid-template-columns: 84px 1fr; padding: 8px 0; }
+
   #stage .slide-yp { flex-direction: column; justify-content: flex-start; }
   .yp-main { flex: 0 0 auto; padding: 24px 20px; }
   .yp-title { font-size: 58px; margin: 8px 0 12px; }
@@ -123,6 +155,11 @@ wine_notes:
   .yp-bed span { font-size: 19px; }
 }
 @media screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  .ny-grapes .j-band { height: 56px; flex-basis: 56px; }
+  .ny-grapes .intro-grape-col { padding: 10px 14px; }
+  .ny-grapes .intro-grape-col:first-child { padding-left: 0; }
+  .ny-grapes .ig-name { font-size: 30px; }
+  .ny-grapes .j-facts > div { grid-template-columns: 62px 1fr; }
   #stage .slide-cover { background-size: 56% auto; background-position: right center; align-items: flex-start; justify-content: center; }
   .cover-content { width: 44%; padding: 0 12px 20px; }
   .cover-title { font-size: 34px; }
@@ -149,6 +186,37 @@ wine_notes:
   <div class="cover-credit">
     <div class="cover-credit-title">The Port of Bordeaux</div>
     <div class="cover-credit-artist">Édouard Manet, 1871 · Foundation E.G. Bührle</div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────
+     SLIDE 2 · THE GRAPES
+     The Jura decks' slide (_includes/deck/jura-grapes.html), with two grapes
+     per wine. Facts, read through search excerpts of the pages:
+       Meunier, Pinot Noir: soil, budding, aromas champagne.fr/en/about-champagne/
+         a-great-blended-wine/champagne-and-its-grape-varieties
+       Merlot, Cabernet Sauvignon, Sémillon, Sauvignon Blanc: soil, ripening,
+         aromas bordeaux.com/en/grape-varieties/ (one page per grape)
+       Origins: plantgrape.fr, varieties 166, 218, 164, 43, 260, 251
+     The band is a detail of the cover painting.
+     ───────────────────────────────────────────────────────── -->
+<div class="slide slide-intro j-grapes ny-grapes">
+  <div class="j-band" aria-hidden="true"><img src="{{ site.baseurl }}/assets/tastings/new-year-bordeaux/cover.jpg" alt=""></div>
+  <div class="intro-label">The Grapes</div>
+  <div class="intro-cols">
+    {% for c in page.grapes %}{% assign gw_wine = this_tasting.wines | where: "name", c.wine | first %}
+    <div class="intro-grape-col">
+      <div class="ny-wine">Tonight: {{ c.wine }}{% if gw_wine.vintage %} {{ gw_wine.vintage }}{% endif %}</div>
+      {% for g in c.list %}<div class="ig-name">{{ g.name }}</div>
+      <dl class="j-facts">
+        <div><dt>Origin</dt><dd>{{ g.origin }}</dd></div>
+        <div><dt>Soil</dt><dd>{{ g.soil }}</dd></div>
+        <div><dt>Vine</dt><dd>{{ g.vine }}</dd></div>
+        <div><dt>Glass</dt><dd>{{ g.glass }}</dd></div>
+      </dl>
+      {% endfor %}
+    </div>
+    {% endfor %}
   </div>
 </div>
 
